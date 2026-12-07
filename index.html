@@ -3,277 +3,531 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ozayr Studio – landing pages</title>
-<meta name="description" content="Fixed-price landing pages and monthly website care for small businesses in Budapest and abroad.">
+<title>Ozayr Studio – landing pages for small businesses</title>
+<meta name="description" content="Fixed-price, hand-coded landing pages in English and Hungarian for small businesses. Web design from Budapest.">
+<link rel="canonical" href="https://www.ozayr.studio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@300;400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Spatial studio page
-   Character: plainspoken, exact, neighbourly – presented as a calm spatial room
-   Moment: the real sample pages floating as glass windows at different depths
-   Signature: prices set like a rate card, with dotted leaders
-   Craft notes from unslop by @heydamir (CC BY 4.0): 4px grid, weights 400–600, nested radii, tabular figures */
 :root{
-  color-scheme:light;
-  --room:#f5f5f7;
-  --ink:#1d1d1f;--ink-2:#515154;--ink-3:#6e6e73;
-  --acc:#c8371e;--acc-ink:#a82e18;
-  --glass:rgba(255,255,255,.72);--glass-2:rgba(255,255,255,.9);
-  --edge:rgba(255,255,255,.95);--line:rgba(0,0,0,.08);--line-2:rgba(0,0,0,.14);
-  --lift:0 1px 0 var(--edge) inset,0 20px 40px -16px rgba(0,0,0,.12),0 2px 8px -2px rgba(0,0,0,.05);
+  color-scheme:dark;
+  --jet-black:#272d2d;--blue-bell:#449dd1;--petal-frost:#fbdce2;--smoky-rose:#945d5e;--beige:#e9edde;
+  --bg:#1c2121;            /* a step below jet-black for depth */
+  --surface:#272d2d;       /* jet-black */
+  --surface-2:#2f3636;
+  --text:#e9edde;          /* beige */
+  --text-2:rgba(233,237,222,.72);
+  --text-3:rgba(233,237,222,.5);
+  --line:rgba(233,237,222,.1);
+  --line-2:rgba(233,237,222,.18);
+  --accent:#449dd1;        /* blue-bell */
   --ease:cubic-bezier(.22,1,.36,1);
-  --pad:32px;--r:28px;
+  --head:"Inria Sans",ui-sans-serif,system-ui,sans-serif;
+  --pad:clamp(20px,5vw,64px);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--room);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:112px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 Nunito,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-weight:500;text-wrap:balance}
-h2{font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.02em}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
-
-/* the room: a quiet, Apple-style backdrop – soft grey with light from above */
-.room{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(120% 70% at 50% -10%,#ffffff 0%,rgba(255,255,255,0) 60%),
-  radial-gradient(60% 50% at 100% 40%,rgba(214,220,236,.45),transparent 70%),
-  radial-gradient(60% 50% at 0% 85%,rgba(236,226,220,.4),transparent 70%),
-  #f5f5f7}
-
-/* glass */
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--lift)}
-.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--pad)}
-.band{padding-block:24px}
-.win{padding:48px}
-.lead{font-size:18px;line-height:28px;color:var(--ink-2);max-width:34rem}
-.note{font-size:14px;line-height:20px;color:var(--ink-3)}
-.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:24px;background:var(--acc);color:#fff;font-weight:500;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 8px 20px -8px rgba(0,0,0,.35);transition:background-color 160ms var(--ease),transform 120ms var(--ease)}
-.btn:hover{background:var(--acc-ink)}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
+.sec{padding-block:clamp(88px,12vw,152px);position:relative}
+.title{font-family:var(--head);font-weight:400;font-size:clamp(32px,4vw,44px);line-height:1.12;letter-spacing:.04em;text-wrap:balance}
+.title-c{text-align:center}
+.intro{max-width:36rem;margin:16px auto 0;text-align:center;color:var(--text-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border-radius:12px;background:var(--petal-frost);color:var(--jet-black);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background-color 200ms var(--ease),transform 160ms var(--ease),box-shadow 200ms var(--ease)}
+.btn:hover{background:#fff;box-shadow:0 8px 28px -8px rgba(251,220,226,.45)}
 .btn:active{transform:scale(.98)}
-.btn-2{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:var(--glass-2);border:1px solid var(--edge);color:var(--ink);font-weight:500;text-decoration:none;box-shadow:0 4px 12px -6px rgba(0,0,0,.2);transition:background-color 160ms var(--ease),transform 120ms var(--ease)}
-.btn-2:hover{background:#fff}
-.btn-2:active{transform:scale(.98)}
+.more{display:inline-block;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color 200ms var(--ease),color 200ms var(--ease)}
+.more:hover{color:var(--petal-frost);border-color:var(--petal-frost)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 700ms var(--ease),transform 800ms var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* quiet dot grid on dark sections, like a draughtsman's sheet */
+.grid-bg::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,237,222,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-/* a live page miniature: an iframe of a real sample, scaled to its box */
+/* live page miniature: an iframe of a real sample, scaled to its box */
 .mini{position:relative;overflow:hidden;background:#fff}
 .mini iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none}
-
-.rise{opacity:0;transform:translateY(12px);transition:opacity 480ms var(--ease),transform 480ms var(--ease)}
-.rise.in{opacity:1;transform:none}
-@media(max-width:760px){:root{--pad:16px;--r:24px}.win{padding:28px 20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="room" aria-hidden="true"></div>
 
 <style>
-.top{position:sticky;top:16px;z-index:10;display:flex;justify-content:center;padding-top:16px}
-.top .glass{padding:12px 24px;border-radius:24px}
-.logo{display:block;font-weight:600;font-size:17px;line-height:20px;text-decoration:none}
-.logo span{color:var(--acc)}
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:30;transition:background-color 300ms var(--ease),backdrop-filter 300ms var(--ease),border-color 300ms var(--ease);border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(28,33,33,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.mark{width:24px;height:24px;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--text-2);transition:color 200ms var(--ease)}
+.nav a:hover,.nav a[aria-current=true]{color:var(--text)}
+.sep{width:1px;height:24px;background:var(--line-2)}
+.lng{display:flex;gap:2px}
+.lng button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 8px;border:0;border-radius:6px;background:none;color:var(--text-3);cursor:pointer;transition:color 200ms var(--ease)}
+.lng button[aria-pressed=true]{color:var(--text)}
+.lng button:hover{color:var(--text)}
+@media(max-width:820px){.nav,.hdr .sep{display:none}.lng{margin-left:auto}}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:64px 80px}
-.hero h1{font-size:clamp(40px,5vw,60px);line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
-.hero .lead{margin-bottom:32px}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px var(--pad) 96px;background:
+  radial-gradient(60% 55% at 50% 45%,rgba(148,93,94,.32),transparent 70%),
+  radial-gradient(45% 40% at 70% 70%,rgba(68,157,209,.18),transparent 70%),
+  linear-gradient(180deg,#2b3232 0%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:2;max-width:760px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--petal-frost);margin-bottom:20px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:.08em;margin-bottom:24px;text-wrap:balance}
+.hero p{font-size:18px;color:var(--text-2);max-width:32rem;margin:0 auto 40px}
+.cue{position:absolute;left:var(--pad);bottom:32px;z-index:2;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text-3)}
+.cue i{display:block;width:1px;height:32px;background:linear-gradient(var(--text-3),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* hero scene: the real samples floating at three depths */
-.scene{position:relative;height:clamp(340px,36vw,460px);perspective:1400px}
-.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--ry,5)*1deg)) rotateY(calc(var(--rx,-12)*1deg));transition:transform 600ms var(--ease);animation:float 9s ease-in-out infinite}
-@keyframes float{50%{translate:0 -6px}}
-.pane{position:absolute;padding:8px;border-radius:24px}
-.pane .bar{display:flex;align-items:center;gap:6px;height:20px;padding:0 6px 8px}
-.pane .bar b{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
-.pane .bar span{margin-left:8px;font-size:11px;line-height:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pane .mini{border-radius:16px;aspect-ratio:16/10}
-.p-back{width:62%;right:0;top:0;transform:translateZ(-150px)}
-.p-main{width:74%;left:0;top:16%;transform:translateZ(0)}
-.p-phone{width:21%;right:4%;bottom:2%;padding:6px;border-radius:28px;transform:translateZ(80px)}
-.p-phone .mini{aspect-ratio:390/800;border-radius:22px}
-.ground{position:absolute;left:10%;right:6%;bottom:-24px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);filter:blur(8px)}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-block:40px 56px}}
-@media(max-width:560px){.scene{height:300px}.p-back{width:70%}.p-main{width:86%;top:20%}.p-phone{width:26%;right:0}}
+/* the hero object: three frosted page-slabs, the studio's own mark in glass */
+.obj{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;perspective:1200px;opacity:.6}
+.hero h1,.hero p{text-shadow:0 2px 24px rgba(28,33,33,.6)}
+.slabs{position:relative;width:min(520px,80vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(calc(52deg + var(--ty,0deg))) rotateZ(calc(-38deg + var(--tx,0deg)));animation:hover 10s ease-in-out infinite}
+@keyframes hover{50%{translate:0 -12px}}
+.slab{position:absolute;inset:14%;border-radius:22%;background:linear-gradient(135deg,rgba(233,237,222,.14),rgba(233,237,222,.02));border:1px solid rgba(233,237,222,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.slab:nth-child(1){transform:translateZ(-70px);background:linear-gradient(135deg,rgba(148,93,94,.45),rgba(148,93,94,.08))}
+.slab:nth-child(2){transform:translateZ(0);background:linear-gradient(135deg,rgba(68,157,209,.32),rgba(68,157,209,.04))}
+.slab:nth-child(3){transform:translateZ(70px);inset:22%;background:linear-gradient(135deg,rgba(251,220,226,.28),rgba(251,220,226,.03))}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:1}
 </style>
 
-<header class="top"><div class="glass"><a class="logo" href="#">Ozayr<span>.</span>Studio</a></div></header>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ozayr Studio, home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#e9edde" stroke-width="1.5"/><rect x="7" y="7" width="10" height="10" rx="3" fill="#449dd1"/></svg>
+      <span>Ozayr Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" data-t="nWork">Work</a><a href="#about" data-t="nAbout">About</a><a href="#pricing" data-t="nPricing">Pricing</a><a href="#faq" data-t="nFaq">FAQ</a><a href="#contact" data-t="nContact">Contact</a>
+    </nav>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="lng" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></div>
+  </div>
+</header>
 
-<main>
+<main id="top">
 <section class="hero">
+  <div class="obj" aria-hidden="true"><div class="slabs" id="slabs"><div class="slab"></div><div class="slab"></div><div class="slab"></div></div></div>
+  <div class="hero-in">
+    <p class="eyebrow" data-t="eyebrow">Web design from Budapest</p>
+    <h1 data-t="h1">A Landing Page That Works</h1>
+    <p data-t="lead">Fixed scope, fixed price, live in about a week. Fast, accessible pages for small businesses, in English, Hungarian or both.</p>
+    <a class="btn" href="#contact" data-t="cta">Start a project</a>
+  </div>
+  <div class="cue" aria-hidden="true"><i></i><span data-t="cue">scroll to explore</span></div>
+</section>
+
+<style>
+/* ---------- work: zig-zag showcases ---------- */
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:72px}
+.proj+.proj{margin-top:clamp(72px,10vw,128px)}
+.proj.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.proj.flip .shot{order:2}
+.shot{position:relative;border-radius:16px;padding:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.7);transition:transform 500ms var(--ease)}
+.shot:hover{transform:translateY(-6px)}
+.shot .bar{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px 8px}
+.shot .bar b{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.shot .bar span{margin-left:8px;font-size:12px;color:var(--text-3)}
+.shot .mini{aspect-ratio:16/10;border-radius:10px}
+.shot::after{content:"";position:absolute;inset:-1px;border-radius:17px;pointer-events:none;background:linear-gradient(135deg,var(--c1,rgba(68,157,209,.5)),transparent 40%,transparent 60%,var(--c2,rgba(148,93,94,.5)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:1px}
+.ptxt h3{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.6vw,30px);letter-spacing:.04em;margin-bottom:16px}
+.ptxt p{color:var(--text-2);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--text-2)}
+@media(max-width:860px){.proj,.proj.flip{grid-template-columns:1fr}.proj.flip .shot{order:0}}
+</style>
+<section class="sec grid-bg" id="work">
   <div class="wrap">
-    <div class="rise">
-      <h1 data-t="h1">A landing page that works, live in about a week</h1>
-      <p class="lead" data-t="lead">Fixed scope, fixed price, no surprises. Fast, accessible pages for small businesses, written in English, Hungarian or both.</p>
-      <div class="acts"><a class="btn" href="#contact" data-t="cta">Ask for a quote</a><a class="btn-2" href="#work" data-t="cta2">See samples</a></div>
-    </div>
-    <div class="scene rise" role="img" aria-label="The two sample pages, Mozgás Pont and Halo Bike Repair, floating as windows at different depths, with a phone showing the mobile layout">
-      <div class="stack" id="stack">
-        <div class="pane glass p-back"><div class="bar"><b></b><b></b><b></b><span>samples/halo-bike</span></div><div class="mini" data-w="1280"><iframe src="samples/halo-bike/" title="" tabindex="-1" aria-hidden="true"></iframe></div></div>
-        <div class="pane glass p-main"><div class="bar"><b></b><b></b><b></b><span>samples/mozgas-pont</span></div><div class="mini" data-w="1280"><iframe src="samples/mozgas-pont/" title="" tabindex="-1" aria-hidden="true"></iframe></div></div>
-        <div class="pane glass p-phone"><div class="mini" data-w="390"><iframe src="samples/mozgas-pont/" title="" tabindex="-1" aria-hidden="true"></iframe></div></div>
+    <h2 class="title title-c rv" data-t="workH">Work</h2>
+    <p class="intro rv" data-t="workP">Two sample pages for fictional businesses, built the same way as client work. Both are live, so open them on your phone too.</p>
+
+    <article class="proj rv">
+      <a class="shot" href="samples/mozgas-pont/" aria-label="Open the Mozgás Pont sample page" style="--c1:rgba(68,157,209,.6);--c2:rgba(251,220,226,.4)">
+        <div class="bar" aria-hidden="true"><b></b><b></b><b></b><span>samples/mozgas-pont</span></div>
+        <div class="mini" data-w="1280"><iframe src="samples/mozgas-pont/" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      </a>
+      <div class="ptxt">
+        <h3>Mozgás Pont</h3>
+        <p data-t="p1a">A physiotherapy studio in Budapest that needs patients to understand the first visit before they book.</p>
+        <p data-t="p1b">The page leads with a calm promise, explains treatments and what to bring, and ends in a short booking form. Hungarian and English share one layout with a language switch.</p>
+        <ul class="tags"><li data-t="tg1">Two languages</li><li data-t="tg2">Booking form</li><li data-t="tg3">Mobile first</li></ul>
+        <a class="more" href="samples/mozgas-pont/" data-t="open">Open sample</a>
       </div>
-      <div class="ground"></div>
+    </article>
+
+    <article class="proj flip rv">
+      <a class="shot" href="samples/halo-bike/" aria-label="Open the Halo Bike Repair sample page" style="--c1:rgba(251,220,226,.45);--c2:rgba(68,157,209,.55)">
+        <div class="bar" aria-hidden="true"><b></b><b></b><b></b><span>samples/halo-bike</span></div>
+        <div class="mini" data-w="1280"><iframe src="samples/halo-bike/" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      </a>
+      <div class="ptxt">
+        <h3>Halo Bike Repair</h3>
+        <p data-t="p2a">A mobile bike repair service that comes to the customer, so price and area have to be clear at a glance.</p>
+        <p data-t="p2b">Bold yellow and black, a fixed price board, the districts it covers and a booking form that asks only what the mechanic needs.</p>
+        <ul class="tags"><li data-t="tg4">Price board</li><li data-t="tg5">Service area</li><li data-t="tg2">Booking form</li></ul>
+        <a class="more" href="samples/halo-bike/" data-t="open">Open sample</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center;margin-top:64px}
+.card-me{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:
+  radial-gradient(80% 60% at 30% 20%,rgba(68,157,209,.55),transparent 70%),
+  radial-gradient(70% 60% at 80% 90%,rgba(148,93,94,.65),transparent 70%),
+  linear-gradient(160deg,#334040,#1f2525);border:1px solid var(--line)}
+.card-me svg{position:absolute;inset:0;width:100%;height:100%}
+.card-me figcaption{position:absolute;left:20px;right:20px;bottom:20px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-2)}
+.hey{font-family:var(--head);font-weight:700;font-size:32px;letter-spacing:.04em;margin-bottom:20px}
+.about p{color:var(--text-2);margin-bottom:16px;max-width:36rem}
+.about p strong{color:var(--text);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.facts li{padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.facts b{display:block;font-family:var(--head);font-weight:700;font-size:24px;letter-spacing:.04em;color:var(--petal-frost)}
+.facts span{font-size:13px;color:var(--text-2)}
+@media(max-width:860px){.about{grid-template-columns:1fr}.card-me{aspect-ratio:16/10}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="about">
+  <div class="wrap">
+    <h2 class="title title-c rv" data-t="aboutH">Meet the person behind the pages</h2>
+    <div class="about">
+      <figure class="card-me rv" style="margin:0">
+        <svg viewBox="0 0 400 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="rgba(233,237,222,.35)" stroke-width="1.2">
+            <rect x="70" y="90" width="260" height="190" rx="14"/><path d="M70 118h260"/>
+            <rect x="94" y="142" width="120" height="14" rx="4" fill="rgba(233,237,222,.5)" stroke="none"/>
+            <rect x="94" y="166" width="170" height="8" rx="4" fill="rgba(233,237,222,.22)" stroke="none"/>
+            <rect x="94" y="182" width="140" height="8" rx="4" fill="rgba(233,237,222,.22)" stroke="none"/>
+            <rect x="94" y="212" width="84" height="24" rx="8" fill="#fbdce2" stroke="none"/>
+            <rect x="250" y="250" width="96" height="176" rx="16" fill="rgba(39,45,45,.6)"/>
+            <rect x="264" y="282" width="56" height="8" rx="4" fill="rgba(233,237,222,.5)" stroke="none"/>
+            <rect x="264" y="298" width="68" height="6" rx="3" fill="rgba(233,237,222,.22)" stroke="none"/>
+            <rect x="264" y="324" width="44" height="16" rx="6" fill="#449dd1" stroke="none"/>
+          </g>
+        </svg>
+        <figcaption><span>Budapest</span><span data-t="figR">EN · HU</span></figcaption>
+      </figure>
+      <div class="rv">
+        <p class="hey" data-t="hey">Hey,</p>
+        <p data-t="ab1">I'm the person behind <strong>Ozayr Studio</strong>. I design and hand-code landing pages for small businesses in Budapest and beyond, in English, Hungarian or both.</p>
+        <p data-t="ab2">No page builders and no templates. Each page is written for your customers, checked on real phones, built to load fast and to work with screen readers and keyboards.</p>
+        <p data-t="ab3">You talk to the person who builds your page, from the first call to launch.</p>
+        <ul class="facts">
+          <li><b data-t="f1b">~1 week</b><span data-t="f1s">from content to launch</span></li>
+          <li><b data-t="f2b">Fixed</b><span data-t="f2s">price, agreed in writing</span></li>
+          <li><b>EN · HU</b><span data-t="f3s">one page, two languages</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
-.split h2{margin-bottom:12px}
-.rate{list-style:none;margin:0;padding:0}
-.rate li{padding-block:20px;border-bottom:1px solid var(--line)}
-.rate li:first-child{padding-top:0}
-.rate li:last-child{border-bottom:0;padding-bottom:0}
-.rl{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
-.rl strong{font-weight:500;font-size:18px;line-height:28px}
-.dots{flex:1;min-width:24px;border-bottom:2px dotted var(--line-2);transform:translateY(-6px)}
-.pr{font-weight:600;font-size:18px;white-space:nowrap}
-.rate p{color:var(--ink-2);max-width:40rem}
-@media(max-width:760px){.split{grid-template-columns:1fr;gap:24px}.rl{flex-wrap:wrap;gap:0 12px}.dots{display:none}.pr{width:100%;font-size:16px}}
+/* ---------- pricing calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;margin-top:64px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.grp-h{font-family:var(--head);font-weight:400;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin:0 0 12px}
+.opts+.grp-h,.base+.grp-h{margin-top:32px}
+.base{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.base li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.base li:last-child{border-bottom:0}
+.base svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--accent)}
+.base b{display:block;font-weight:600}
+.base span{font-size:14px;color:var(--text-2)}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:flex;align-items:center;gap:16px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;transition:border-color 200ms var(--ease),background-color 200ms var(--ease)}
+.opt:hover{border-color:var(--line-2)}
+.opt:has(input:checked){border-color:rgba(68,157,209,.6);background:rgba(68,157,209,.08)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .tx{flex:1}
+.opt b{display:block;font-weight:600}
+.opt .tx span{font-size:14px;color:var(--text-2)}
+.opt .pr{font-size:14px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.sw{flex:none;width:40px;height:24px;border-radius:12px;background:var(--line-2);position:relative;transition:background-color 200ms var(--ease)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--beige);transition:transform 250ms var(--ease)}
+.opt input:checked~.sw{background:var(--accent)}
+.opt input:checked~.sw::after{transform:translateX(16px)}
+.opt input[type=radio]~.sw{width:20px;height:20px;border-radius:50%;background:none;border:1.5px solid var(--line-2)}
+.opt input[type=radio]~.sw::after{top:3.5px;left:3.5px;width:10px;height:10px;transform:scale(0)}
+.opt input[type=radio]:checked~.sw{border-color:var(--accent);background:none}
+.opt input[type=radio]:checked~.sw::after{transform:scale(1);background:var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.sum{position:sticky;top:96px}
+.sum .lbl{font-size:14px;color:var(--text-2)}
+.total{font-family:var(--head);font-weight:700;font-size:clamp(40px,5vw,56px);letter-spacing:.02em;line-height:1.1;margin:4px 0}
+.monthly{font-size:15px;color:var(--petal-frost);min-height:24px;margin-bottom:24px}
+.lines{list-style:none;margin:0 0 24px;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--text-2)}
+.lines li{display:flex;justify-content:space-between;gap:12px}
+.lines li span:last-child{white-space:nowrap}
+.sum .btn{width:100%}
+.fine{font-size:13px;color:var(--text-3);margin-top:16px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.sum{position:static}}
 </style>
-<section class="band" id="prices">
-  <div class="wrap"><div class="glass win split rise">
-    <div><h2 data-t="prH">Prices</h2><p class="note" data-t="prN">Prices in US dollars. No VAT is added while the studio is VAT-exempt.</p></div>
-    <ul class="rate" id="rows"></ul>
-  </div></div>
-</section>
-
-<style>
-.head{margin:48px 0 24px}
-.head h2{margin-bottom:8px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;perspective:1200px}
-.card{position:relative;padding:12px 12px 24px;transition:transform 300ms var(--ease),box-shadow 300ms var(--ease)}
-.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--edge) inset,0 32px 56px -20px rgba(0,0,0,.28),0 6px 16px -6px rgba(0,0,0,.12)}
-.card .mini{aspect-ratio:16/10;border-radius:16px;margin-bottom:20px;box-shadow:0 0 0 1px var(--line)}
-.card h3{font-size:20px;line-height:28px;padding-inline:12px;margin-bottom:4px}
-.card p{color:var(--ink-2);padding-inline:12px;margin-bottom:16px}
-.card a{margin-inline:12px;font-weight:500;color:var(--acc-ink);text-decoration:none}
-.card a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
-@media(max-width:760px){.cards{grid-template-columns:1fr}}
-</style>
-<section class="band" id="work">
+<section class="sec grid-bg" id="pricing">
   <div class="wrap">
-    <div class="head rise"><h2 data-t="wkH">Sample pages</h2><p class="note" data-t="wkN">Both are fictional businesses, built to show the work.</p></div>
-    <div class="cards" id="cards"></div>
+    <h2 class="title title-c rv" data-t="prH">What your page costs</h2>
+    <p class="intro rv" data-t="prP">Every project is a little different. Pick what you need for a first figure. The exact price is fixed in writing after a short call.</p>
+    <div class="calc">
+      <div class="panel rv">
+        <p class="grp-h" data-t="baseH">Included in every page</p>
+        <ul class="base">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b data-t="b1">Design for your business</b><span data-t="b1s">Layout, colours and type that fit your brand</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b data-t="b2">Works on every screen</b><span data-t="b2s">Phone, tablet and desktop</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b data-t="b3">Help with the words</b><span data-t="b3s">Copy written with you, for your customers</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b data-t="b4">Contact form and basic SEO</b><span data-t="b4s">So people can find you and reach you</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b data-t="b5">Speed and accessibility checks</b><span data-t="b5s">Plus one round of changes</span></div></li>
+        </ul>
+        <p class="grp-h" data-t="addH">Add if you need it</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="lang2"><span class="tx"><b data-t="o1">Second language</b><span data-t="o1s">English and Hungarian with a language switch</span></span><span class="pr" data-p="lang2"></span><span class="sw" aria-hidden="true"></span></label>
+          <label class="opt"><input type="checkbox" name="extra"><span class="tx"><b data-t="o2">Extra sections</b><span data-t="o2s">Up to three more sections or a second page, two rounds of changes</span></span><span class="pr" data-p="extra"></span><span class="sw" aria-hidden="true"></span></label>
+        </div>
+        <p class="grp-h" id="careH" data-t="careH">Care after launch</p>
+        <div class="opts" role="radiogroup" aria-labelledby="careH">
+          <label class="opt"><input type="radio" name="care" value="none" checked><span class="tx"><b data-t="c0">No care plan</b><span data-t="c0s">You look after the page yourself</span></span><span class="sw" aria-hidden="true"></span></label>
+          <label class="opt"><input type="radio" name="care" value="basic"><span class="tx"><b data-t="c1">Basic care</b><span data-t="c1s">Uptime and SSL monitoring, backups, a short monthly report</span></span><span class="pr" data-p="basic"></span><span class="sw" aria-hidden="true"></span></label>
+          <label class="opt"><input type="radio" name="care" value="plus"><span class="tx"><b data-t="c2">Plus care</b><span data-t="c2s">Basic, plus speed and accessibility checks and up to one hour of edits a month</span></span><span class="pr" data-p="plus"></span><span class="sw" aria-hidden="true"></span></label>
+        </div>
+      </div>
+      <aside class="panel sum rv" aria-live="polite">
+        <p class="lbl" data-t="from">Your page, from</p>
+        <p class="total" id="total"></p>
+        <p class="monthly" id="monthly"></p>
+        <ul class="lines" id="lines"></ul>
+        <a class="btn" href="#contact" data-t="cta2">Get in touch</a>
+        <p class="fine" data-t="fine">A first estimate, not a binding offer. No VAT is added while the studio is VAT-exempt.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
 <style>
-.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps li{padding:20px;border-radius:16px;background:var(--glass-2);border:1px solid var(--edge);counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;margin-bottom:16px}
-.steps strong{display:block;font-weight:500;font-size:18px;line-height:28px;margin-bottom:4px}
-.steps span{color:var(--ink-2)}
+/* ---------- contact ---------- */
+.next{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:64px 0 48px;padding:0;list-style:none;counter-reset:s;text-align:left}
+.steps li{padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.1em;color:var(--accent);margin-bottom:16px}
+.steps b{display:block;font-weight:600;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--text-2)}
+.cta-box{max-width:640px;margin:0 auto;padding:clamp(28px,4vw,48px);border-radius:24px;background:linear-gradient(135deg,rgba(68,157,209,.14),rgba(148,93,94,.16));border:1px solid var(--line-2)}
+.cta-box h3{font-family:var(--head);font-weight:400;font-size:26px;letter-spacing:.04em;margin-bottom:12px}
+.cta-box p{color:var(--text-2);margin-bottom:24px}
+.cta-box .fine{margin:16px 0 0}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
-<section class="band">
-  <div class="wrap"><div class="glass win rise">
-    <h2 data-t="stH">How it works</h2>
-    <ol class="steps" id="steps"></ol>
-  </div></div>
+<section class="sec next" id="contact">
+  <div class="wrap">
+    <h2 class="title rv" data-t="ctH">Ready for the next step?</h2>
+    <p class="intro rv" data-t="ctP">Tell me about your business and what the page should do.</p>
+    <ol class="steps rv">
+      <li><b data-t="s1">Short call</b><span data-t="s1s">15 minutes on your goal, your customers and your deadline.</span></li>
+      <li><b data-t="s2">Fixed quote</b><span data-t="s2s">Scope and price in writing. Nothing starts without your yes.</span></li>
+      <li><b data-t="s3">Draft in days</b><span data-t="s3s">You see a working draft and send your changes.</span></li>
+      <li><b data-t="s4">Launch</b><span data-t="s4s">The page goes live, with a short guide to keep it updated.</span></li>
+    </ol>
+    <div class="cta-box rv">
+      <h3 data-t="boxH">Ask for a fixed quote</h3>
+      <p data-t="boxP">You get a reply and a fixed quote within one working day.</p>
+      <p class="fine" data-t="ctN">Contact email will be added before launch.</p>
+    </div>
+  </div>
 </section>
 
 <style>
-#contact .win{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
-#contact .lead{margin-bottom:12px}
-@media(max-width:760px){#contact .win{grid-template-columns:1fr;gap:16px}}
+/* ---------- faq ---------- */
+.faq{max-width:760px;margin:48px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;list-style:none;font-weight:600;font-size:17px;transition:color 200ms var(--ease)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--petal-frost)}
+.faq summary i{position:relative;flex:none;width:16px;height:16px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:7.25px;width:16px;height:1.5px;background:currentColor;transition:transform 300ms var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .ans{color:var(--text-2);padding:0 40px 24px 0;max-width:40rem}
 </style>
-<section class="band" id="contact">
-  <div class="wrap"><div class="glass win rise">
-    <h2 data-t="ctH">Ask for a quote</h2>
-    <div><p class="lead" data-t="ctP">Tell me about your business and what the page should do. You get a fixed quote within one working day.</p><p class="note" data-t="ctN">Contact email will be added before launch.</p></div>
-  </div></div>
+<section class="sec grid-bg" id="faq">
+  <div class="wrap">
+    <h2 class="title title-c rv" data-t="faqH">FAQ</h2>
+    <div class="faq rv" id="faqList"></div>
+  </div>
 </section>
 </main>
 
-<footer class="note" style="text-align:center;padding:32px 16px">© 2026 Ozayr Studio · Budapest</footer>
+<style>
+/* ---------- footer ---------- */
+.ftr{border-top:1px solid var(--line);padding:64px 0 120px}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.fcols h4{margin:0 0 12px;font-size:14px;font-weight:700}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fcols a{font-size:14px;color:var(--text-2);text-decoration:none;transition:color 200ms var(--ease)}
+.fcols a:hover{color:var(--text)}
+.fcols .logo{color:var(--text);font-size:15px}
+.fcols p{font-size:14px;color:var(--text-2);max-width:18rem;margin-top:12px}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--text-3)}
+@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+@media(min-width:821px){.ftr{padding-bottom:64px}}
+</style>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#e9edde" stroke-width="1.5"/><rect x="7" y="7" width="10" height="10" rx="3" fill="#449dd1"/></svg><span>Ozayr Studio</span></a><p data-t="fTag">Hand-coded landing pages for small businesses, in English and Hungarian.</p></div>
+      <div><h4 data-t="fSite">Website</h4><ul><li><a href="#work" data-t="nWork">Work</a></li><li><a href="#pricing" data-t="nPricing">Pricing</a></li><li><a href="#about" data-t="nAbout">About</a></li><li><a href="#faq" data-t="nFaq">FAQ</a></li></ul></div>
+      <div><h4 data-t="fSamples">Samples</h4><ul><li><a href="samples/mozgas-pont/">Mozgás Pont</a></li><li><a href="samples/halo-bike/">Halo Bike Repair</a></li></ul></div>
+      <div><h4 data-t="nContact">Contact</h4><ul><li><a href="#contact" data-t="fQuote">Ask for a quote</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Ozayr Studio</span><span data-t="fFrom">Web design from Budapest</span></div>
+  </div>
+</footer>
 
 <style>
-/* bottom tab bar: four equal cells, nested radii 28 → 22 → 16 */
-.tabbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;align-items:center;gap:4px;padding:6px;border-radius:28px;width:min(540px,calc(100vw - 24px))}
-.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;border-radius:22px;text-decoration:none;font-weight:500;font-size:12px;line-height:16px;color:var(--ink-3);transition:background-color 160ms var(--ease),color 160ms var(--ease),transform 120ms var(--ease)}
-.tabbar a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tabbar a:hover{color:var(--ink)}
-.tabbar a:active{transform:scale(.97)}
-.tabbar a[aria-current=true]{background:var(--glass-2);color:var(--ink);box-shadow:0 1px 0 var(--edge) inset,0 2px 8px rgba(0,0,0,.1)}
-.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;height:44px;padding:4px;margin-left:4px;border-radius:22px;background:var(--line)}
-.lang::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:18px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.14);transition:transform 300ms var(--ease)}
-.lang:has([data-l=hu][aria-pressed=true])::before{transform:translateX(100%)}
-.lang button{position:relative;font:inherit;font-weight:500;font-size:13px;border:0;border-radius:18px;background:transparent;color:var(--ink-3);cursor:pointer;transition:color 160ms var(--ease)}
-.lang button[aria-pressed=true]{color:var(--ink)}
-@media(max-width:400px){.tabbar a{height:52px}}
+/* ---------- phone tab bar (kept from your earlier request) ---------- */
+.tabbar{display:none}
+@media(max-width:820px){
+ .tabbar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;width:min(480px,calc(100vw - 24px));border-radius:20px;background:rgba(39,45,45,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line-2);box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;border-radius:14px;text-decoration:none;font-size:12px;font-weight:600;color:var(--text-3);transition:background-color 200ms var(--ease),color 200ms var(--ease)}
+ .tabbar a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .tabbar a[aria-current=true]{background:var(--surface-2);color:var(--text)}
+}
 </style>
-<nav class="tabbar glass" aria-label="Main">
-  <a href="#prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-t="navP">Prices</span></a>
-  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 8h18M8 21h8"/></svg><span data-t="navW">Samples</span></a>
-  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-t="navC">Contact</span></a>
-  <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></span>
+<nav class="tabbar" aria-label="Sections">
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 8h18M8 21h8"/></svg><span data-t="nWork">Work</span></a>
+  <a href="#pricing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-t="nPricing">Pricing</span></a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="nAbout">About</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-t="nContact">Contact</span></a>
 </nav>
 
 <script>
 {
+/* prices: English in US dollars, Hungarian in euros */
+const P={en:{base:480,lang2:160,extra:320,basic:49,plus:129},hu:{base:420,lang2:130,extra:270,basic:42,plus:110}};
+const money=(l,v)=>l==='en'?'$'+v.toLocaleString('en-US'):v.toLocaleString('hu-HU')+' €';
+
 const T={
- en:{navP:"Prices",navW:"Samples",navC:"Contact",h1:"A landing page that works, live in about a week",lead:"Fixed scope, fixed price, no surprises. Fast, accessible pages for small businesses, written in English, Hungarian or both.",cta:"Ask for a quote",cta2:"See samples",prH:"Prices",prN:"Prices in US dollars. No VAT is added while the studio is VAT-exempt.",wkH:"Sample pages",wkN:"Both are fictional businesses, built to show the work.",stH:"How it works",ctH:"Ask for a quote",ctP:"Tell me about your business and what the page should do. You get a fixed quote within one working day.",ctN:"Contact email will be added before launch.",open:"Open sample",
-  rows:[["One-page landing page","Design, copy help, mobile layout, contact form, basic SEO, speed and accessibility checks, one round of changes","$480"],["Landing page, two languages","Everything above, in English and Hungarian with a language switch","$640"],["Landing page plus extra sections","Up to three extra sections or a second page, two rounds of changes","$800"],["Care plan, basic","Monthly uptime and SSL monitoring, backups, a short report","$49 / month"],["Care plan, plus","Basic, plus speed and accessibility checks and up to one hour of edits a month","$129 / month"]],
-  steps:[["Short call","15 minutes on your goal, your customers and your deadline."],["Fixed quote","A clear scope and price in writing. Nothing starts without your yes."],["Draft in days","You see a working draft and send your changes."],["Launch","The page goes live, and you get a short guide to keep it updated."]],
-  cards:[["Mozgás Pont","A physiotherapy studio: treatments, first visit, booking form.","samples/mozgas-pont/"],["Halo Bike Repair","A mobile bike repair service: prices, districts, booking form.","samples/halo-bike/"]]},
- hu:{navP:"Árak",navW:"Minták",navC:"Kapcsolat",h1:"Működő landing oldal, nagyjából egy hét alatt",lead:"Rögzített tartalom, fix ár, meglepetések nélkül. Gyors, akadálymentes oldalak kisvállalkozásoknak, magyarul, angolul vagy mindkettőn.",cta:"Árajánlatot kérek",cta2:"Minták",prH:"Árak",prN:"Az árak euróban értendők. Alanyi adómentesség miatt áfát nem számolunk fel.",wkH:"Minta oldalak",wkN:"Mindkettő kitalált vállalkozás, a munka bemutatására készült.",stH:"Így dolgozunk",ctH:"Árajánlatkérés",ctP:"Írja meg, mivel foglalkozik, és mit kell tudnia az oldalnak. Egy munkanapon belül fix ajánlatot kap.",ctN:"Az e-mail cím az indulás előtt kerül fel.",open:"Minta megnyitása",
-  rows:[["Egyoldalas landing oldal","Design, segítség a szövegben, mobilos nézet, kapcsolati űrlap, alap SEO, sebesség- és akadálymentességi ellenőrzés, egy kör módosítás","420 €"],["Landing oldal két nyelven","A fentiek magyarul és angolul, nyelvváltóval","550 €"],["Landing oldal extra szekciókkal","Legfeljebb három extra szekció vagy egy második oldal, két kör módosítás","690 €"],["Karbantartás, alap","Havi elérhetőség- és SSL-figyelés, mentések, rövid jelentés","42 € / hó"],["Karbantartás, plusz","Az alap csomag, plusz sebesség- és akadálymentességi ellenőrzés és havi legfeljebb egy óra módosítás","110 € / hó"]],
-  steps:[["Rövid hívás","15 perc a céljairól, az ügyfeleiről és a határidőről."],["Fix ajánlat","Írásban rögzített tartalom és ár. Az Ön igenje nélkül semmi nem indul."],["Vázlat napok alatt","Működő vázlatot kap, és elküldi a módosításait."],["Indulás","Az oldal élesbe megy, és rövid útmutatót kap a frissítéshez."]],
-  cards:[["Mozgás Pont","Gyógytorna stúdió: kezelések, első alkalom, időpontfoglalás.","samples/mozgas-pont/"],["Halo Bike Repair","Mobil kerékpárszerviz: árak, kerületek, foglalás.","samples/halo-bike/"]]}
+en:{nWork:"Work",nPricing:"Pricing",nAbout:"About",nFaq:"FAQ",nContact:"Contact",
+ eyebrow:"Web design from Budapest",h1:"A Landing Page That Works",lead:"Fixed scope, fixed price, live in about a week. Fast, accessible pages for small businesses, in English, Hungarian or both.",cta:"Start a project",cue:"scroll to explore",
+ workH:"Work",workP:"Two sample pages for fictional businesses, built the same way as client work. Both are live, so open them on your phone too.",
+ p1a:"A physiotherapy studio in Budapest that needs patients to understand the first visit before they book.",p1b:"The page leads with a calm promise, explains treatments and what to bring, and ends in a short booking form. Hungarian and English share one layout with a language switch.",
+ p2a:"A mobile bike repair service that comes to the customer, so price and area have to be clear at a glance.",p2b:"Bold yellow and black, a fixed price board, the districts it covers and a booking form that asks only what the mechanic needs.",
+ tg1:"Two languages",tg2:"Booking form",tg3:"Mobile first",tg4:"Price board",tg5:"Service area",open:"Open sample",
+ aboutH:"Meet the person behind the pages",figR:"EN · HU",hey:"Hey,",
+ ab1:"I'm the person behind <strong>Ozayr Studio</strong>. I design and hand-code landing pages for small businesses in Budapest and beyond, in English, Hungarian or both.",
+ ab2:"No page builders and no templates. Each page is written for your customers, checked on real phones, built to load fast and to work with screen readers and keyboards.",
+ ab3:"You talk to the person who builds your page, from the first call to launch.",
+ f1b:"~1 week",f1s:"from content to launch",f2b:"Fixed",f2s:"price, agreed in writing",f3s:"one page, two languages",
+ prH:"What your page costs",prP:"Every project is a little different. Pick what you need for a first figure. The exact price is fixed in writing after a short call.",
+ baseH:"Included in every page",b1:"Design for your business",b1s:"Layout, colours and type that fit your brand",b2:"Works on every screen",b2s:"Phone, tablet and desktop",b3:"Help with the words",b3s:"Copy written with you, for your customers",b4:"Contact form and basic SEO",b4s:"So people can find you and reach you",b5:"Speed and accessibility checks",b5s:"Plus one round of changes",
+ addH:"Add if you need it",o1:"Second language",o1s:"English and Hungarian with a language switch",o2:"Extra sections",o2s:"Up to three more sections or a second page, two rounds of changes",
+ careH:"Care after launch",c0:"No care plan",c0s:"You look after the page yourself",c1:"Basic care",c1s:"Uptime and SSL monitoring, backups, a short monthly report",c2:"Plus care",c2s:"Basic, plus speed and accessibility checks and up to one hour of edits a month",
+ from:"Your page, from",perMonth:"/ month",plusCare:"plus {x} a month for care",lBase:"One-page landing page",cta2:"Get in touch",fine:"A first estimate, not a binding offer. No VAT is added while the studio is VAT-exempt.",
+ ctH:"Ready for the next step?",ctP:"Tell me about your business and what the page should do.",
+ s1:"Short call",s1s:"15 minutes on your goal, your customers and your deadline.",s2:"Fixed quote",s2s:"Scope and price in writing. Nothing starts without your yes.",s3:"Draft in days",s3s:"You see a working draft and send your changes.",s4:"Launch",s4s:"The page goes live, with a short guide to keep it updated.",
+ boxH:"Ask for a fixed quote",boxP:"You get a reply and a fixed quote within one working day.",ctN:"Contact email will be added before launch.",
+ faqH:"FAQ",
+ faq:[["How much does a landing page cost?","A one-page landing page starts at {base}. A second language or extra sections add to that, and the calculator above gives you a first figure. After a short call you get a fixed price in writing."],
+  ["What do I need to get started?","A short description of your business and services, your logo if you have one, and a few photos. Don't worry if the words aren't ready, writing them with you is part of the work."],
+  ["How long does a project take?","Most landing pages are live in about a week once I have your content. Bigger pages with extra sections take a little longer, and you know the date before we start."],
+  ["What if I don't like the design?","You see a working draft before anything goes live. Every package includes at least one round of changes, and we agree the direction together before the detailed work starts."],
+  ["Can I update the content later?","Yes. The Plus care plan includes up to an hour of edits each month. Without a plan, small changes are quoted when you need them."],
+  ["Are there monthly costs?","Only if you choose a care plan. The care plans are optional. Fees for your own domain or hosting are paid directly to your provider."],
+  ["Do you help after launch?","Yes. The care plans cover monitoring, backups and reports, and Plus adds regular checks and edits. You can also simply get in touch when something comes up."]],
+ fTag:"Hand-coded landing pages for small businesses, in English and Hungarian.",fSite:"Website",fSamples:"Samples",fQuote:"Ask for a quote",fFrom:"Web design from Budapest"},
+hu:{nWork:"Munkák",nPricing:"Árak",nAbout:"Rólam",nFaq:"GYIK",nContact:"Kapcsolat",
+ eyebrow:"Webdesign Budapestről",h1:"Működő Landing Oldal",lead:"Rögzített tartalom, fix ár, nagyjából egy hét alatt élesben. Gyors, akadálymentes oldalak kisvállalkozásoknak, magyarul, angolul vagy mindkettőn.",cta:"Projekt indítása",cue:"görgess tovább",
+ workH:"Munkák",workP:"Két minta oldal kitalált vállalkozásoknak, ugyanúgy építve, mint az ügyfélmunkák. Mindkettő él, nézd meg telefonon is.",
+ p1a:"Budapesti gyógytorna stúdió, ahol a páciensnek foglalás előtt értenie kell, mi vár rá az első alkalommal.",p1b:"Az oldal nyugodt ígérettel indul, bemutatja a kezeléseket és hogy mit hozzon a vendég, majd rövid foglalási űrlappal zárul. A magyar és az angol változat egy elrendezésen osztozik, nyelvváltóval.",
+ p2a:"Mobil kerékpárszerviz, amely az ügyfélhez megy, ezért az árnak és a területnek első pillantásra érthetőnek kell lennie.",p2b:"Erős sárga és fekete, fix árlista, a lefedett kerületek és egy foglalási űrlap, amely csak azt kérdezi, amire a szerelőnek szüksége van.",
+ tg1:"Két nyelv",tg2:"Foglalási űrlap",tg3:"Mobilra tervezve",tg4:"Árlista",tg5:"Szolgáltatási terület",open:"Minta megnyitása",
+ aboutH:"Ismerd meg, ki áll az oldalak mögött",figR:"HU · EN",hey:"Szia,",
+ ab1:"én állok az <strong>Ozayr Studio</strong> mögött. Landing oldalakat tervezek és kódolok kézzel kisvállalkozásoknak Budapesten és máshol, magyarul, angolul vagy mindkét nyelven.",
+ ab2:"Nincs oldalépítő és nincs sablon. Minden oldal a te ügyfeleidnek szól, valódi telefonokon tesztelve, gyors betöltésre és képernyőolvasós, billentyűzetes használatra készítve.",
+ ab3:"Az első hívástól az indulásig azzal beszélsz, aki az oldalt építi.",
+ f1b:"~1 hét",f1s:"a tartalomtól az indulásig",f2b:"Fix",f2s:"ár, írásban rögzítve",f3s:"egy oldal, két nyelven",
+ prH:"Mennyibe kerül az oldalad",prP:"Minden projekt kicsit más. Válaszd ki, mire van szükséged, és kapsz egy első becslést. A pontos árat egy rövid hívás után írásban rögzítjük.",
+ baseH:"Minden oldalban benne van",b1:"A vállalkozásodra szabott design",b1s:"Elrendezés, színek és betűk a márkádhoz",b2:"Minden képernyőn működik",b2s:"Telefon, tablet és asztali gép",b3:"Segítség a szövegben",b3s:"Veled együtt írt szöveg az ügyfeleidnek",b4:"Kapcsolati űrlap és alap SEO",b4s:"Hogy megtaláljanak és elérjenek",b5:"Sebesség- és akadálymentességi ellenőrzés",b5s:"Plusz egy kör módosítás",
+ addH:"Ha szükséged van rá",o1:"Második nyelv",o1s:"Magyar és angol, nyelvváltóval",o2:"Extra szekciók",o2s:"Legfeljebb három további szekció vagy egy második oldal, két kör módosítás",
+ careH:"Karbantartás indulás után",c0:"Nincs karbantartás",c0s:"Az oldalt te gondozod",c1:"Alap karbantartás",c1s:"Elérhetőség- és SSL-figyelés, mentések, rövid havi jelentés",c2:"Plusz karbantartás",c2s:"Az alap csomag, plusz sebesség- és akadálymentességi ellenőrzés és havi legfeljebb egy óra módosítás",
+ from:"Az oldalad, már",perMonth:"/ hó",plusCare:"plusz havi {x} karbantartás",lBase:"Egyoldalas landing oldal",cta2:"Kapcsolatfelvétel",fine:"Első becslés, nem kötelező érvényű ajánlat. Alanyi adómentesség miatt áfát nem számolunk fel.",
+ ctH:"Készen állsz a következő lépésre?",ctP:"Írd meg, mivel foglalkozol, és mit kell tudnia az oldalnak.",
+ s1:"Rövid hívás",s1s:"15 perc a céljaidról, az ügyfeleidről és a határidőről.",s2:"Fix ajánlat",s2s:"Tartalom és ár írásban. A te igened nélkül semmi nem indul.",s3:"Vázlat napok alatt",s3s:"Működő vázlatot kapsz, és elküldöd a módosításaidat.",s4:"Indulás",s4s:"Az oldal élesbe megy, és rövid útmutatót kapsz a frissítéshez.",
+ boxH:"Kérj fix árajánlatot",boxP:"Egy munkanapon belül választ és fix ajánlatot kapsz.",ctN:"Az e-mail cím az indulás előtt kerül fel.",
+ faqH:"GYIK",
+ faq:[["Mennyibe kerül egy landing oldal?","Egy egyoldalas landing oldal {base}-tól indul. A második nyelv vagy az extra szekciók ezt növelik, a fenti kalkulátor első becslést ad. Egy rövid hívás után írásban rögzített fix árat kapsz."],
+  ["Mire van szükség az induláshoz?","Rövid leírásra a vállalkozásodról és a szolgáltatásaidról, a logódra, ha van, és néhány fotóra. Ha a szöveg még nincs kész, semmi gond, a megírása a munka része."],
+  ["Mennyi ideig tart egy projekt?","A legtöbb landing oldal nagyjából egy héttel azután élesedik, hogy megkaptam a tartalmat. A nagyobb, extra szekciós oldalak kicsit tovább tartanak, és a dátumot az indulás előtt tudod."],
+  ["Mi van, ha nem tetszik a design?","Működő vázlatot látsz, mielőtt bármi élesbe menne. Minden csomag legalább egy kör módosítást tartalmaz, és az irányt együtt rögzítjük a részletes munka előtt."],
+  ["Később frissíthetem a tartalmat?","Igen. A Plusz karbantartás havi legfeljebb egy óra módosítást tartalmaz. Csomag nélkül a kisebb változtatásokat igény szerint árazom."],
+  ["Vannak havi költségek?","Csak ha karbantartási csomagot választasz, ezek opcionálisak. A saját domain vagy tárhely díját közvetlenül a szolgáltatódnak fizeted."],
+  ["Segítesz az indulás után is?","Igen. A karbantartási csomagok figyelést, mentést és jelentést tartalmaznak, a Plusz rendszeres ellenőrzést és módosítást is. Bármikor írhatsz, ha valami felmerül."]],
+ fTag:"Kézzel kódolt landing oldalak kisvállalkozásoknak, magyarul és angolul.",fSite:"Weboldal",fSamples:"Minták",fQuote:"Árajánlatkérés",fFrom:"Webdesign Budapestről"}
 };
 
-/* scale each live miniature to its box */
-const ro='ResizeObserver' in window?new ResizeObserver(es=>es.forEach(e=>fit(e.target))):null;
-function fit(box){
- const f=box.querySelector('iframe'),w=+box.dataset.w,s=box.clientWidth/w;
- if(!s)return;
- f.style.width=w+'px';f.style.height=(box.clientHeight/s)+'px';f.style.transform=`scale(${s})`;
-}
-function minis(){document.querySelectorAll('.mini').forEach(b=>{fit(b);ro&&ro.observe(b)})}
+let L='en';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const HTML_KEYS=new Set(['ab1']);
 
-let io;
-function watch(){
- if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
- io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
- document.querySelectorAll('.rise:not(.in)').forEach(e=>io.observe(e));
+function calc(){
+ const p=P[L],d=T[L],lang2=$('[name=lang2]').checked,extra=$('[name=extra]').checked,care=$('[name=care]:checked').value;
+ const once=p.base+(lang2?p.lang2:0)+(extra?p.extra:0);
+ $('#total').textContent=money(L,once);
+ $('#monthly').textContent=care==='none'?'':d.plusCare.replace('{x}',money(L,p[care]));
+ const rows=[[d.lBase,money(L,p.base)]];
+ if(lang2)rows.push([d.o1,'+'+money(L,p.lang2)]);
+ if(extra)rows.push([d.o2,'+'+money(L,p.extra)]);
+ if(care!=='none')rows.push([care==='basic'?d.c1:d.c2,money(L,p[care])+' '+d.perMonth]);
+ $('#lines').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
 }
-
 function render(l){
- const d=T[l];document.documentElement.lang=l;
- document.querySelectorAll('[data-t]').forEach(e=>{if(typeof d[e.dataset.t]==='string')e.textContent=d[e.dataset.t]});
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
- document.getElementById('rows').innerHTML=d.rows.map(r=>`<li><div class="rl"><strong>${r[0]}</strong><span class="dots" aria-hidden="true"></span><span class="pr">${r[2]}</span></div><p>${r[1]}</p></li>`).join('');
- document.getElementById('steps').innerHTML=d.steps.map(s=>`<li><strong>${s[0]}</strong><span>${s[1]}</span></li>`).join('');
- const cards=document.getElementById('cards');
- if(!cards.children.length){
-  cards.innerHTML=d.cards.map(c=>`<article class="card glass"><div class="mini" data-w="1280"><iframe src="${c[2]}" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div><h3>${c[0]}</h3><p></p><a href="${c[2]}"></a></article>`).join('');
- }
- [...cards.children].forEach((el,i)=>{el.querySelector('p').textContent=d.cards[i][1];el.querySelector('a').textContent=d.open+' →'});
+ L=l;const d=T[l];document.documentElement.lang=l;
+ $$('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(typeof v!=='string')return;HTML_KEYS.has(e.dataset.t)?e.innerHTML=v:e.textContent=v});
+ $$('.lng button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ $$('[data-p]').forEach(e=>{const k=e.dataset.p,v=money(l,P[l][k]);e.textContent=(k==='basic'||k==='plus')?v+' '+d.perMonth:'+'+v});
+ const open=$$('#faqList details').map(x=>x.open);
+ $('#faqList').innerHTML=d.faq.map((q,i)=>`<details${open[i]?' open':''}><summary>${q[0]}<i aria-hidden="true"></i></summary><p class="ans">${q[1].replace('{base}',money(l,P[l].base))}</p></details>`).join('');
+ calc();
  try{localStorage.setItem('oz-lang',l)}catch(e){}
- watch();
 }
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+$$('.lng button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+$$('.opt input').forEach(i=>i.addEventListener('change',calc));
 let s='en';try{s=localStorage.getItem('oz-lang')||'en'}catch(e){}
 render(T[s]?s:'en');
-minis();
 
-/* depth: the window stack turns gently toward the pointer */
-const st=document.getElementById('stack');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
- addEventListener('pointermove',e=>{
-  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-  st.style.setProperty('--rx',(-12+x*10).toFixed(2));
-  st.style.setProperty('--ry',(5-y*6).toFixed(2));
- },{passive:true});
+/* live miniatures */
+const ro='ResizeObserver' in window?new ResizeObserver(es=>es.forEach(e=>fit(e.target))):null;
+function fit(box){const f=box.querySelector('iframe'),w=+box.dataset.w,k=box.clientWidth/w;if(!k)return;f.style.width=w+'px';f.style.height=(box.clientHeight/k)+'px';f.style.transform=`scale(${k})`}
+$$('.mini').forEach(b=>{fit(b);ro&&ro.observe(b)});
+
+/* reveal on scroll */
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ $$('.rv').forEach(e=>io.observe(e));
+}else $$('.rv').forEach(e=>e.classList.add('in'));
+
+/* header turns solid after the hero */
+const hdr=$('#hdr');const solid=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',solid,{passive:true});solid();
+
+/* active section in nav and tab bar */
+if('IntersectionObserver' in window){
+ const links=$$('.nav a,.tabbar a');
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+e.target.id)))}),{rootMargin:'-45% 0px -50% 0px'});
+ ['work','about','pricing','faq','contact'].forEach(id=>so.observe(document.getElementById(id)));
 }
 
-/* tab bar: mark the section in view */
-const tabs=[...document.querySelectorAll('.tabbar a')];
-if('IntersectionObserver' in window){
- const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.setAttribute('aria-current',String(t.hash==='#'+e.target.id)))}),{rootMargin:'-45% 0px -45% 0px'});
- ['prices','work','contact'].forEach(id=>so.observe(document.getElementById(id)));
+/* hero object leans gently toward the pointer */
+const sl=$('#slabs');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
+ addEventListener('pointermove',e=>{sl.style.setProperty('--tx',((e.clientX/innerWidth-.5)*10).toFixed(2)+'deg');sl.style.setProperty('--ty',((e.clientY/innerHeight-.5)*-8).toFixed(2)+'deg')},{passive:true});
 }
 }
 </script>
