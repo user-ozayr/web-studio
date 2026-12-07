@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo Bike Repair – sample</title>
+<meta name="claude:search" content="A bilingual English and Hungarian sample landing page for a fictional mobile bike repair service in Budapest. Visitors switch language, compare service prices, check which districts are covered and fill in a booking request. Bold signal yellow and black with a large drawn spinning bicycle wheel; a portfolio piece for a web studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick, direct, a bit cheeky; a mechanic who shows up on time
+   IDEA: a bike workshop's price board, painted on a yellow van door
+   PICTURE: one huge drawn wheel with spokes and a hub, slowly turning
+   COLOUR and TYPE: signal yellow #ffd23f field, near-black #141414, chain blue #2f6fde accent; Archivo
+   LAYOUT: yellow hero with wheel, black price board, white coverage and form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--y:#ffd23f;--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#4b4b4b,#b8b8b8);--acc:#2f6fde;--line:light-dark(#e7e7e7,#2c2c2c);--panel:light-dark(#f6f6f4,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:900}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:#141414;color:#ffd23f;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--y);color:#141414}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto 28px}
+.logo{font-weight:900;font-size:22px;text-decoration:none;color:inherit;letter-spacing:-.01em}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:700;align-items:center}
+.top nav a{color:inherit;text-decoration:none;padding:10px 0}
+.lang{display:inline-flex;border:2px solid #141414;border-radius:10px;overflow:hidden}
+.lang button{font:inherit;font-weight:800;font-size:14px;min-height:40px;min-width:48px;border:0;background:transparent;color:#141414;cursor:pointer}
+.lang button[aria-pressed=true]{background:#141414;color:#ffd23f}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:900}
+.hero p{font-size:18px;max-width:32em}
+.hero .note{color:#3a3a3a}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px;padding:0;list-style:none}
+.chips li{background:#141414;color:#ffd23f;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
+.wheel{width:100%;max-width:470px;aspect-ratio:1/1;justify-self:center}
+.spin{transform-origin:200px 200px;animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.wheel{max-width:320px}}
+</style>
+<section class="hero band">
+  <header class="top">
+    <a class="logo" href="#">HALO BIKE REPAIR</a>
+    <nav>
+      <a href="#prices" data-t="navP">Prices</a><a href="#area" data-t="navA">Area</a><a href="#book" data-t="navB">Book</a>
+      <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></span>
+    </nav>
+  </header>
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Your bike, fixed at your door</h1>
+      <p data-t="lead">A mobile workshop for Budapest. Book a slot, we come to your home or office, and most repairs are done on the spot in under an hour.</p>
+      <ul class="chips"><li data-t="c1">Same-week slots</li><li data-t="c2">Fixed prices</li><li data-t="c3">Parts at cost + labour</li></ul>
+      <a class="btn" href="#book" data-t="cta">Book a repair</a>
+      <p class="note" data-t="sample">Sample website for a fictional business – portfolio work.</p>
+    </div>
+    <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="A drawn bicycle wheel">
+      <ellipse cx="200" cy="384" rx="140" ry="10" fill="#141414" opacity=".18"/>
+      <g class="spin">
+        <circle cx="200" cy="200" r="178" fill="none" stroke="#141414" stroke-width="26"/>
+        <circle cx="200" cy="200" r="178" fill="none" stroke="#3a3a3a" stroke-width="26" stroke-dasharray="3 12"/>
+        <circle cx="200" cy="200" r="158" fill="none" stroke="#141414" stroke-width="8"/>
+        <circle cx="200" cy="200" r="161" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>
+        <g id="spokes" stroke="#141414" stroke-width="2.2"></g>
+        <circle cx="200" cy="200" r="30" fill="#141414"/>
+        <circle cx="200" cy="200" r="14" fill="#2f6fde"/>
+        <circle cx="194" cy="194" r="4" fill="#fff" opacity=".6"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.board{background:#141414;color:#f2f2f2}
+.board .note{color:#b8b8b8}
+.list{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid #333}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid #333}
+.list strong{font-size:19px}
+.list span{color:#b8b8b8;grid-column:1}
+.list b{grid-row:1/3;grid-column:2;align-self:center;font-size:20px;color:#ffd23f;white-space:nowrap;font-weight:900}
+</style>
+<section class="band board" id="prices">
+  <div class="wrap">
+    <h2 data-t="prH">Fixed prices</h2>
+    <p class="note" data-t="prN">Sample prices. Call-out included inside the covered districts.</p>
+    <ul class="list" id="prc"></ul>
+  </div>
+</section>
+
+<style>
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.dist{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.dist li{border:2px solid var(--ink);border-radius:8px;padding:6px 12px;font-weight:700;min-width:54px;text-align:center}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:800;cursor:pointer;min-height:28px}
+@media(max-width:760px){.area .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band area" id="area">
+  <div class="wrap">
+    <div>
+      <h2 data-t="arH">Where we come</h2>
+      <p data-t="arP">These districts are covered with no extra fee. Elsewhere in Budapest, ask and we'll quote.</p>
+      <ul class="dist" id="dist"></ul>
+    </div>
+    <div class="faq" id="faq"><h2 data-t="fqH">Questions</h2></div>
+  </div>
+</section>
+
+<style>
+.book{background:var(--panel)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:100px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ok{display:none;background:var(--y);color:#141414;border-radius:10px;padding:18px;font-weight:700}
+@media(max-width:760px){.book .wrap,.row{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="book">
+  <div class="wrap">
+    <div>
+      <h2 data-t="bkH">Book a repair</h2>
+      <p data-t="bkP">Pick a service and a time window. We confirm by phone the same day.</p>
+      <p class="note" data-t="formN">This is a sample form: it sends no data.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label><span data-t="lN">Name</span><input name="n" autocomplete="name" required></label>
+        <label><span data-t="lP">Phone</span><input name="t" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="row">
+        <label><span data-t="lS">Service</span><select name="s" id="s"></select></label>
+        <label><span data-t="lD">District</span><select name="d" id="d"></select></label>
+      </div>
+      <label><span data-t="lW">Time window</span><select name="w" id="w"></select></label>
+      <label><span data-t="lM">What's wrong? (optional)</span><textarea name="m"></textarea></label>
+      <button class="btn" type="submit" data-t="cta">Book a repair</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band note" style="padding-block:28px" data-t="foot">Halo Bike Repair is a fictional business. This page is a sample made for a web studio's portfolio.</footer>
+
+<script>
+{
+const D=["I","II","V","VI","VII","VIII","IX","XI","XII","XIII"];
+const T={
+ en:{navP:"Prices",navA:"Area",navB:"Book",h1:"Your bike, fixed at your door",lead:"A mobile workshop for Budapest. Book a slot, we come to your home or office, and most repairs are done on the spot in under an hour.",c1:"Same-week slots",c2:"Fixed prices",c3:"Parts at cost + labour",cta:"Book a repair",sample:"Sample website for a fictional business – portfolio work.",prH:"Fixed prices",prN:"Sample prices. Call-out included inside the covered districts.",arH:"Where we come",arP:"These districts are covered with no extra fee. Elsewhere in Budapest, ask and we'll quote.",fqH:"Questions",bkH:"Book a repair",bkP:"Pick a service and a time window. We confirm by phone the same day.",formN:"This is a sample form: it sends no data.",lN:"Name",lP:"Phone",lS:"Service",lD:"District",lW:"Time window",lM:"What's wrong? (optional)",foot:"Halo Bike Repair is a fictional business. This page is a sample made for a web studio's portfolio.",other:"Other",
+  prc:[["Flat tyre","Inner tube swap, tyre check, pressure set","HUF 6,500"],["Brake tune","Pads checked, cables adjusted, both wheels","HUF 8,000"],["Gear tune","Derailleur and cable adjustment, chain cleaned","HUF 9,000"],["Full service","Everything above plus bearings, bolts and wheel truing","HUF 22,000"],["E-bike check","Battery contacts, display errors, drivetrain wear","HUF 12,000"]],
+  faq:[["Do I need to be home?","Yes, or leave the bike with someone. We need a little space by the door or in a courtyard."],["What if a part is missing?","We carry common parts. If yours is rare, we order it and come back at no extra call-out fee."],["How do I pay?","By card or bank transfer after the repair. You get an invoice either way."]],
+  when:["Morning (8–12)","Afternoon (12–16)","Evening (16–20)"],miss:"Please enter your name and phone number.",done:n=>`Thanks, ${n}! This is a sample page, so nothing was sent. On a real site, your booking confirmation would appear here.`},
+ hu:{navP:"Árak",navA:"Körzet",navB:"Foglalás",h1:"Kerékpárjavítás az ajtaja előtt",lead:"Mobil szerviz Budapesten. Foglaljon időpontot, mi kimegyünk otthonába vagy irodájába, és a legtöbb javítás egy órán belül kész a helyszínen.",c1:"Időpont még a héten",c2:"Fix árak",c3:"Alkatrész beszerzési áron + munkadíj",cta:"Javítást foglalok",sample:"Minta weboldal egy kitalált vállalkozás számára – portfólió munka.",prH:"Fix árak",prN:"Minta árak. A kiszállás a lefedett kerületekben benne van az árban.",arH:"Hova megyünk",arP:"Ezekbe a kerületekbe felár nélkül megyünk. Budapest más részeire kérjen ajánlatot.",fqH:"Kérdések",bkH:"Javítás foglalása",bkP:"Válasszon szolgáltatást és idősávot. Még aznap telefonon visszaigazoljuk.",formN:"Ez egy minta űrlap: nem küld el adatot.",lN:"Név",lP:"Telefon",lS:"Szolgáltatás",lD:"Kerület",lW:"Idősáv",lM:"Mi a gond? (nem kötelező)",foot:"A Halo Bike Repair egy kitalált vállalkozás. Ez az oldal egy webstúdió portfóliójához készült minta.",other:"Egyéb",
+  prc:[["Defekt","Belsőcsere, gumi ellenőrzése, nyomás beállítása","6 500 Ft"],["Fékbeállítás","Fékbetétek ellenőrzése, bowdenek állítása, mindkét kerék","8 000 Ft"],["Váltóbeállítás","Váltó és bowden állítása, lánctisztítás","9 000 Ft"],["Teljes szerviz","Minden fenti, plusz csapágyak, csavarok és kerékcentrírozás","22 000 Ft"],["E-bike átvizsgálás","Akkumulátor-érintkezők, kijelzőhibák, hajtáslánc kopása","12 000 Ft"]],
+  faq:[["Otthon kell lennem?","Igen, vagy hagyja a kerékpárt valakinél. Egy kis hely kell az ajtó előtt vagy az udvaron."],["Mi van, ha nincs meg az alkatrész?","A gyakori alkatrészeket magunknál tartjuk. Ha ritkább kell, megrendeljük, és külön kiszállási díj nélkül visszajövünk."],["Hogyan fizetek?","Kártyával vagy átutalással a javítás után. Számlát minden esetben kap."]],
+  when:["Délelőtt (8–12)","Délután (12–16)","Este (16–20)"],miss:"Kérjük, adja meg a nevét és a telefonszámát.",done:n=>`Köszönjük, ${n}! Ez egy minta oldal, ezért semmit nem küldtünk el – egy valódi oldalon itt érkezne a foglalás visszaigazolása.`}
+};
+let L='en';
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+function render(l){
+ L=l;const d=T[l];document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>{if(typeof d[e.dataset.t]==='string')e.textContent=d[e.dataset.t]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ document.getElementById('prc').innerHTML=d.prc.map(p=>`<li><strong>${p[0]}</strong><span>${p[1]}</span><b>${p[2]}</b></li>`).join('');
+ const fq=document.getElementById('faq');fq.querySelectorAll('details').forEach(x=>x.remove());
+ fq.insertAdjacentHTML('beforeend',d.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(''));
+ document.getElementById('s').innerHTML=d.prc.map(p=>`<option>${p[0]}</option>`).join('');
+ document.getElementById('d').innerHTML=D.map(x=>`<option>${x}.</option>`).join('')+`<option>${d.other}</option>`;
+ document.getElementById('w').innerHTML=d.when.map(x=>`<option>${x}</option>`).join('');
+ ok.style.display='none';
+ try{localStorage.setItem('halo-lang',l)}catch(e){}
+}
+document.getElementById('dist').innerHTML=D.map(x=>`<li>${x}.</li>`).join('');
+let sp='';for(let i=0;i<32;i++){const a=i*Math.PI/16,b=a+(i%2?.35:-.35);sp+=`<line x1="${200+18*Math.cos(b)}" y1="${200+18*Math.sin(b)}" x2="${200+156*Math.cos(a)}" y2="${200+156*Math.sin(a)}"/>`}
+document.getElementById('spokes').innerHTML=sp;
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+let saved='en';try{saved=localStorage.getItem('halo-lang')||'en'}catch(e){}
+render(T[saved]?saved:'en');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const n=f.n.value.trim(),t=f.t.value.trim();ok.style.display='block';
+ ok.textContent=(!n||!t)?T[L].miss:T[L].done(n);
+});
+}
+</script>
+</body>
+</html>

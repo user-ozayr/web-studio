@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mozgás Pont – sample</title>
+<meta name="claude:search" content="A bilingual English and Hungarian sample landing page for a fictional Budapest physiotherapy studio. Visitors switch language, read about treatments and prices, see how a first visit works and fill in a booking request form. Warm clay and deep blue colours with a large drawn spine-and-sunrise illustration; a portfolio piece for a web studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, reassuring; a clinic that explains before it treats
+   IDEA: an anatomy wall chart turned into a friendly poster
+   PICTURE: a large drawn spine of soft stacked discs inside a sunrise arc
+   COLOUR and TYPE: clay #e9d3c0 field, deep blue #16324f ink, coral #e4572e accent; Plus Jakarta Sans
+   LAYOUT: full-bleed clay hero, white service band, blue booking band */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f3,#0f1a26);--clay:light-dark(#e9d3c0,#2a2320);--ink:light-dark(#16324f,#e8eef5);--soft:light-dark(#4a6178,#a9bccd);--acc:#e4572e;--card:light-dark(#ffffff,#172636);--line:light-dark(#e6dcd2,#26384a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);background:var(--clay)}
+.logo{font-weight:800;font-size:20px;text-decoration:none}
+.logo span{color:var(--acc)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;align-items:center}
+.top nav a{text-decoration:none;padding:10px 0}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-weight:700;font-size:14px;min-height:40px;min-width:48px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--clay)}
+.hero{background:var(--clay)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+.hero p{font-size:18px;color:var(--soft);max-width:34em}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 28px;padding:0;list-style:none;font-weight:600}
+.art{aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+.art .disc{animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-4px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{max-width:360px}}
+</style>
+<header class="top">
+  <a class="logo" href="#">Mozgás<span>·</span>Pont</a>
+  <nav>
+    <a href="#treatments" data-t="navT">Treatments</a><a href="#first" data-t="navF">First visit</a><a href="#book" data-t="navB">Book</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></span>
+  </nav>
+</header>
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">Move without pain, one step at a time</h1>
+      <p data-t="lead">Physiotherapy and manual therapy in Budapest's 13th district. First we find where the pain comes from, then we treat it, and you go home with exercises.</p>
+      <ul class="facts"><li data-t="f1">60-minute first assessment</li><li data-t="f2">Weekdays 7:00–20:00</li><li data-t="f3">No referral needed</li></ul>
+      <a class="btn" href="#book" data-t="cta">Request an appointment</a>
+      <p class="note" data-t="sample">Sample website for a fictional practice – portfolio work.</p>
+    </div>
+    <svg class="art" viewBox="0 0 400 400" role="img" aria-label="Drawn spine in front of a sunrise">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a072"/><stop offset="1" stop-color="#e4572e"/></linearGradient>
+        <linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#2b5a86"/><stop offset="1" stop-color="#16324f"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="230" r="150" fill="url(#sun)" opacity=".9"/>
+      <path d="M40 330h320" stroke="#16324f" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+      <ellipse cx="200" cy="336" rx="110" ry="12" fill="#16324f" opacity=".15"/>
+      <g id="spine"></g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:20px}
+.price{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:700;white-space:nowrap}
+</style>
+<section class="band" id="treatments">
+  <div class="wrap">
+    <h2 data-t="svcH">Treatments</h2>
+    <p class="note" data-t="svcN">Sample prices.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:0;list-style:none}
+.steps li{position:relative;padding-top:56px}
+.steps li::before{content:attr(data-n);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--clay);display:grid;place-items:center;font-weight:800;font-size:18px}
+.steps strong{display:block;font-size:18px;margin-bottom:4px}
+</style>
+<section class="band" id="first" style="background:var(--card)">
+  <div class="wrap">
+    <h2 data-t="stH">What happens on your first visit</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<style>
+.book{background:var(--ink);color:var(--bg)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.book .note{color:inherit;opacity:.75}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid transparent;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ok{display:none;background:var(--bg);color:var(--ink);border-radius:14px;padding:18px;font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:20px 0}
+dt{opacity:.75}
+@media(max-width:760px){.book .wrap,.row{grid-template-columns:1fr}}
+</style>
+<section class="band book" id="book">
+  <div class="wrap">
+    <div>
+      <h2 data-t="bkH">Request an appointment</h2>
+      <p data-t="bkP">Tell us when suits you, and we will call back within one working day with an exact time.</p>
+      <dl><dt data-t="adr">Address</dt><dd data-t="adrV">Budapest, 13th district (sample)</dd><dt data-t="hrs">Open</dt><dd data-t="hrsV">Mon–Fri 7:00–20:00</dd><dt data-t="prk">Parking</dt><dd data-t="prkV">On the street, paid zone</dd></dl>
+      <p class="note" data-t="formN">This is a sample form: it sends no data.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label><span data-t="lN">Name</span><input name="n" autocomplete="name" required></label>
+        <label><span data-t="lP">Phone</span><input name="t" type="tel" autocomplete="tel" required></label>
+      </div>
+      <label><span data-t="lK">Treatment</span><select name="k" id="k"></select></label>
+      <label><span data-t="lW">When suits you?</span><select name="w" id="w"></select></label>
+      <label><span data-t="lC">Your complaint in a few words (optional)</span><textarea name="p"></textarea></label>
+      <button class="btn" type="submit" data-t="cta">Request an appointment</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band note" style="padding-block:28px" data-t="foot">Mozgás Pont is a fictional practice. This page is a sample made for a web studio's portfolio.</footer>
+
+<script>
+{
+const T={
+ en:{navT:"Treatments",navF:"First visit",navB:"Book",h1:"Move without pain, one step at a time",lead:"Physiotherapy and manual therapy in Budapest's 13th district. First we find where the pain comes from, then we treat it, and you go home with exercises.",f1:"60-minute first assessment",f2:"Weekdays 7:00–20:00",f3:"No referral needed",cta:"Request an appointment",sample:"Sample website for a fictional practice – portfolio work.",svcH:"Treatments",svcN:"Sample prices.",stH:"What happens on your first visit",bkH:"Request an appointment",bkP:"Tell us when suits you, and we will call back within one working day with an exact time.",adr:"Address",adrV:"Budapest, 13th district (sample)",hrs:"Open",hrsV:"Mon–Fri 7:00–20:00",prk:"Parking",prkV:"On the street, paid zone",formN:"This is a sample form: it sends no data.",lN:"Name",lP:"Phone",lK:"Treatment",lW:"When suits you?",lC:"Your complaint in a few words (optional)",foot:"Mozgás Pont is a fictional practice. This page is a sample made for a web studio's portfolio.",
+  svc:[["First assessment and treatment","A thorough examination, a first treatment and a home exercise plan.","60 min","HUF 16,000"],["Physiotherapy","Targeted exercises for back, neck and knee problems.","45 min","HUF 12,000"],["Manual therapy","Hands-on techniques that free up joints and muscles.","45 min","HUF 14,000"],["Sports injury rehab","A gradual return to training, with measurable goals.","60 min","HUF 15,000"]],
+  steps:[["Conversation","When it started, what makes it worse, what helps. Bring earlier medical reports if you have them."],["Assessment","Movement tests to find which muscle or joint causes the problem."],["First treatment","Manual techniques and targeted exercises from the first session."],["Home plan","A written exercise plan with videos, and advice on the next sessions."]],
+  when:["Morning (7–10)","Daytime (10–16)","Evening (16–20)"],miss:"Please enter your name and phone number.",done:n=>`Thank you, ${n}! This is a sample page, so nothing was sent. On a real site, your confirmation would appear here.`},
+ hu:{navT:"Kezelések",navF:"Első alkalom",navB:"Időpont",h1:"Fájdalom nélkül mozogni – lépésről lépésre",lead:"Gyógytorna és manuálterápia a XIII. kerületben. Először megértjük, honnan jön a fájdalom, utána kezeljük, és otthoni gyakorlatokat is kap.",f1:"60 perces első felmérés",f2:"Hétköznap 7–20 óráig",f3:"Beutaló nem kell",cta:"Időpontot kérek",sample:"Minta weboldal egy kitalált praxis számára – portfólió munka.",svcH:"Kezelések",svcN:"Minta árak.",stH:"Így telik az első alkalom",bkH:"Időpontkérés",bkP:"Küldje el, mikor érne rá, és egy munkanapon belül visszahívjuk a pontos időponttal.",adr:"Cím",adrV:"Budapest, XIII. kerület (minta)",hrs:"Nyitva",hrsV:"H–P 7:00–20:00",prk:"Parkolás",prkV:"Az utcán, fizetős zóna",formN:"Ez egy minta űrlap: nem küld el adatot.",lN:"Név",lP:"Telefon",lK:"Kezelés",lW:"Mikor érne rá?",lC:"Panasz röviden (nem kötelező)",foot:"A Mozgás Pont egy kitalált praxis. Ez az oldal egy webstúdió portfóliójához készült minta.",
+  svc:[["Első felmérés és kezelés","Részletes vizsgálat, első kezelés és otthoni gyakorlatsor.","60 perc","16 000 Ft"],["Gyógytorna","Célzott gyakorlatok derék-, nyak- és térdpanaszokra.","45 perc","12 000 Ft"],["Manuálterápia","Kézzel végzett technikák az ízületek és izmok lazítására.","45 perc","14 000 Ft"],["Sportsérülés utáni rehabilitáció","Fokozatos visszatérés az edzéshez, mérhető célokkal.","60 perc","15 000 Ft"]],
+  steps:[["Beszélgetés","Mikor kezdődött, mi rontja, mi javítja. Hozza el a korábbi leleteit, ha vannak."],["Felmérés","Mozgásvizsgálat és tesztek, hogy kiderüljön, melyik izom vagy ízület okozza a panaszt."],["Első kezelés","Manuális technikák és célzott gyakorlatok már az első órán."],["Otthoni terv","Írásos gyakorlatsor, videóval, és javaslat a következő alkalmakra."]],
+  when:["Reggel (7–10)","Napközben (10–16)","Este (16–20)"],miss:"Kérjük, adja meg a nevét és a telefonszámát.",done:n=>`Köszönjük, ${n}! Ez egy minta oldal, ezért semmit nem küldtünk el – egy valódi oldalon itt érkezne a visszaigazolás.`}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L='en';
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+function render(l){
+ L=l;const d=T[l];document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>{if(typeof d[e.dataset.t]==='string')e.textContent=d[e.dataset.t]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ document.getElementById('svc').innerHTML=d.svc.map(s=>`<article class="card"><h3>${s[0]}</h3><p>${s[1]}</p><div class="price"><span>${s[2]}</span><span>${s[3]}</span></div></article>`).join('');
+ document.getElementById('steps').innerHTML=d.steps.map((s,i)=>`<li data-n="${i+1}"><strong>${s[0]}</strong>${s[1]}</li>`).join('');
+ document.getElementById('k').innerHTML=d.svc.map(s=>`<option>${s[0]}</option>`).join('');
+ document.getElementById('w').innerHTML=d.when.map(s=>`<option>${s}</option>`).join('');
+ ok.style.display='none';
+ try{localStorage.setItem('mp-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+let saved='en';try{saved=localStorage.getItem('mp-lang')||'en'}catch(e){}
+render(T[saved]?saved:'en');
+let h='';
+for(let i=0;i<9;i++){const y=95+i*26,x=200+Math.sin(i*.7)*14,w=34+i*3;
+ h+=`<g class="disc" style="animation-delay:${i*.15}s"><ellipse cx="${x}" cy="${y+6}" rx="${w}" ry="10" fill="#0b1e31" opacity=".25"/><rect x="${x-w}" y="${y-8}" width="${w*2}" height="18" rx="9" fill="url(#d)"/><rect x="${x-w+6}" y="${y-6}" width="${w*2-12}" height="4" rx="2" fill="#fff" opacity=".35"/></g>`}
+document.getElementById('spine').innerHTML=h;
+f.addEventListener('submit',e=>{e.preventDefault();
+ const n=f.n.value.trim(),t=f.t.value.trim();ok.style.display='block';
+ ok.textContent=(!n||!t)?T[L].miss:T[L].done(n);
+});
+}
+</script>
+</body>
+</html>
