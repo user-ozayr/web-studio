@@ -64,17 +64,22 @@ a{color:inherit}
 <div class="room" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <style>
-/* floating ornament nav */
+/* top ornament: logo only */
 .orn{position:sticky;top:14px;z-index:10;display:flex;justify-content:center;padding:14px max(4vw,14px) 0}
-.orn .glass{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px}
-.logo{font-weight:800;font-size:18px;text-decoration:none;margin-right:8px}
+.orn .glass{padding:10px 22px;border-radius:999px}
+.logo{font-weight:800;font-size:18px;text-decoration:none}
 .logo span{color:var(--acc)}
-.orn nav{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
-.orn nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;transition:background .2s}
-.orn nav a:hover{background:var(--glass-hi)}
-.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--line);margin-left:4px}
-.lang button{font:inherit;font-weight:800;font-size:13px;min-height:38px;min-width:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s}
+/* bottom tab bar */
+.tabbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;width:max-content;max-width:calc(100vw - 20px)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:68px;min-height:52px;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:12px;color:var(--soft);transition:background .2s,color .2s}
+.tabbar a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a:hover{background:var(--glass-hi);color:var(--ink)}
+.tabbar a[aria-current=true]{background:var(--glass-hi);color:var(--acc);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.lang{display:inline-flex;flex-direction:column;padding:3px;border-radius:22px;background:var(--line);margin-left:4px}
+.lang button{font:inherit;font-weight:800;font-size:12px;min-height:24px;min-width:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s}
 .lang button[aria-pressed=true]{background:var(--glass-hi);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+body{padding-bottom:96px}
+@media(max-width:380px){.tabbar a{min-width:58px;padding:6px 8px}}
 
 /* hero scene */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(30px,6vw,80px)}
@@ -99,18 +104,18 @@ a{color:inherit}
 @keyframes float{50%{translate:0 -10px}}
 .stack{animation:float 7s ease-in-out infinite}
 @media(max-width:780px){.hero .wrap{grid-template-columns:1fr}.scene{height:280px;margin:36px 6% 0}}
-@media(max-width:560px){.orn .glass{border-radius:24px;justify-content:center;padding:8px}.logo{margin:4px 8px}.orn nav{justify-content:center}.orn nav a{padding:8px 10px;font-size:14px}}
 </style>
 
 <div class="orn">
-  <div class="glass">
-    <a class="logo" href="#">Ozayr<span>.</span>Studio</a>
-    <nav aria-label="Main">
-      <a href="#prices" data-t="navP">Prices</a><a href="#work" data-t="navW">Samples</a><a href="#contact" data-t="navC">Contact</a>
-      <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></span>
-    </nav>
-  </div>
+  <div class="glass"><a class="logo" href="#">Ozayr<span>.</span>Studio</a></div>
 </div>
+
+<nav class="tabbar glass" aria-label="Main">
+  <a href="#prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-t="navP">Prices</span></a>
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 8h18M8 21h8"/></svg><span data-t="navW">Samples</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-t="navC">Contact</span></a>
+  <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></span>
+</nav>
 
 <main>
 <section class="hero band">
@@ -238,6 +243,12 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 let s='en';try{s=localStorage.getItem('oz-lang')||'en'}catch(e){}
 render(T[s]?s:'en');
 
+/* tab bar: mark the section in view */
+const tabs=[...document.querySelectorAll('.tabbar a')];
+if('IntersectionObserver' in window){
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.setAttribute('aria-current',String(t.hash==='#'+e.target.id)))}),{rootMargin:'-45% 0px -45% 0px'});
+ ['prices','work','contact'].forEach(id=>so.observe(document.getElementById(id)));
+}
 /* depth: the window stack follows the pointer, gently */
 const st=document.getElementById('stack');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
