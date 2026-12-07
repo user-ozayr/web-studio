@@ -8,193 +8,218 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Direction (unslop by @heydamir, CC BY 4.0)
-   Product: a one-person Budapest studio making fixed-price, bilingual landing pages for small local businesses
-   Character: plainspoken, exact, neighbourly
-   World: a printed rate card – paper, ink and brick on a Budapest shop street
-   Moments: the real Mozgás Pont sample live in a browser and phone frame; live miniatures of both samples
-   Signature: prices set like a rate card, with dotted leaders */
+/* Spatial studio page
+   Character: plainspoken, exact, neighbourly – presented as a calm spatial room
+   Moment: the real sample pages floating as glass windows at different depths
+   Signature: prices set like a rate card, with dotted leaders
+   Craft notes from unslop by @heydamir (CC BY 4.0): 4px grid, weights 400–600, nested radii, tabular figures */
 :root{
   color-scheme:light;
-  --bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;
-  --ink:#1f1b16;--ink-2:#5e554a;--ink-3:#7b7266;
-  --line:rgba(31,27,22,.08);--line-2:rgba(31,27,22,.16);
+  --room:#ebe8f1;
+  --ink:#17151d;--ink-2:#4f4b5c;--ink-3:#6c6878;
   --acc:#c8371e;--acc-ink:#a82e18;
+  --glass:rgba(255,255,255,.58);--glass-2:rgba(255,255,255,.78);
+  --edge:rgba(255,255,255,.95);--line:rgba(23,21,29,.08);--line-2:rgba(23,21,29,.14);
+  --lift:0 1px 0 var(--edge) inset,0 24px 48px -16px rgba(40,34,70,.22),0 4px 12px -4px rgba(40,34,70,.1);
   --ease:cubic-bezier(.22,1,.36,1);
-  --edge:32px;
+  --pad:32px;--r:28px;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;font-feature-settings:"tnum" 0;-webkit-font-smoothing:antialiased;padding-bottom:112px}
+body{margin:0;background:var(--room);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:112px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:500;text-wrap:balance}
 h2{font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.02em}
 a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--edge)}
-.sec{padding-block:96px;border-top:1px solid var(--line)}
-.lead{font-size:18px;line-height:28px;color:var(--ink-2);max-width:36rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+
+/* the room: soft light falling into a pale space */
+.room{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.room i{position:absolute;border-radius:50%;filter:blur(100px);animation:drift 30s var(--ease) infinite alternate}
+.room i:nth-child(1){width:56vmax;height:56vmax;left:-16vmax;top:-20vmax;background:#b9b4f2;opacity:.55}
+.room i:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:16vh;background:#f6b8a4;opacity:.5;animation-duration:36s}
+.room i:nth-child(3){width:42vmax;height:42vmax;left:24vw;bottom:-28vmax;background:#a9dcd2;opacity:.45;animation-duration:42s}
+@keyframes drift{to{transform:translate(4vmax,3vmax)}}
+
+/* glass */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--edge);border-radius:var(--r);box-shadow:var(--lift)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:var(--pad)}
+.band{padding-block:24px}
+.win{padding:48px}
+.lead{font-size:18px;line-height:28px;color:var(--ink-2);max-width:34rem}
 .note{font-size:14px;line-height:20px;color:var(--ink-3)}
-.btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:10px;background:var(--acc);color:#fff;font-weight:500;text-decoration:none;transition:background-color 160ms var(--ease),transform 120ms var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:24px;background:var(--acc);color:#fff;font-weight:500;text-decoration:none;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 8px 20px -8px rgba(40,34,70,.35);transition:background-color 160ms var(--ease),transform 120ms var(--ease)}
 .btn:hover{background:var(--acc-ink)}
 .btn:active{transform:scale(.98)}
-.link{font-weight:500;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:border-color 160ms var(--ease)}
-.link:hover{border-color:var(--ink)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-@media(max-width:760px){:root{--edge:20px}.sec{padding-block:64px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn-2{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:24px;background:var(--glass-2);border:1px solid var(--edge);color:var(--ink);font-weight:500;text-decoration:none;box-shadow:0 4px 12px -6px rgba(40,34,70,.2);transition:background-color 160ms var(--ease),transform 120ms var(--ease)}
+.btn-2:hover{background:#fff}
+.btn-2:active{transform:scale(.98)}
 
-/* live page miniature: an iframe of a real sample, scaled to its box */
-.mini{position:relative;overflow:hidden;background:var(--card)}
+/* a live page miniature: an iframe of a real sample, scaled to its box */
+.mini{position:relative;overflow:hidden;background:#fff}
 .mini iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none}
+
+.rise{opacity:0;transform:translateY(12px);transition:opacity 480ms var(--ease),transform 480ms var(--ease)}
+.rise.in{opacity:1;transform:none}
+@media(max-width:760px){:root{--pad:16px;--r:24px}.win{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="room" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <style>
-.top{padding-block:24px}
-.logo{font-weight:600;font-size:18px;line-height:1;text-decoration:none}
+.top{position:sticky;top:16px;z-index:10;display:flex;justify-content:center;padding-top:16px}
+.top .glass{padding:12px 24px;border-radius:24px}
+.logo{display:block;font-weight:600;font-size:17px;line-height:20px;text-decoration:none}
 .logo span{color:var(--acc)}
 
-.hero{padding-block:48px 96px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding-block:64px 80px}
 .hero h1{font-size:clamp(40px,5vw,60px);line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
 .hero .lead{margin-bottom:32px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
-.enter{animation:enter 480ms var(--ease) both}
-.enter+.enter{animation-delay:60ms}
-@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
 
-.show{position:relative;padding-bottom:40px}
-.browser{border-radius:14px;border:1px solid var(--line-2);background:var(--card);box-shadow:0 8px 24px rgba(31,27,22,.06);overflow:hidden}
-.bar{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-bottom:1px solid var(--line)}
-.bar i{display:flex;gap:6px}.bar i b{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
-.addr{flex:1;height:20px;border-radius:6px;background:var(--raised);font-size:12px;line-height:20px;color:var(--ink-3);padding-inline:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.browser .mini{aspect-ratio:16/10}
-.phone{position:absolute;right:-12px;bottom:0;width:26%;padding:6px;border-radius:24px;background:var(--ink);box-shadow:0 8px 24px rgba(31,27,22,.12)}
-.phone .mini{aspect-ratio:390/800;border-radius:18px}
-.cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;font-size:14px;color:var(--ink-3);padding-right:30%}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:48px}.phone{width:30%}}
-@media(max-width:560px){.phone{display:none}.cap{padding-right:0}.cap .link{white-space:nowrap}.show{padding-bottom:0}}
+/* hero scene: the real samples floating at three depths */
+.scene{position:relative;height:clamp(340px,36vw,460px);perspective:1400px}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--ry,5)*1deg)) rotateY(calc(var(--rx,-12)*1deg));transition:transform 600ms var(--ease);animation:float 9s ease-in-out infinite}
+@keyframes float{50%{translate:0 -6px}}
+.pane{position:absolute;padding:8px;border-radius:24px}
+.pane .bar{display:flex;align-items:center;gap:6px;height:20px;padding:0 6px 8px}
+.pane .bar b{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.pane .bar span{margin-left:8px;font-size:11px;line-height:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane .mini{border-radius:16px;aspect-ratio:16/10}
+.p-back{width:62%;right:0;top:0;transform:translateZ(-150px)}
+.p-main{width:74%;left:0;top:16%;transform:translateZ(0)}
+.p-phone{width:21%;right:4%;bottom:2%;padding:6px;border-radius:28px;transform:translateZ(80px)}
+.p-phone .mini{aspect-ratio:390/800;border-radius:22px}
+.ground{position:absolute;left:10%;right:6%;bottom:-24px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,34,70,.22),transparent);filter:blur(8px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px;padding-block:40px 56px}}
+@media(max-width:560px){.scene{height:300px}.p-back{width:70%}.p-main{width:86%;top:20%}.p-phone{width:26%;right:0}}
 </style>
 
-<header class="top"><div class="wrap"><a class="logo" href="#">Ozayr<span>.</span>Studio</a></div></header>
+<header class="top"><div class="glass"><a class="logo" href="#">Ozayr<span>.</span>Studio</a></div></header>
 
 <main>
 <section class="hero">
   <div class="wrap">
-    <div>
-      <h1 class="enter" data-t="h1">A landing page that works, live in about a week</h1>
-      <p class="lead enter" data-t="lead">Fixed scope, fixed price, no surprises. Fast, accessible pages for small businesses, written in English, Hungarian or both.</p>
-      <div class="acts enter"><a class="btn" href="#contact" data-t="cta">Ask for a quote</a><a class="link" href="#prices" data-t="cta2">See prices</a></div>
+    <div class="rise">
+      <h1 data-t="h1">A landing page that works, live in about a week</h1>
+      <p class="lead" data-t="lead">Fixed scope, fixed price, no surprises. Fast, accessible pages for small businesses, written in English, Hungarian or both.</p>
+      <div class="acts"><a class="btn" href="#contact" data-t="cta">Ask for a quote</a><a class="btn-2" href="#work" data-t="cta2">See samples</a></div>
     </div>
-    <figure class="show" style="margin:0">
-      <div class="browser">
-        <div class="bar"><i><b></b><b></b><b></b></i><span class="addr">user-ozayr.github.io/web-studio/samples/mozgas-pont</span></div>
-        <div class="mini" data-w="1280"><iframe src="samples/mozgas-pont/" title="Mozgás Pont sample page, desktop" tabindex="-1" aria-hidden="true" loading="eager"></iframe></div>
+    <div class="scene rise" role="img" aria-label="The two sample pages, Mozgás Pont and Halo Bike Repair, floating as windows at different depths, with a phone showing the mobile layout">
+      <div class="stack" id="stack">
+        <div class="pane glass p-back"><div class="bar"><b></b><b></b><b></b><span>samples/halo-bike</span></div><div class="mini" data-w="1280"><iframe src="samples/halo-bike/" title="" tabindex="-1" aria-hidden="true"></iframe></div></div>
+        <div class="pane glass p-main"><div class="bar"><b></b><b></b><b></b><span>samples/mozgas-pont</span></div><div class="mini" data-w="1280"><iframe src="samples/mozgas-pont/" title="" tabindex="-1" aria-hidden="true"></iframe></div></div>
+        <div class="pane glass p-phone"><div class="mini" data-w="390"><iframe src="samples/mozgas-pont/" title="" tabindex="-1" aria-hidden="true"></iframe></div></div>
       </div>
-      <div class="phone" aria-hidden="true"><div class="mini" data-w="390"><iframe src="samples/mozgas-pont/" title="Mozgás Pont sample page, phone" tabindex="-1" loading="lazy"></iframe></div></div>
-      <figcaption class="cap"><span data-t="capT">Mozgás Pont, a sample physiotherapy page</span><a class="link" href="samples/mozgas-pont/" data-t="open">Open sample</a></figcaption>
-    </figure>
+      <div class="ground"></div>
+    </div>
   </div>
 </section>
 
 <style>
-.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
 .split h2{margin-bottom:12px}
-.card-list{list-style:none;margin:0;padding:0}
-.card-list li{padding-block:24px;border-bottom:1px solid var(--line)}
-.card-list li:first-child{padding-top:0}
+.rate{list-style:none;margin:0;padding:0}
+.rate li{padding-block:20px;border-bottom:1px solid var(--line)}
+.rate li:first-child{padding-top:0}
+.rate li:last-child{border-bottom:0;padding-bottom:0}
 .rl{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
 .rl strong{font-weight:500;font-size:18px;line-height:28px}
 .dots{flex:1;min-width:24px;border-bottom:2px dotted var(--line-2);transform:translateY(-6px)}
-.pr{font-weight:500;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.card-list p{color:var(--ink-2);max-width:40rem}
-@media(max-width:760px){.split{grid-template-columns:1fr;gap:32px}.rl{flex-wrap:wrap}.dots{display:none}.pr{width:100%;font-size:16px}}
+.pr{font-weight:600;font-size:18px;white-space:nowrap}
+.rate p{color:var(--ink-2);max-width:40rem}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:24px}.rl{flex-wrap:wrap;gap:0 12px}.dots{display:none}.pr{width:100%;font-size:16px}}
 </style>
-<section class="sec" id="prices">
-  <div class="wrap split">
+<section class="band" id="prices">
+  <div class="wrap"><div class="glass win split rise">
     <div><h2 data-t="prH">Prices</h2><p class="note" data-t="prN">Prices in forint. No VAT is added while the studio is VAT-exempt.</p></div>
-    <ul class="card-list" id="rows"></ul>
-  </div>
+    <ul class="rate" id="rows"></ul>
+  </div></div>
 </section>
 
 <style>
-.head{margin-bottom:40px}
+.head{margin:48px 0 24px}
 .head h2{margin-bottom:8px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 24px;transition:border-color 160ms var(--ease)}
-.card:hover{border-color:var(--line-2)}
-.card .mini{aspect-ratio:16/10;border-radius:8px;border:1px solid var(--line);margin-bottom:20px}
-.card h3{font-size:20px;line-height:28px;padding-inline:16px;margin-bottom:4px}
-.card p{color:var(--ink-2);padding-inline:16px;margin-bottom:16px}
-.card .link{margin-inline:16px}
-.card .link::after{content:"";position:absolute;inset:0;border-radius:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;perspective:1200px}
+.card{position:relative;padding:12px 12px 24px;transition:transform 300ms var(--ease),box-shadow 300ms var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--edge) inset,0 32px 56px -20px rgba(40,34,70,.28),0 6px 16px -6px rgba(40,34,70,.12)}
+.card .mini{aspect-ratio:16/10;border-radius:16px;margin-bottom:20px;box-shadow:0 0 0 1px var(--line)}
+.card h3{font-size:20px;line-height:28px;padding-inline:12px;margin-bottom:4px}
+.card p{color:var(--ink-2);padding-inline:12px;margin-bottom:16px}
+.card a{margin-inline:12px;font-weight:500;color:var(--acc-ink);text-decoration:none}
+.card a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
 @media(max-width:760px){.cards{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="work">
+<section class="band" id="work">
   <div class="wrap">
-    <div class="head"><h2 data-t="wkH">Sample pages</h2><p class="note" data-t="wkN">Both are fictional businesses, built to show the work.</p></div>
+    <div class="head rise"><h2 data-t="wkH">Sample pages</h2><p class="note" data-t="wkN">Both are fictional businesses, built to show the work.</p></div>
     <div class="cards" id="cards"></div>
   </div>
 </section>
 
 <style>
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
-.steps li{border-top:1px solid var(--line-2);padding-top:20px;counter-increment:s}
-.steps li::before{content:counter(s);display:block;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{padding:20px;border-radius:16px;background:var(--glass-2);border:1px solid var(--edge);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;margin-bottom:16px}
 .steps strong{display:block;font-weight:500;font-size:18px;line-height:28px;margin-bottom:4px}
 .steps span{color:var(--ink-2)}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
-<section class="sec">
-  <div class="wrap">
-    <div class="head"><h2 data-t="stH">How it works</h2></div>
+<section class="band">
+  <div class="wrap"><div class="glass win rise">
+    <h2 data-t="stH">How it works</h2>
     <ol class="steps" id="steps"></ol>
-  </div>
+  </div></div>
 </section>
 
 <style>
-#contact h2{margin-bottom:12px}
+#contact .win{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
 #contact .lead{margin-bottom:12px}
+@media(max-width:760px){#contact .win{grid-template-columns:1fr;gap:16px}}
 </style>
-<section class="sec" id="contact">
-  <div class="wrap split">
+<section class="band" id="contact">
+  <div class="wrap"><div class="glass win rise">
     <h2 data-t="ctH">Ask for a quote</h2>
     <div><p class="lead" data-t="ctP">Tell me about your business and what the page should do. You get a fixed quote within one working day.</p><p class="note" data-t="ctN">Contact email will be added before launch.</p></div>
-  </div>
+  </div></div>
 </section>
 </main>
 
-<footer class="sec note" style="padding-block:32px"><div class="wrap">© 2026 Ozayr Studio · Budapest</div></footer>
+<footer class="note" style="text-align:center;padding:32px 16px">© 2026 Ozayr Studio · Budapest</footer>
 
 <style>
-/* bottom tab bar: flat, quiet, four equal cells */
-.tabbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;align-items:center;gap:4px;padding:6px;width:min(520px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 8px 24px rgba(31,27,22,.08)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;border-radius:10px;text-decoration:none;font-weight:500;font-size:12px;line-height:16px;color:var(--ink-3);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
-.tabbar a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* bottom tab bar: four equal cells, nested radii 28 → 22 → 16 */
+.tabbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(3,1fr) 1.1fr;align-items:center;gap:4px;padding:6px;border-radius:28px;width:min(540px,calc(100vw - 24px))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;border-radius:22px;text-decoration:none;font-weight:500;font-size:12px;line-height:16px;color:var(--ink-3);transition:background-color 160ms var(--ease),color 160ms var(--ease),transform 120ms var(--ease)}
+.tabbar a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a:hover{color:var(--ink)}
-.tabbar a:active{transform:scale(.98)}
-.tabbar a[aria-current=true]{background:var(--raised);color:var(--ink)}
-.lang{display:grid;grid-template-columns:1fr 1fr;height:40px;padding:4px;border-radius:10px;background:var(--raised);margin-left:4px}
-.lang button{font:inherit;font-weight:500;font-size:13px;border:0;border-radius:6px;background:transparent;color:var(--ink-3);cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
-.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(31,27,22,.08)}
+.tabbar a:active{transform:scale(.97)}
+.tabbar a[aria-current=true]{background:var(--glass-2);color:var(--ink);box-shadow:0 1px 0 var(--edge) inset,0 2px 8px rgba(40,34,70,.1)}
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;height:44px;padding:4px;margin-left:4px;border-radius:22px;background:var(--line)}
+.lang::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:18px;background:#fff;box-shadow:0 2px 6px rgba(40,34,70,.14);transition:transform 300ms var(--ease)}
+.lang:has([data-l=hu][aria-pressed=true])::before{transform:translateX(100%)}
+.lang button{position:relative;font:inherit;font-weight:500;font-size:13px;border:0;border-radius:18px;background:transparent;color:var(--ink-3);cursor:pointer;transition:color 160ms var(--ease)}
+.lang button[aria-pressed=true]{color:var(--ink)}
+@media(max-width:400px){.tabbar a{height:52px}}
 </style>
-<nav class="tabbar" aria-label="Main">
+<nav class="tabbar glass" aria-label="Main">
   <a href="#prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span data-t="navP">Prices</span></a>
-  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg><span data-t="navW">Samples</span></a>
-  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span data-t="navC">Contact</span></a>
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 8h18M8 21h8"/></svg><span data-t="navW">Samples</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-t="navC">Contact</span></a>
   <span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></span>
 </nav>
 
 <script>
 {
 const T={
- en:{navP:"Prices",navW:"Samples",navC:"Contact",h1:"A landing page that works, live in about a week",lead:"Fixed scope, fixed price, no surprises. Fast, accessible pages for small businesses, written in English, Hungarian or both.",cta:"Ask for a quote",cta2:"See prices",capT:"Mozgás Pont, a sample physiotherapy page",prH:"Prices",prN:"Prices in forint. No VAT is added while the studio is VAT-exempt.",wkH:"Sample pages",wkN:"Both are fictional businesses, built to show the work.",stH:"How it works",ctH:"Ask for a quote",ctP:"Tell me about your business and what the page should do. You get a fixed quote within one working day.",ctN:"Contact email will be added before launch.",open:"Open sample",
+ en:{navP:"Prices",navW:"Samples",navC:"Contact",h1:"A landing page that works, live in about a week",lead:"Fixed scope, fixed price, no surprises. Fast, accessible pages for small businesses, written in English, Hungarian or both.",cta:"Ask for a quote",cta2:"See samples",prH:"Prices",prN:"Prices in forint. No VAT is added while the studio is VAT-exempt.",wkH:"Sample pages",wkN:"Both are fictional businesses, built to show the work.",stH:"How it works",ctH:"Ask for a quote",ctP:"Tell me about your business and what the page should do. You get a fixed quote within one working day.",ctN:"Contact email will be added before launch.",open:"Open sample",
   rows:[["One-page landing page","Design, copy help, mobile layout, contact form, basic SEO, speed and accessibility checks, one round of changes","HUF 150,000"],["Landing page, two languages","Everything above, in English and Hungarian with a language switch","HUF 200,000"],["Landing page plus extra sections","Up to three extra sections or a second page, two rounds of changes","HUF 250,000"],["Care plan, basic","Monthly uptime and SSL monitoring, backups, a short report","HUF 15,000 / month"],["Care plan, plus","Basic, plus speed and accessibility checks and up to one hour of edits a month","HUF 40,000 / month"]],
   steps:[["Short call","15 minutes on your goal, your customers and your deadline."],["Fixed quote","A clear scope and price in writing. Nothing starts without your yes."],["Draft in days","You see a working draft and send your changes."],["Launch","The page goes live, and you get a short guide to keep it updated."]],
   cards:[["Mozgás Pont","A physiotherapy studio: treatments, first visit, booking form.","samples/mozgas-pont/"],["Halo Bike Repair","A mobile bike repair service: prices, districts, booking form.","samples/halo-bike/"]]},
- hu:{navP:"Árak",navW:"Minták",navC:"Kapcsolat",h1:"Működő landing oldal, nagyjából egy hét alatt",lead:"Rögzített tartalom, fix ár, meglepetések nélkül. Gyors, akadálymentes oldalak kisvállalkozásoknak, magyarul, angolul vagy mindkettőn.",cta:"Árajánlatot kérek",cta2:"Árak megtekintése",capT:"Mozgás Pont, minta gyógytorna oldal",prH:"Árak",prN:"Az árak forintban értendők. Alanyi adómentesség miatt áfát nem számolunk fel.",wkH:"Minta oldalak",wkN:"Mindkettő kitalált vállalkozás, a munka bemutatására készült.",stH:"Így dolgozunk",ctH:"Árajánlatkérés",ctP:"Írja meg, mivel foglalkozik, és mit kell tudnia az oldalnak. Egy munkanapon belül fix ajánlatot kap.",ctN:"Az e-mail cím az indulás előtt kerül fel.",open:"Minta megnyitása",
+ hu:{navP:"Árak",navW:"Minták",navC:"Kapcsolat",h1:"Működő landing oldal, nagyjából egy hét alatt",lead:"Rögzített tartalom, fix ár, meglepetések nélkül. Gyors, akadálymentes oldalak kisvállalkozásoknak, magyarul, angolul vagy mindkettőn.",cta:"Árajánlatot kérek",cta2:"Minták",prH:"Árak",prN:"Az árak forintban értendők. Alanyi adómentesség miatt áfát nem számolunk fel.",wkH:"Minta oldalak",wkN:"Mindkettő kitalált vállalkozás, a munka bemutatására készült.",stH:"Így dolgozunk",ctH:"Árajánlatkérés",ctP:"Írja meg, mivel foglalkozik, és mit kell tudnia az oldalnak. Egy munkanapon belül fix ajánlatot kap.",ctN:"Az e-mail cím az indulás előtt kerül fel.",open:"Minta megnyitása",
   rows:[["Egyoldalas landing oldal","Design, segítség a szövegben, mobilos nézet, kapcsolati űrlap, alap SEO, sebesség- és akadálymentességi ellenőrzés, egy kör módosítás","150 000 Ft"],["Landing oldal két nyelven","A fentiek magyarul és angolul, nyelvváltóval","200 000 Ft"],["Landing oldal extra szekciókkal","Legfeljebb három extra szekció vagy egy második oldal, két kör módosítás","250 000 Ft"],["Karbantartás, alap","Havi elérhetőség- és SSL-figyelés, mentések, rövid jelentés","15 000 Ft / hó"],["Karbantartás, plusz","Az alap csomag, plusz sebesség- és akadálymentességi ellenőrzés és havi legfeljebb egy óra módosítás","40 000 Ft / hó"]],
   steps:[["Rövid hívás","15 perc a céljairól, az ügyfeleiről és a határidőről."],["Fix ajánlat","Írásban rögzített tartalom és ár. Az Ön igenje nélkül semmi nem indul."],["Vázlat napok alatt","Működő vázlatot kap, és elküldi a módosításait."],["Indulás","Az oldal élesbe megy, és rövid útmutatót kap a frissítéshez."]],
   cards:[["Mozgás Pont","Gyógytorna stúdió: kezelések, első alkalom, időpontfoglalás.","samples/mozgas-pont/"],["Halo Bike Repair","Mobil kerékpárszerviz: árak, kerületek, foglalás.","samples/halo-bike/"]]}
@@ -204,9 +229,17 @@ const T={
 const ro='ResizeObserver' in window?new ResizeObserver(es=>es.forEach(e=>fit(e.target))):null;
 function fit(box){
  const f=box.querySelector('iframe'),w=+box.dataset.w,s=box.clientWidth/w;
+ if(!s)return;
  f.style.width=w+'px';f.style.height=(box.clientHeight/s)+'px';f.style.transform=`scale(${s})`;
 }
 function minis(){document.querySelectorAll('.mini').forEach(b=>{fit(b);ro&&ro.observe(b)})}
+
+let io;
+function watch(){
+ if(!('IntersectionObserver' in window)){document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));return}
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll('.rise:not(.in)').forEach(e=>io.observe(e));
+}
 
 function render(l){
  const d=T[l];document.documentElement.lang=l;
@@ -216,16 +249,26 @@ function render(l){
  document.getElementById('steps').innerHTML=d.steps.map(s=>`<li><strong>${s[0]}</strong><span>${s[1]}</span></li>`).join('');
  const cards=document.getElementById('cards');
  if(!cards.children.length){
-  cards.innerHTML=d.cards.map(c=>`<article class="card"><div class="mini" data-w="1280"><iframe src="${c[2]}" title="${c[0]} sample page" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div><h3>${c[0]}</h3><p></p><a class="link" href="${c[2]}"></a></article>`).join('');
-  minis();
+  cards.innerHTML=d.cards.map(c=>`<article class="card glass"><div class="mini" data-w="1280"><iframe src="${c[2]}" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div><h3>${c[0]}</h3><p></p><a href="${c[2]}"></a></article>`).join('');
  }
- [...cards.children].forEach((el,i)=>{el.querySelector('p').textContent=d.cards[i][1];el.querySelector('.link').textContent=d.open+' →'});
+ [...cards.children].forEach((el,i)=>{el.querySelector('p').textContent=d.cards[i][1];el.querySelector('a').textContent=d.open+' →'});
  try{localStorage.setItem('oz-lang',l)}catch(e){}
+ watch();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
 let s='en';try{s=localStorage.getItem('oz-lang')||'en'}catch(e){}
 render(T[s]?s:'en');
 minis();
+
+/* depth: the window stack turns gently toward the pointer */
+const st=document.getElementById('stack');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){
+ addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  st.style.setProperty('--rx',(-12+x*10).toFixed(2));
+  st.style.setProperty('--ry',(5-y*6).toFixed(2));
+ },{passive:true});
+}
 
 /* tab bar: mark the section in view */
 const tabs=[...document.querySelectorAll('.tabbar a')];
