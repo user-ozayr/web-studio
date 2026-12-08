@@ -248,6 +248,45 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
 .rooms{transition:opacity .3s,translate .4s var(--ease)}
 @media(max-width:1100px){.board.ev{grid-template-columns:1fr 1fr}.ev-today{grid-column:1/-1}.split{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.board.ev{grid-template-columns:1fr}.ev-count{justify-content:flex-start}.ev-today,.ev-split{grid-column:auto}.ev-kpis{gap:20px}.ev-kpis b{font-size:22px}.ev-chart{height:150px}.split{grid-template-columns:1fr 1fr}}
+
+/* devices view */
+.board.dv{grid-template-columns:1fr;align-content:start}
+.dv-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dv-sum .card{display:flex;flex-direction:column;gap:6px}
+.dv-sum b{font-size:34px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.dv-sum .warn b{color:#d9532b}[data-theme=dark] .dv-sum .warn b{color:#ffa07a}
+.dv-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px}
+.dv-bar:hover{transform:none}
+.dv-chips{display:flex;gap:6px;flex-wrap:wrap}
+.dv-chips button{height:40px;padding:0 16px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);font-weight:500;transition:background-color .25s,color .25s}
+.dv-chips button[aria-pressed=true]{background:var(--ink);color:var(--glass-3);border-color:transparent}
+[data-theme=dark] .dv-chips button[aria-pressed=true]{background:#f3f0ea;color:#1e1c19}
+.dv-sel select{height:40px;padding:0 36px 0 16px;border-radius:20px;border:1px solid var(--edge);background:var(--glass-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;font:inherit;font-weight:500;color:var(--ink);appearance:none;cursor:pointer}
+.dv-acts{display:flex;gap:8px;margin-left:auto}
+.qa{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;background:var(--blue);color:#fff;font-weight:500;box-shadow:0 8px 18px -10px rgba(51,85,255,.8);transition:transform .2s,filter .2s}
+.qa:hover{filter:brightness(1.08)}.qa:active{transform:scale(.97)}
+.qa.alt{background:var(--glass-3);color:var(--ink);box-shadow:none;border:1px solid var(--edge)}
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
+.dc{display:flex;flex-direction:column;gap:12px;padding:16px;min-height:178px}
+.dc .row2{display:flex;align-items:center;gap:10px}
+.dc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--glass-3);flex:none;transition:background-color .3s}
+.dc.on .ic{background:rgba(245,165,36,.22)}
+.dc .nm{font-weight:500;line-height:1.2}
+.dc .rm{font-size:12px;color:var(--ink-3)}
+.dc .st{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.dc .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.dc.on .st::before{background:#3fb6a8}
+.dc.alert .st{color:#d9532b}.dc.alert .st::before{background:#d9532b}
+[data-theme=dark] .dc.alert .st{color:#ffa07a}
+.dc .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:auto}
+.dc .meta span{display:flex;align-items:center;gap:4px}
+.dc .flag{font-size:11px;font-weight:500;padding:3px 8px;border-radius:10px;background:rgba(245,165,36,.2);color:#9a5c00;margin-left:auto}
+[data-theme=dark] .dc .flag{color:#ffc56a}
+.dc .tg2{margin-left:auto;display:flex;cursor:pointer}.dc .tg2 .tg{display:block;flex:none}
+.dc .tg2 input:checked+.tg{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.dv-empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-3)}
+@media(max-width:1100px){.dv-sum{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.dv-acts{margin-left:0;width:100%}.qa{flex:1;justify-content:center;padding:0 10px}.dv-sum b{font-size:28px}.dv-grid{grid-template-columns:1fr 1fr;gap:10px}.dc{padding:12px;min-height:160px}}
 @media(max-width:1100px){
   .board{grid-template-columns:1fr 1fr}
   .wx{grid-column:1/3}.lit,.thm{grid-column:auto;grid-row:auto}
@@ -294,7 +333,7 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
     <nav class="rail glass in" aria-label="Sections" style="animation-delay:.05s">
       <button type="button" aria-current="true" aria-label="Home" data-view="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg></button>
       <button type="button" aria-label="Electricity" data-view="energy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
-      <button type="button" aria-label="Devices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></button>
+      <button type="button" aria-label="Devices" data-view="devices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></button>
       <button type="button" aria-label="Alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg></button>
       <button type="button" aria-label="Reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M13 1v10h10A10 10 0 0 0 13 1z" opacity=".55"/></svg></button>
       <button type="button" aria-label="Cameras"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m17 10 5-3v10l-5-3z"/></svg></button>
@@ -396,6 +435,16 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
       </section>
     </main>
 
+
+    <main class="board dv glass" id="devicesView" hidden aria-label="All devices">
+      <section class="dv-sum" id="dvSum"></section>
+      <section class="card dv-bar">
+        <div class="dv-chips" role="group" aria-label="Device type" id="dvType"></div>
+        <label class="dv-sel"><span class="sr" data-t="dvRoomL">Room</span><select id="dvRoom"></select></label>
+        <div class="dv-acts"><button type="button" class="qa" id="qaLights"></button><button type="button" class="qa" id="qaLock"></button></div>
+      </section>
+      <section class="dv-grid" id="dvGrid" aria-live="polite"></section>
+    </main>
     <main class="board ev glass" id="energyView" hidden aria-label="Electricity">
       <section class="card ev-today">
         <div class="hd"><span class="chip"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f5a524"/></svg></span><span data-t="evToday">Electricity today</span><span class="muted ev-since" data-t="evSince">since midnight</span></div>
@@ -462,9 +511,9 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
 <script>
 {
 const T={
- en:{hello:h=>`${h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, Anna`,searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",notInSample:"This section is not part of the sample",evToday:"Electricity today",evSince:"since midnight",evUsed:"used so far",evCostL:"cost so far",evPeakL:"busiest hour",evNow:"Right now",evRate:"Energy rate",evDayEst:"Expected today",evYest:"Yesterday",evFee:"Monthly fixed fee",evLast:"Last bill",evUsedL:"Used",evNext:"Next bill",evDaysL:"days left",evIssued:"Issued on",evExp:"Expected bill",evSplit:"Where it went today",evEst:"estimated",paid:"Paid",due:"Due",paidOn:"Paid on",dueOn:"Due on",typical:"typical",cycle:(a,b)=>`Covers ${a} – ${b}`,vsLast:p=>p===0?"Same as last bill":`${p>0?"+":""}${p}% vs last bill`,mtd:(a,b)=>`${a} used of about ${b} this cycle`,parts:{heat:"Heating",cool:"Cooling",light:"Lighting",kitchen:"Kitchen & appliances",standby:"Standby"},ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
+ en:{hello:h=>`${h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, Anna`,searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",notInSample:"This section is not part of the sample",dvRoomL:"Room",dvTotal:"Devices",dvOnNow:"Running now",dvAttn:"Need attention",dvDraw:"Drawing now",dvAllRooms:"All rooms",dvTypes:{all:"All",lights:"Lights",climate:"Climate",security:"Security",cleaning:"Cleaning"},qaLights:"All lights off",qaLock:"Lock all doors",qaLightsDone:"All lights are off",qaLockDone:"All doors are locked",dvOff:"Off",dvLightOn:p=>`On · ${p}%`,dvCooling:"Cooling",dvCleaning:"Cleaning",dvDocked:"Docked",dvLowBat:"Battery low",dvLocked:"Locked",dvUnlocked:"Unlocked",dvHeating:t=>`Heating to ${t}°`,dvWhole:"Whole home",dvWifi:["Weak","Good","Strong"],dvUpdate:"Update",dvSeen:m=>`${m} min ago`,dvNone:"No devices match these filters",evToday:"Electricity today",evSince:"since midnight",evUsed:"used so far",evCostL:"cost so far",evPeakL:"busiest hour",evNow:"Right now",evRate:"Energy rate",evDayEst:"Expected today",evYest:"Yesterday",evFee:"Monthly fixed fee",evLast:"Last bill",evUsedL:"Used",evNext:"Next bill",evDaysL:"days left",evIssued:"Issued on",evExp:"Expected bill",evSplit:"Where it went today",evEst:"estimated",paid:"Paid",due:"Due",paidOn:"Paid on",dueOn:"Due on",typical:"typical",cycle:(a,b)=>`Covers ${a} – ${b}`,vsLast:p=>p===0?"Same as last bill":`${p>0?"+":""}${p}% vs last bill`,mtd:(a,b)=>`${a} used of about ${b} this cycle`,parts:{heat:"Heating",cool:"Cooling",light:"Lighting",kitchen:"Kitchen & appliances",standby:"Standby"},ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
   rooms:["Living room","Bedroom","Kitchen","Dining room","Play room"],months:["Jan","Feb","Mar","Apr","May","Jun"],since:h=>`Running for ${h} hour${h===1?"":"s"}`,off:"Thermostat off",on:"on",offW:"off",added:"Adding rooms is not part of this sample",bell:"No new alerts",locale:"en-GB",found:n=>`${n} device${n===1?"":"s"} found`,locating:"Locating…",fallback:"Budapest",humLive:p=>p?`Outdoors in ${p}, live`:"Outdoors, live",humFb:"Outdoors in Budapest, live",followSun:"Following the sun again",holdUntil:(t,rise,at)=>`${t==="dark"?"Dark":"Light"} mode until ${rise?"sunrise":"sunset"} (${at})`,wx:["Clear sky","Mostly clear","Partly cloudy","Overcast","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm"],wxErr:"Weather unavailable"},
- hu:{hello:h=>`${h<5?"Jó estét":h<9?"Jó reggelt":h<18?"Jó napot":"Jó estét"}, Anna`,searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",notInSample:"Ez a rész nem része a mintának",evToday:"Mai áramfogyasztás",evSince:"éjfél óta",evUsed:"eddig",evCostL:"eddigi költség",evPeakL:"legforgalmasabb óra",evNow:"Most",evRate:"Energiadíj",evDayEst:"Várható ma",evYest:"Tegnap",evFee:"Havi alapdíj",evLast:"Utolsó számla",evUsedL:"Fogyasztás",evNext:"Következő számla",evDaysL:"nap van hátra",evIssued:"Kiállítás",evExp:"Várható számla",evSplit:"Mire ment el ma",evEst:"becslés",paid:"Fizetve",due:"Esedékes",paidOn:"Fizetve",dueOn:"Határidő",typical:"szokásos",cycle:(a,b)=>`Időszak: ${a} – ${b}`,vsLast:p=>p===0?"Ugyanannyi, mint a múltkor":`${p>0?"+":""}${p}% az előzőhöz képest`,mtd:(a,b)=>`${a} a várható kb. ${b}-ból`,parts:{heat:"Fűtés",cool:"Hűtés",light:"Világítás",kitchen:"Konyha és gépek",standby:"Készenlét"},ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
+ hu:{hello:h=>`${h<5?"Jó estét":h<9?"Jó reggelt":h<18?"Jó napot":"Jó estét"}, Anna`,searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",notInSample:"Ez a rész nem része a mintának",dvRoomL:"Szoba",dvTotal:"Eszközök",dvOnNow:"Most működik",dvAttn:"Figyelmet igényel",dvDraw:"Jelenlegi fogyasztás",dvAllRooms:"Minden szoba",dvTypes:{all:"Mind",lights:"Világítás",climate:"Klíma",security:"Biztonság",cleaning:"Takarítás"},qaLights:"Minden lámpa ki",qaLock:"Minden ajtó zárva",qaLightsDone:"Minden lámpa lekapcsolva",qaLockDone:"Minden ajtó bezárva",dvOff:"Ki",dvLightOn:p=>`Be · ${p}%`,dvCooling:"Hűt",dvCleaning:"Takarít",dvDocked:"Dokkolva",dvLowBat:"Alacsony akkuszint",dvLocked:"Zárva",dvUnlocked:"Nyitva",dvHeating:t=>`Fűt ${t}°-ra`,dvWhole:"Egész ház",dvWifi:["Gyenge","Jó","Erős"],dvUpdate:"Frissítés",dvSeen:m=>`${m} perce`,dvNone:"Nincs a szűrőknek megfelelő eszköz",evToday:"Mai áramfogyasztás",evSince:"éjfél óta",evUsed:"eddig",evCostL:"eddigi költség",evPeakL:"legforgalmasabb óra",evNow:"Most",evRate:"Energiadíj",evDayEst:"Várható ma",evYest:"Tegnap",evFee:"Havi alapdíj",evLast:"Utolsó számla",evUsedL:"Fogyasztás",evNext:"Következő számla",evDaysL:"nap van hátra",evIssued:"Kiállítás",evExp:"Várható számla",evSplit:"Mire ment el ma",evEst:"becslés",paid:"Fizetve",due:"Esedékes",paidOn:"Fizetve",dueOn:"Határidő",typical:"szokásos",cycle:(a,b)=>`Időszak: ${a} – ${b}`,vsLast:p=>p===0?"Ugyanannyi, mint a múltkor":`${p>0?"+":""}${p}% az előzőhöz képest`,mtd:(a,b)=>`${a} a várható kb. ${b}-ból`,parts:{heat:"Fűtés",cool:"Hűtés",light:"Világítás",kitchen:"Konyha és gépek",standby:"Készenlét"},ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
   rooms:["Nappali","Hálószoba","Konyha","Étkező","Játszószoba"],months:["jan","feb","márc","ápr","máj","jún"],since:h=>`${h} órája működik`,off:"A termosztát ki van kapcsolva",on:"be",offW:"ki",added:"Szoba hozzáadása nem része a mintának",bell:"Nincs új értesítés",locale:"hu-HU",found:n=>`${n} eszköz található`,locating:"Helymeghatározás…",fallback:"Budapest",humLive:p=>p?`Kint, ${p} – élő`:"Kint, élő",humFb:"Kint, Budapest – élő",followSun:"Újra a napot követi",holdUntil:(t,rise,at)=>`${t==="dark"?"Sötét":"Világos"} mód ${rise?"napkeltéig":"napnyugtáig"} (${at})`,wx:["Derült","Többnyire derült","Részben felhős","Borult","Köd","Szitálás","Eső","Havazás","Zápor","Zivatar"],wxErr:"Az időjárás nem elérhető"}
 };
 /* each room has its own simulated readings */
@@ -535,7 +584,7 @@ function render(l){
  $("#q").placeholder=d.searchP;$("[data-t=hello]").textContent=d.hello(new Date().getHours());
  $$(".lng button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
  $("#rooms").innerHTML=d.rooms.map((n,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===R}">${n}</button>`).join("")+`<button type="button" class="add" aria-label="Add room"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
- clock();paint();wxPaint();if(typeof VIEW!=="undefined"&&VIEW==="energy")evRender();
+ clock();paint();wxPaint();if(typeof VIEW!=="undefined"){if(VIEW==="energy")evRender();if(VIEW==="devices")dvRender()}
  try{localStorage.setItem("nook-lang",l)}catch(e){}
 }
 /* events */
@@ -734,13 +783,77 @@ $("#evSvg").addEventListener("pointermove",evHover);
 $("#evSvg").addEventListener("pointerleave",()=>{$("#evTip").classList.remove("on");$("#evGuide").setAttribute("opacity","0")});
 let VIEW="home";
 function showView(v){
- VIEW=v;const home=$("#homeView"),en=$("#energyView"),to=v==="energy"?en:home;
- home.hidden=v!=="home";en.hidden=v!=="energy";document.body.classList.toggle("ev-on",v==="energy");
- to.classList.remove("in");void to.offsetWidth;to.classList.add("in");
- if(v==="energy")evRender();
+ VIEW=v;const views={home:$("#homeView"),energy:$("#energyView"),devices:$("#devicesView")};
+ for(const [k,el] of Object.entries(views))el.hidden=k!==v;
+ document.body.classList.toggle("ev-on",v!=="home");
+ const to=views[v];to.classList.remove("in");void to.offsetWidth;to.classList.add("in");
+ if(v==="energy")evRender();if(v==="devices")dvRender();
 }
 setInterval(()=>{if(VIEW==="energy"&&!document.hidden)evRender()},5000);
 addEventListener("resize",()=>{if(VIEW==="energy")evRender()});
+/* ---------- devices view ---------- */
+const DV={type:"all",room:"all"};
+const DTYPES={light:"lights",ac:"climate",thermo:"climate",lock:"security",vac:"cleaning"};
+const DICON={
+ light:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.9.6 1.5 1.6 1.5 2.6V17h4v-.5c0-1 .6-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg>',
+ ac:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 11h12M7 18l-1 2M12 18v2M17 18l1 2"/></svg>',
+ lock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ unlock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>',
+ vac:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/></svg>',
+ thermo:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg>'
+};
+const WIFI=n=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${[[2,8.5,"M2 9a15 15 0 0 1 20 0"],[3,12.5,"M5 12.5a10 10 0 0 1 14 0"],[2,16,"M8.5 16a5 5 0 0 1 7 0"]].map((x,i)=>`<path d="${x[2]}" opacity="${i<3-n?.25:1}"/>`).join("")}<circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>`;
+const rnd=seeded(4242),EXTRA={};
+ROOMS.forEach((r,ri)=>["light","ac","lock","vac"].forEach(k=>EXTRA[ri+k]={wifi:1+Math.floor(rnd()*3),bat:k==="lock"||k==="vac"?Math.round(18+rnd()*80):null,fw:rnd()<.12,seen:Math.round(1+rnd()*40)}));
+EXTRA.thermo={wifi:3,bat:null,fw:false,seen:1};
+function devList(){
+ const d=T[L],out=[];
+ ROOMS.forEach((r,ri)=>["light","ac","lock","vac"].forEach(k=>{
+  const on=r.devs[k],x=EXTRA[ri+k];
+  let st,w=0,alert=false;
+  if(k==="light"){w=on?r.w*(r.lit/100)*4:0;st=on?d.dvLightOn(r.lit):d.dvOff}
+  if(k==="ac"){w=on?900:0;st=on?d.dvCooling:d.dvOff}
+  if(k==="vac"){w=on?45:0;st=on?d.dvCleaning:d.dvDocked;if(x.bat<25){alert=true;st=d.dvLowBat}}
+  if(k==="lock"){w=3;st=on?d.dvUnlocked:d.dvLocked;alert=on}
+  out.push({id:ri+":"+k,k,ri,name:d[{light:"dLight",ac:"dAc",lock:"dLock",vac:"dVac"}[k]],room:d.rooms[ri],on,st,w,alert,...x});
+ }));
+ out.push({id:"thermo",k:"thermo",ri:-1,name:d.thermo,room:d.dvWhole,on:thermoOn,st:thermoOn?d.dvHeating(ROOMS[R].temp):d.dvOff,w:thermoOn?ROOMS.reduce((a,r)=>a+Math.round(420+(r.temp-18)*30)*.5,0):0,alert:false,...EXTRA.thermo});
+ return out;
+}
+function dvRender(){
+ const d=T[L],all=devList();
+ const onN=all.filter(x=>x.on&&x.k!=="lock").length,att=all.filter(x=>x.alert||x.fw).length,draw=all.reduce((a,x)=>a+x.w,0)+PWR.base;
+ $("#dvSum").innerHTML=[[d.dvTotal,all.length,""],[d.dvOnNow,onN,""],[d.dvAttn,att,att?"warn":""],[d.dvDraw,draw>=1000?(draw/1000).toLocaleString(d.locale,{maximumFractionDigits:2,minimumFractionDigits:2})+" kW":Math.round(draw)+" W",""]]
+  .map(([l,v,c])=>`<div class="card ${c}"><span class="muted">${l}</span><b>${v}</b></div>`).join("");
+ $("#dvType").innerHTML=["all","lights","climate","security","cleaning"].map(t=>`<button type="button" data-ty="${t}" aria-pressed="${DV.type===t}">${d.dvTypes[t]}</button>`).join("");
+ $("#dvRoom").innerHTML=`<option value="all">${d.dvAllRooms}</option>`+d.rooms.map((n,i)=>`<option value="${i}"${String(DV.room)===String(i)?" selected":""}>${n}</option>`).join("");
+ $("#qaLights").innerHTML=`${DICON.light}<span>${d.qaLights}</span>`;$("#qaLock").innerHTML=`${DICON.lock}<span>${d.qaLock}</span>`;$("#qaLock").className="qa alt";
+ const list=all.filter(x=>(DV.type==="all"||DTYPES[x.k]===DV.type)&&(DV.room==="all"||x.ri===+DV.room||x.ri===-1&&DV.room==="all"));
+ $("#dvGrid").innerHTML=list.length?list.map(x=>{
+  const ico=x.k==="lock"?(x.on?DICON.unlock:DICON.lock):DICON[x.k];
+  const meta=[`<span>${WIFI(x.wifi)}${d.dvWifi[x.wifi-1]}</span>`];
+  if(x.bat!=null)meta.push(`<span>🔋 ${x.bat}%</span>`);
+  meta.push(`<span>⚡ ${Math.round(x.w)} W</span>`);
+  return `<article class="card dc${x.on&&x.k!=="lock"?" on":""}${x.alert?" alert":""}" data-id="${x.id}">
+   <div class="row2"><span class="ic">${ico}</span><div><div class="nm">${x.name}</div><div class="rm">${x.room}</div></div>${x.fw?`<span class="flag">${d.dvUpdate}</span>`:""}</div>
+   <div class="row2"><span class="st">${x.st}</span><label class="tg2"><span class="sr">${x.name}, ${x.room}</span><input class="sr" type="checkbox" ${x.on?"checked":""} data-tg="${x.id}"><span class="tg"></span></label></div>
+   <div class="meta">${meta.join("")}<span>${d.dvSeen(x.seen)}</span></div></article>`}).join("")
+  :`<p class="dv-empty">${d.dvNone}</p>`;
+}
+function dvSet(id,val){
+ if(id==="thermo"){thermoOn=val;const sw=$(".thm .sw");sw.setAttribute("aria-checked",String(val));sw.querySelector(".k").textContent=val?"🔓":"🔒"}
+ else{const [ri,k]=id.split(":");ROOMS[+ri].devs[k]=val}
+}
+$("#devicesView").addEventListener("change",e=>{
+ if(e.target.id==="dvRoom"){DV.room=e.target.value;dvRender();return}
+ const id=e.target.dataset.tg;if(!id)return;dvSet(id,e.target.checked);paint();dvRender();
+});
+$("#devicesView").addEventListener("click",e=>{
+ const ty=e.target.closest("[data-ty]");if(ty){DV.type=ty.dataset.ty;dvRender();return}
+ if(e.target.closest("#qaLights")){ROOMS.forEach(r=>r.devs.light=false);paint();dvRender();toast(T[L].qaLightsDone)}
+ if(e.target.closest("#qaLock")){ROOMS.forEach(r=>r.devs.lock=false);paint();dvRender();toast(T[L].qaLockDone)}
+});
+setInterval(()=>{if(VIEW==="devices"&&!document.hidden){EXTRA.thermo.seen=1}},60000);
 /* start */
 let l0="en";try{l0=localStorage.getItem("nook-lang")||"en";localStorage.removeItem("nook-theme")}catch(e){}
 themeAuto();
