@@ -287,6 +287,98 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
 .dv-empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-3)}
 @media(max-width:1100px){.dv-sum{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.dv-acts{margin-left:0;width:100%}.qa{flex:1;justify-content:center;padding:0 10px}.dv-sum b{font-size:28px}.dv-grid{grid-template-columns:1fr 1fr;gap:10px}.dc{padding:12px;min-height:160px}}
+
+/* alerts */
+.board.av,.board.st{grid-template-columns:1fr;align-content:start}
+.av-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px}.av-bar:hover{transform:none}
+.av-bar .qa{margin-left:auto}
+.av-list{display:grid;gap:10px}
+.al{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px}
+.al:hover{transform:none}
+.al .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--glass-3)}
+.al.high .ic{background:rgba(229,72,59,.16);color:#d9432f}.al.mid .ic{background:rgba(245,165,36,.2);color:#b86e00}.al.info .ic{background:rgba(51,85,255,.12);color:var(--blue)}
+[data-theme=dark] .al.high .ic{color:#ff8a7a}[data-theme=dark] .al.mid .ic{color:#ffc56a}
+.al b{display:block;font-weight:500}
+.al .when{font-size:12px;color:var(--ink-3)}
+.al.unread b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-left:8px;vertical-align:middle}
+.al .acts{display:flex;gap:8px}
+.al .acts button{height:36px;padding:0 14px;border-radius:18px;background:var(--glass-3);border:1px solid var(--edge);font-weight:500;font-size:14px}
+.al .acts .pri{background:var(--blue);color:#fff;border-color:transparent}
+.bell i{display:none}.bell i.on{display:block}
+/* reports */
+.board.rp{grid-template-columns:repeat(4,1fr)}
+.rp-main{grid-column:1/4}.rp-donut{grid-column:4;grid-row:1/3}.rp-bills{grid-column:1/3}.rp-score{grid-column:3}.rp-tips{grid-column:1/-1}
+.rp-donut,.rp-bills,.rp-score{display:flex;flex-direction:column;gap:10px}
+.rp-bars{display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:10px}
+.rp-bars .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.rp-bars .c i{display:block;width:100%;max-width:46px;border-radius:10px 10px 6px 6px;background:rgba(51,85,255,.25);transition:height .8s var(--ease)}
+.rp-bars .c.cur i{background:linear-gradient(var(--blue),var(--violet))}
+.rp-bars .c span{font-size:11px;color:var(--ink-3)}.rp-bars .c em{font-style:normal;font-size:11px;font-variant-numeric:tabular-nums}
+.dn{position:relative;width:150px;height:150px;margin:6px auto}
+.dn svg{transform:rotate(-90deg)}
+.dn-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dn-c b{font-size:24px;font-weight:500}
+.dn-legend{display:grid;gap:8px;font-size:13px}
+.dn-legend div{display:flex;align-items:center;gap:8px}.dn-legend i{width:10px;height:10px;border-radius:3px}.dn-legend em{font-style:normal;margin-left:auto;font-variant-numeric:tabular-nums}
+#rpBillSvg{width:100%;height:120px;overflow:visible}
+.rp-bl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3)}
+.score{display:flex;align-items:baseline;gap:6px}.score b{font-size:48px;font-weight:500;line-height:1}
+.tips{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tips li{padding:14px;border-radius:16px;background:var(--glass);border:1px solid var(--edge);font-size:14px;line-height:1.45}
+.tips li b{display:block;margin-bottom:4px;font-weight:500}
+/* cameras */
+.board.cm{grid-template-columns:1.7fr 1fr}
+.cm-main{display:flex;flex-direction:column;gap:12px;padding:12px}.cm-main:hover{transform:none}
+.cm-side{display:flex;flex-direction:column;gap:14px}
+.cm-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feed{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#222;cursor:pointer;border:2px solid transparent;transition:border-color .25s}
+.feed.big{cursor:default;border-radius:20px}
+.feed.sel{border-color:var(--blue)}
+.feed .sc{position:absolute;inset:0;transition:filter .4s}
+.feed .sc::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);animation:scan 6s linear infinite;mix-blend-mode:overlay}
+@keyframes scan{to{background-position:0 60px}}
+[data-theme=dark] .feed .sc{filter:grayscale(1) sepia(.6) hue-rotate(60deg) saturate(2.2) brightness(.9)}
+.feed .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
+.feed .ov .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.feed .lv{display:flex;align-items:center;gap:6px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.35);font-weight:600}
+.feed .lv::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4d3d;animation:pulse 1.4s infinite}
+.feed .rec{padding:3px 8px;border-radius:8px;background:#e5483b;font-weight:600;display:none}
+.feed.recording .rec{display:block}
+.feed .nv{display:none;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.35)}
+[data-theme=dark] .feed .nv{display:block}
+.feed.big .ov{font-size:14px;padding:16px}
+.feed .shot{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.feed .shot.go{animation:snap .5s ease-out}
+@keyframes snap{0%{opacity:.9}100%{opacity:0}}
+.feed .who{position:absolute;width:9%;height:34%;bottom:16%;border-radius:40% 40% 10% 10%;background:linear-gradient(#2c2c34,#14141a);animation:walk 9s ease-in-out infinite alternate}
+.feed .who::before{content:"";position:absolute;left:18%;top:-30%;width:64%;aspect-ratio:1;border-radius:50%;background:#2c2c34}
+@keyframes walk{from{left:10%}to{left:70%}}
+.feed .who::after{content:"";position:absolute;inset:-36% -45% -8%;border:2px solid #3fe0c5;border-radius:6px;animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.4}}
+.feed .leaf{position:absolute;border-radius:50%;animation:sway 4s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes sway{to{transform:rotate(4deg)}}
+.cm-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.cm-ctl .qa{flex:1;justify-content:center;min-width:120px}
+.cm-ctl .qa.on{background:#e5483b;color:#fff;box-shadow:0 8px 18px -10px rgba(229,72,59,.8)}
+.cm-ev ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.cm-ev li button{width:100%;display:grid;grid-template-columns:52px 1fr;gap:10px;text-align:left;padding:10px;border-radius:12px;transition:background-color .2s}
+.cm-ev li button:hover{background:var(--glass)}
+.cm-ev li time{font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:13px}
+.cm-ev li span{font-size:14px}.cm-ev li small{display:block;color:var(--ink-3);font-size:12px}
+/* settings */
+.board.st{grid-template-columns:1fr 1fr}
+.st-card{display:flex;flex-direction:column;gap:16px}.st-card:hover{transform:none}
+.st-wide{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap}
+.st-wide p{flex:1;min-width:260px;margin:0}
+.fld{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}
+.fld input{height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass-3);font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s}
+.fld input:focus{border-color:var(--blue)}
+.st-tg{display:grid;gap:4px}
+.st-tg label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.st-tg label:last-child{border-bottom:0}
+.st-tg .tg{display:block;flex:none}
+@media(max-width:1100px){.board.rp{grid-template-columns:1fr 1fr}.rp-main,.rp-tips{grid-column:1/-1}.rp-donut,.rp-bills,.rp-score{grid-column:auto;grid-row:auto}.board.cm{grid-template-columns:1fr}.tips{grid-template-columns:1fr}}
+@media(max-width:760px){.board.rp,.board.st{grid-template-columns:1fr}.al{grid-template-columns:auto 1fr}.al .acts{grid-column:1/-1}.rp-bars{gap:4px}.cm-ctl .qa{min-width:0;padding:0 8px;font-size:13px}}
 @media(max-width:1100px){
   .board{grid-template-columns:1fr 1fr}
   .wx{grid-column:1/3}.lit,.thm{grid-column:auto;grid-row:auto}
@@ -301,6 +393,7 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
   .search{order:3;flex-basis:100%}
   .me b{font-size:18px}.ava{width:44px;height:44px}
   .seg button span{display:none}
+  .hd:has(.rp-tabs){flex-wrap:wrap;gap:10px}.hd:has(.rp-tabs)>span{white-space:nowrap}.rp-tabs{flex-wrap:nowrap}.rp-tabs button{white-space:nowrap}
   .board{padding:14px;border-radius:28px;grid-template-columns:1fr 1fr;gap:12px}
   .wx,.eng,.lit,.thm,.hum{grid-column:1/-1}
   .wx .art{width:120px;height:120px}
@@ -319,14 +412,14 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
 
 <div class="shell">
   <header class="top in">
-    <div class="me"><div class="ava" aria-hidden="true">AK</div><b data-t="hello">Good morning, Anna</b></div>
+    <div class="me"><div class="ava" aria-hidden="true" id="ava">AK</div><b data-t="hello">Good morning, Anna</b></div>
     <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr" data-t="searchL">Search devices</span><input id="q" type="search" placeholder="Search any device" data-ph="searchP" autocomplete="off"></label>
     <div class="seg" role="group" aria-label="Theme">
       <button type="button" data-theme-btn="light" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5a524"/><g stroke="#f5a524" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span data-t="light">Light</span></button>
       <button type="button" data-theme-btn="dark" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span data-t="dark">Dark</span></button>
     </div>
     <div class="lng" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hu" aria-pressed="false">HU</button></div>
-    <button class="bell" type="button" aria-label="Notifications" id="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg><i></i></button>
+    <button class="bell" type="button" aria-label="Notifications" id="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg><i id="bellDot"></i></button>
   </header>
 
   <div class="stage">
@@ -334,10 +427,10 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
       <button type="button" aria-current="true" aria-label="Home" data-view="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg></button>
       <button type="button" aria-label="Electricity" data-view="energy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
       <button type="button" aria-label="Devices" data-view="devices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></button>
-      <button type="button" aria-label="Alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg></button>
-      <button type="button" aria-label="Reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M13 1v10h10A10 10 0 0 0 13 1z" opacity=".55"/></svg></button>
-      <button type="button" aria-label="Cameras"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m17 10 5-3v10l-5-3z"/></svg></button>
-      <button type="button" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button type="button" aria-label="Alerts" data-view="alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg></button>
+      <button type="button" aria-label="Reports" data-view="reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M13 1v10h10A10 10 0 0 0 13 1z" opacity=".55"/></svg></button>
+      <button type="button" aria-label="Cameras" data-view="cameras"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m17 10 5-3v10l-5-3z"/></svg></button>
+      <button type="button" aria-label="Settings" data-view="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </nav>
 
     <main class="board glass in" id="homeView" style="animation-delay:.1s" aria-live="polite">
@@ -445,6 +538,50 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
       </section>
       <section class="dv-grid" id="dvGrid" aria-live="polite"></section>
     </main>
+
+    <main class="board av glass" id="alertsView" hidden aria-label="Alerts">
+      <section class="card av-bar"><div class="dv-chips" role="group" id="avFilter"></div><button type="button" class="qa alt" id="avReadAll"></button></section>
+      <section class="av-list" id="avList" aria-live="polite"></section>
+    </main>
+
+    <main class="board rp glass" id="reportsView" hidden aria-label="Reports">
+      <section class="card rp-main">
+        <div class="hd"><span data-t="rpUse">Electricity use</span><div class="dv-chips rp-tabs" role="group" id="rpTabs" style="margin-left:auto"></div></div>
+        <div class="ev-kpis" id="rpKpis"></div>
+        <div class="rp-bars" id="rpBars"></div>
+      </section>
+      <section class="card rp-donut"><div class="hd" style="font-size:17px"><span data-t="rpSplit">This billing period</span></div><div class="dn"><svg viewBox="0 0 120 120" width="150" height="150" id="rpDonut" aria-hidden="true"></svg><div class="dn-c"><b id="rpDnTot">–</b><span class="muted">kWh</span></div></div><div class="dn-legend" id="rpLegend"></div></section>
+      <section class="card rp-bills"><div class="hd" style="font-size:17px"><span data-t="rpBills">Last 6 bills</span></div><svg id="rpBillSvg" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg><div class="rp-bl" id="rpBillLbl"></div></section>
+      <section class="card rp-score"><div class="hd" style="font-size:17px"><span data-t="rpScore">Efficiency score</span></div><div class="score"><b id="rpScoreV">–</b><span class="muted">/ 100</span></div><div class="ev-bar"><i id="rpScoreBar"></i></div><span class="muted" id="rpScoreTxt">–</span></section>
+      <section class="card rp-tips"><div class="hd" style="font-size:17px"><span data-t="rpTips">Ways to save</span></div><ul class="tips" id="rpTipsL"></ul></section>
+    </main>
+
+    <main class="board cm glass" id="camerasView" hidden aria-label="Cameras">
+      <section class="card cm-main">
+        <div class="feed big" id="cmBig"></div>
+        <div class="cm-ctl"><button type="button" class="qa" id="cmRec"></button><button type="button" class="qa alt" id="cmSnap"></button><button type="button" class="qa alt" id="cmTalk"></button><button type="button" class="qa alt" id="cmMute"></button></div>
+      </section>
+      <section class="cm-side"><div class="cm-thumbs" id="cmThumbs"></div>
+        <div class="card cm-ev"><div class="hd" style="font-size:17px"><span data-t="cmEvents">Motion today</span></div><ul id="cmEvents"></ul></div></section>
+    </main>
+
+    <main class="board st glass" id="settingsView" hidden aria-label="Settings">
+      <section class="card st-card"><div class="hd"><span data-t="stProfile">Profile</span></div>
+        <label class="fld"><span data-t="stName">Your name</span><input id="stName" maxlength="20" autocomplete="given-name"></label>
+        <div class="fld"><span data-t="stLang">Language</span><div class="dv-chips" id="stLang"></div></div>
+      </section>
+      <section class="card st-card"><div class="hd"><span data-t="stLook">Appearance</span></div>
+        <div class="fld"><span data-t="stTheme">Theme</span><div class="dv-chips" id="stTheme"></div></div>
+        <p class="muted" id="stThemeHelp"></p>
+      </section>
+      <section class="card st-card"><div class="hd"><span data-t="stEnergy">Electricity tariff</span></div>
+        <label class="fld"><span data-t="stRate">Energy rate (HUF per kWh)</span><input id="stRate" type="number" min="1" max="500" step="0.5"></label>
+        <label class="fld"><span data-t="stFee">Monthly fixed fee (HUF)</span><input id="stFee" type="number" min="0" max="20000" step="10"></label>
+        <label class="fld"><span data-t="stDay">Bill issued on day</span><input id="stDay" type="number" min="1" max="28" step="1"></label>
+      </section>
+      <section class="card st-card"><div class="hd"><span data-t="stNotif">Alerts</span></div><div class="st-tg" id="stNotif"></div></section>
+      <section class="card st-card st-wide"><div class="hd"><span data-t="stAbout">About this sample</span></div><p class="muted" data-t="stAboutP">Nook Home is a fictional brand. Weather, humidity and sunrise times are live for your location. Everything else is simulated and saved only in this browser.</p><button type="button" class="qa alt" id="stReset"></button></section>
+    </main>
     <main class="board ev glass" id="energyView" hidden aria-label="Electricity">
       <section class="card ev-today">
         <div class="hd"><span class="chip"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f5a524"/></svg></span><span data-t="evToday">Electricity today</span><span class="muted ev-since" data-t="evSince">since midnight</span></div>
@@ -511,9 +648,15 @@ body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
 <script>
 {
 const T={
- en:{hello:h=>`${h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, Anna`,searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",notInSample:"This section is not part of the sample",dvRoomL:"Room",dvTotal:"Devices",dvOnNow:"Running now",dvAttn:"Need attention",dvDraw:"Drawing now",dvAllRooms:"All rooms",dvTypes:{all:"All",lights:"Lights",climate:"Climate",security:"Security",cleaning:"Cleaning"},qaLights:"All lights off",qaLock:"Lock all doors",qaLightsDone:"All lights are off",qaLockDone:"All doors are locked",dvOff:"Off",dvLightOn:p=>`On · ${p}%`,dvCooling:"Cooling",dvCleaning:"Cleaning",dvDocked:"Docked",dvLowBat:"Battery low",dvLocked:"Locked",dvUnlocked:"Unlocked",dvHeating:t=>`Heating to ${t}°`,dvWhole:"Whole home",dvWifi:["Weak","Good","Strong"],dvUpdate:"Update",dvSeen:m=>`${m} min ago`,dvNone:"No devices match these filters",evToday:"Electricity today",evSince:"since midnight",evUsed:"used so far",evCostL:"cost so far",evPeakL:"busiest hour",evNow:"Right now",evRate:"Energy rate",evDayEst:"Expected today",evYest:"Yesterday",evFee:"Monthly fixed fee",evLast:"Last bill",evUsedL:"Used",evNext:"Next bill",evDaysL:"days left",evIssued:"Issued on",evExp:"Expected bill",evSplit:"Where it went today",evEst:"estimated",paid:"Paid",due:"Due",paidOn:"Paid on",dueOn:"Due on",typical:"typical",cycle:(a,b)=>`Covers ${a} – ${b}`,vsLast:p=>p===0?"Same as last bill":`${p>0?"+":""}${p}% vs last bill`,mtd:(a,b)=>`${a} used of about ${b} this cycle`,parts:{heat:"Heating",cool:"Cooling",light:"Lighting",kitchen:"Kitchen & appliances",standby:"Standby"},ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
+ en:{hello:(h,n)=>`${h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, ${n}`,searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",notInSample:"This section is not part of the sample",alUnlocked:r=>`Door unlocked · ${r}`,alUnlockedB:"The smart lock reports the door is open.",alActLock:"Lock now",alBat:(r,b)=>`Robot vacuum battery at ${b}% · ${r}`,alBatB:"Send it back to the dock to charge.",alActDock:"Send to dock",alFw:(n,r)=>`Update ready for ${n} · ${r}`,alFwB:"A new firmware version is available.",alActUpd:"Install",alPw:k=>`High usage right now · ${k} kW`,alPwB:"Several large devices are running at once.",alActSee:"See devices",alPaid:dt=>`Electricity bill paid on ${dt}`,alPaidB:"Thank you, nothing to do.",alActBill:"Open",alSoon:n=>`Next bill in ${n} day${n===1?"":"s"}`,alRain:w=>`${w} outside`,alRainB:"Worth checking the windows are closed.",alSnowB:"Roads may be slippery.",alDismiss:"Dismiss",alDocked:"Robot vacuum is back on its dock",alUpdated:"Update installed",justNow:"just now",minAgo:m=>`${m} min ago`,hAgo:h=>`${h} h ago`,dAgo:n=>`${n} day${n===1?"":"s"} ago`,bellL:n=>n?`Notifications, ${n} unread`:"Notifications",avAll:n=>`All · ${n}`,avUnread:n=>`Unread · ${n}`,avReadAll:"Mark all as read",avNone:"You’re all caught up",qaLockDone1:r=>`${r} door locked`,
+rpUse:"Electricity use",rpWeek:"Week",rpMonth:"Billing period",rpTotal:"total",rpAvg:"per day",rpVsPrev:"vs previous week",rpCost:"cost so far",rpSplit:"This billing period",rpBills:"Last 6 bills",rpScore:"Efficiency score",rpTips:"Ways to save",rpGood:"Great, your home is running efficiently.",rpOk:"Not bad. A few small changes would help.",rpLow:"There is room to save. See the tips below.",tAcT:"Air conditioning in winter",tAc:(n,k)=>`${n} air conditioner${n===1?" is":"s are"} on. Switching them off saves about ${k} a day.`,tHeatT:"Turn the heating down 1°",tHeat:t=>`Rooms average ${t}°. Each degree lower saves roughly 6% on heating.`,tLightT:"Dim bright rooms",tLight:n=>`${n} room${n===1?" has":"s have"} lights at full brightness. 70% is usually plenty.`,tStandT:"Cut standby power",tStand:"Standby is about 10% of today’s use. Smart plugs can switch off idle chargers and TVs.",tPeakT:"Shift big jobs",tPeak:"Run the washer and dishwasher outside 17:00–21:00, your busiest hours.",
+cmEvents:"Motion today",cams:{door:"Front door",garden:"Garden",living:"Living room",garage:"Garage"},live:"LIVE",night:"Night vision",cmRec:"Record",cmStop:"Stop recording",cmSnap:"Snapshot",cmTalk:"Talk",cmTalking:"Talking…",cmUnmute:"Unmute",cmMuteL:"Mute",cmRecOn:c=>`Recording ${c}`,cmRecOff:"Recording saved",cmSnapDone:c=>`Snapshot of ${c} saved`,evPerson:"Person at the door",evPackage:"Package delivered",evMotion:"Motion detected",evCar:"Car arrived",evAnimal:"Animal in the garden",cmNoEv:"No motion yet today",
+stProfile:"Profile",stName:"Your name",stLang:"Language",stLook:"Appearance",stTheme:"Theme",stAuto:"Follow the sun",stAutoHelp:"Light after sunrise, dark after sunset at your location. Picking Light or Dark in the top bar holds until the next sunrise or sunset.",stFixedHelp:"The theme stays as chosen until you change it.",stEnergy:"Electricity tariff",stRate:"Energy rate (HUF per kWh)",stFee:"Monthly fixed fee (HUF)",stDay:"Bill issued on day",stNotif:"Alerts",stN:{security:"Unlocked doors",battery:"Low batteries",updates:"Device updates",energy:"High usage",bills:"Bills",weather:"Weather"},stAbout:"About this sample",stAboutP:"Nook Home is a fictional brand. Weather, humidity and sunrise times are live for your location. Everything else is simulated and saved only in this browser.",stReset:"Reset sample data",stSaved:"Tariff saved",dvRoomL:"Room",dvTotal:"Devices",dvOnNow:"Running now",dvAttn:"Need attention",dvDraw:"Drawing now",dvAllRooms:"All rooms",dvTypes:{all:"All",lights:"Lights",climate:"Climate",security:"Security",cleaning:"Cleaning"},qaLights:"All lights off",qaLock:"Lock all doors",qaLightsDone:"All lights are off",qaLockDone:"All doors are locked",dvOff:"Off",dvLightOn:p=>`On · ${p}%`,dvCooling:"Cooling",dvCleaning:"Cleaning",dvDocked:"Docked",dvLowBat:"Battery low",dvLocked:"Locked",dvUnlocked:"Unlocked",dvHeating:t=>`Heating to ${t}°`,dvWhole:"Whole home",dvWifi:["Weak","Good","Strong"],dvUpdate:"Update",dvSeen:m=>`${m} min ago`,dvNone:"No devices match these filters",evToday:"Electricity today",evSince:"since midnight",evUsed:"used so far",evCostL:"cost so far",evPeakL:"busiest hour",evNow:"Right now",evRate:"Energy rate",evDayEst:"Expected today",evYest:"Yesterday",evFee:"Monthly fixed fee",evLast:"Last bill",evUsedL:"Used",evNext:"Next bill",evDaysL:"days left",evIssued:"Issued on",evExp:"Expected bill",evSplit:"Where it went today",evEst:"estimated",paid:"Paid",due:"Due",paidOn:"Paid on",dueOn:"Due on",typical:"typical",cycle:(a,b)=>`Covers ${a} – ${b}`,vsLast:p=>p===0?"Same as last bill":`${p>0?"+":""}${p}% vs last bill`,mtd:(a,b)=>`${a} used of about ${b} this cycle`,parts:{heat:"Heating",cool:"Cooling",light:"Lighting",kitchen:"Kitchen & appliances",standby:"Standby"},ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
   rooms:["Living room","Bedroom","Kitchen","Dining room","Play room"],months:["Jan","Feb","Mar","Apr","May","Jun"],since:h=>`Running for ${h} hour${h===1?"":"s"}`,off:"Thermostat off",on:"on",offW:"off",added:"Adding rooms is not part of this sample",bell:"No new alerts",locale:"en-GB",found:n=>`${n} device${n===1?"":"s"} found`,locating:"Locating…",fallback:"Budapest",humLive:p=>p?`Outdoors in ${p}, live`:"Outdoors, live",humFb:"Outdoors in Budapest, live",followSun:"Following the sun again",holdUntil:(t,rise,at)=>`${t==="dark"?"Dark":"Light"} mode until ${rise?"sunrise":"sunset"} (${at})`,wx:["Clear sky","Mostly clear","Partly cloudy","Overcast","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm"],wxErr:"Weather unavailable"},
- hu:{hello:h=>`${h<5?"Jó estét":h<9?"Jó reggelt":h<18?"Jó napot":"Jó estét"}, Anna`,searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",notInSample:"Ez a rész nem része a mintának",dvRoomL:"Szoba",dvTotal:"Eszközök",dvOnNow:"Most működik",dvAttn:"Figyelmet igényel",dvDraw:"Jelenlegi fogyasztás",dvAllRooms:"Minden szoba",dvTypes:{all:"Mind",lights:"Világítás",climate:"Klíma",security:"Biztonság",cleaning:"Takarítás"},qaLights:"Minden lámpa ki",qaLock:"Minden ajtó zárva",qaLightsDone:"Minden lámpa lekapcsolva",qaLockDone:"Minden ajtó bezárva",dvOff:"Ki",dvLightOn:p=>`Be · ${p}%`,dvCooling:"Hűt",dvCleaning:"Takarít",dvDocked:"Dokkolva",dvLowBat:"Alacsony akkuszint",dvLocked:"Zárva",dvUnlocked:"Nyitva",dvHeating:t=>`Fűt ${t}°-ra`,dvWhole:"Egész ház",dvWifi:["Gyenge","Jó","Erős"],dvUpdate:"Frissítés",dvSeen:m=>`${m} perce`,dvNone:"Nincs a szűrőknek megfelelő eszköz",evToday:"Mai áramfogyasztás",evSince:"éjfél óta",evUsed:"eddig",evCostL:"eddigi költség",evPeakL:"legforgalmasabb óra",evNow:"Most",evRate:"Energiadíj",evDayEst:"Várható ma",evYest:"Tegnap",evFee:"Havi alapdíj",evLast:"Utolsó számla",evUsedL:"Fogyasztás",evNext:"Következő számla",evDaysL:"nap van hátra",evIssued:"Kiállítás",evExp:"Várható számla",evSplit:"Mire ment el ma",evEst:"becslés",paid:"Fizetve",due:"Esedékes",paidOn:"Fizetve",dueOn:"Határidő",typical:"szokásos",cycle:(a,b)=>`Időszak: ${a} – ${b}`,vsLast:p=>p===0?"Ugyanannyi, mint a múltkor":`${p>0?"+":""}${p}% az előzőhöz képest`,mtd:(a,b)=>`${a} a várható kb. ${b}-ból`,parts:{heat:"Fűtés",cool:"Hűtés",light:"Világítás",kitchen:"Konyha és gépek",standby:"Készenlét"},ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
+ hu:{hello:(h,n)=>`${h<5?"Jó estét":h<9?"Jó reggelt":h<18?"Jó napot":"Jó estét"}, ${n}`,searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",notInSample:"Ez a rész nem része a mintának",alUnlocked:r=>`Nyitva hagyott ajtó · ${r}`,alUnlockedB:"Az okoszár szerint az ajtó nyitva van.",alActLock:"Bezárás",alBat:(r,b)=>`Robotporszívó akku ${b}% · ${r}`,alBatB:"Küldd vissza a töltőre.",alActDock:"Töltőre",alFw:(n,r)=>`Frissítés érhető el: ${n} · ${r}`,alFwB:"Új firmware-verzió érhető el.",alActUpd:"Telepítés",alPw:k=>`Magas fogyasztás most · ${k} kW`,alPwB:"Egyszerre több nagy fogyasztó működik.",alActSee:"Eszközök",alPaid:dt=>`Villanyszámla kifizetve: ${dt}`,alPaidB:"Köszönjük, nincs teendő.",alActBill:"Megnyitás",alSoon:n=>`Következő számla ${n} nap múlva`,alRain:w=>`Kint: ${w.toLowerCase()}`,alRainB:"Érdemes ellenőrizni, hogy zárva vannak-e az ablakok.",alSnowB:"Csúszósak lehetnek az utak.",alDismiss:"Elvetés",alDocked:"A robotporszívó visszatért a töltőre",alUpdated:"Frissítés telepítve",justNow:"most",minAgo:m=>`${m} perce`,hAgo:h=>`${h} órája`,dAgo:n=>`${n} napja`,bellL:n=>n?`Értesítések, ${n} olvasatlan`:"Értesítések",avAll:n=>`Mind · ${n}`,avUnread:n=>`Olvasatlan · ${n}`,avReadAll:"Mind olvasott",avNone:"Nincs új értesítés",qaLockDone1:r=>`${r}: ajtó bezárva`,
+rpUse:"Áramfogyasztás",rpWeek:"Hét",rpMonth:"Elszámolási időszak",rpTotal:"összesen",rpAvg:"naponta",rpVsPrev:"az előző héthez",rpCost:"eddigi költség",rpSplit:"Ebben az időszakban",rpBills:"Utolsó 6 számla",rpScore:"Hatékonysági pont",rpTips:"Spórolási tippek",rpGood:"Remek, az otthonod hatékonyan működik.",rpOk:"Nem rossz, néhány apróság segítene.",rpLow:"Van mit spórolni, nézd meg a tippeket.",tAcT:"Légkondi télen",tAc:(n,k)=>`${n} légkondi működik. Kikapcsolva kb. ${k} spórolható naponta.`,tHeatT:"Vedd lejjebb 1 fokkal",tHeat:t=>`A szobák átlaga ${t}°. Minden fok kb. 6% fűtési energiát spórol.`,tLightT:"Tompítsd a fényeket",tLight:n=>`${n} szobában teljes fényerőn megy a világítás. Általában 70% is elég.`,tStandT:"Csökkentsd a készenlétet",tStand:"A mai fogyasztás kb. 10%-a készenlét. Okosdugókkal lekapcsolhatók a töltők és a tévé.",tPeakT:"Időzítsd a nagy gépeket",tPeak:"A mosó- és mosogatógépet 17 és 21 óra között kerüld, ekkor a legnagyobb a fogyasztás.",
+cmEvents:"Mai mozgások",cams:{door:"Bejárati ajtó",garden:"Kert",living:"Nappali",garage:"Garázs"},live:"ÉLŐ",night:"Éjjellátó",cmRec:"Felvétel",cmStop:"Felvétel leállítása",cmSnap:"Pillanatkép",cmTalk:"Beszéd",cmTalking:"Beszélsz…",cmUnmute:"Hang be",cmMuteL:"Némítás",cmRecOn:c=>`Felvétel: ${c}`,cmRecOff:"Felvétel mentve",cmSnapDone:c=>`Pillanatkép mentve: ${c}`,evPerson:"Valaki az ajtónál",evPackage:"Csomag érkezett",evMotion:"Mozgás észlelve",evCar:"Autó érkezett",evAnimal:"Állat a kertben",cmNoEv:"Ma még nem volt mozgás",
+stProfile:"Profil",stName:"Neved",stLang:"Nyelv",stLook:"Megjelenés",stTheme:"Téma",stAuto:"Kövesse a napot",stAutoHelp:"Napkeltétől világos, napnyugtától sötét a helyed szerint. A felső sávban választott téma a következő napkeltéig vagy napnyugtáig marad.",stFixedHelp:"A téma a választott marad, amíg meg nem változtatod.",stEnergy:"Áramtarifa",stRate:"Energiadíj (Ft/kWh)",stFee:"Havi alapdíj (Ft)",stDay:"Számla kiállításának napja",stNotif:"Értesítések",stN:{security:"Nyitott ajtók",battery:"Alacsony akkuszint",updates:"Eszközfrissítések",energy:"Magas fogyasztás",bills:"Számlák",weather:"Időjárás"},stAbout:"A mintáról",stAboutP:"A Nook Home kitalált márka. Az időjárás, a páratartalom és a napkelte élő adat a helyed alapján. Minden más szimulált, és csak ebben a böngészőben tárolódik.",stReset:"Mintaadatok visszaállítása",stSaved:"Tarifa mentve",dvRoomL:"Szoba",dvTotal:"Eszközök",dvOnNow:"Most működik",dvAttn:"Figyelmet igényel",dvDraw:"Jelenlegi fogyasztás",dvAllRooms:"Minden szoba",dvTypes:{all:"Mind",lights:"Világítás",climate:"Klíma",security:"Biztonság",cleaning:"Takarítás"},qaLights:"Minden lámpa ki",qaLock:"Minden ajtó zárva",qaLightsDone:"Minden lámpa lekapcsolva",qaLockDone:"Minden ajtó bezárva",dvOff:"Ki",dvLightOn:p=>`Be · ${p}%`,dvCooling:"Hűt",dvCleaning:"Takarít",dvDocked:"Dokkolva",dvLowBat:"Alacsony akkuszint",dvLocked:"Zárva",dvUnlocked:"Nyitva",dvHeating:t=>`Fűt ${t}°-ra`,dvWhole:"Egész ház",dvWifi:["Gyenge","Jó","Erős"],dvUpdate:"Frissítés",dvSeen:m=>`${m} perce`,dvNone:"Nincs a szűrőknek megfelelő eszköz",evToday:"Mai áramfogyasztás",evSince:"éjfél óta",evUsed:"eddig",evCostL:"eddigi költség",evPeakL:"legforgalmasabb óra",evNow:"Most",evRate:"Energiadíj",evDayEst:"Várható ma",evYest:"Tegnap",evFee:"Havi alapdíj",evLast:"Utolsó számla",evUsedL:"Fogyasztás",evNext:"Következő számla",evDaysL:"nap van hátra",evIssued:"Kiállítás",evExp:"Várható számla",evSplit:"Mire ment el ma",evEst:"becslés",paid:"Fizetve",due:"Esedékes",paidOn:"Fizetve",dueOn:"Határidő",typical:"szokásos",cycle:(a,b)=>`Időszak: ${a} – ${b}`,vsLast:p=>p===0?"Ugyanannyi, mint a múltkor":`${p>0?"+":""}${p}% az előzőhöz képest`,mtd:(a,b)=>`${a} a várható kb. ${b}-ból`,parts:{heat:"Fűtés",cool:"Hűtés",light:"Világítás",kitchen:"Konyha és gépek",standby:"Készenlét"},ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
   rooms:["Nappali","Hálószoba","Konyha","Étkező","Játszószoba"],months:["jan","feb","márc","ápr","máj","jún"],since:h=>`${h} órája működik`,off:"A termosztát ki van kapcsolva",on:"be",offW:"ki",added:"Szoba hozzáadása nem része a mintának",bell:"Nincs új értesítés",locale:"hu-HU",found:n=>`${n} eszköz található`,locating:"Helymeghatározás…",fallback:"Budapest",humLive:p=>p?`Kint, ${p} – élő`:"Kint, élő",humFb:"Kint, Budapest – élő",followSun:"Újra a napot követi",holdUntil:(t,rise,at)=>`${t==="dark"?"Sötét":"Világos"} mód ${rise?"napkeltéig":"napnyugtáig"} (${at})`,wx:["Derült","Többnyire derült","Részben felhős","Borult","Köd","Szitálás","Eső","Havazás","Zápor","Zivatar"],wxErr:"Az időjárás nem elérhető"}
 };
 /* each room has its own simulated readings */
@@ -581,10 +724,10 @@ function paint(){
 function render(l){
  L=l;const d=T[l];document.documentElement.lang=l;
  $$("[data-t]").forEach(e=>{if(typeof d[e.dataset.t]==="string")e.textContent=d[e.dataset.t]});
- $("#q").placeholder=d.searchP;$("[data-t=hello]").textContent=d.hello(new Date().getHours());
+ $("#q").placeholder=d.searchP;if(typeof SET!=="undefined"){applySet();updateBell()}
  $$(".lng button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
  $("#rooms").innerHTML=d.rooms.map((n,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===R}">${n}</button>`).join("")+`<button type="button" class="add" aria-label="Add room"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
- clock();paint();wxPaint();if(typeof VIEW!=="undefined"){if(VIEW==="energy")evRender();if(VIEW==="devices")dvRender()}
+ clock();paint();wxPaint();if(typeof VIEW!=="undefined"&&VIEW!=="home")({energy:evRender,devices:dvRender,alerts:avRender,reports:rpRender,cameras:cmRender,settings:stRender})[VIEW]?.();
  try{localStorage.setItem("nook-lang",l)}catch(e){}
 }
 /* events */
@@ -603,7 +746,7 @@ $("#tdn").addEventListener("click",()=>{const r=ROOMS[R];r.temp=Math.max(18,r.te
 $("#tup").addEventListener("click",()=>{const r=ROOMS[R];r.temp=Math.min(30,r.temp+1);paint()});
 $("#swing").addEventListener("change",e=>{ROOMS[R].swing=e.target.checked});
 $("#autoT").addEventListener("change",e=>{ROOMS[R].autoT=e.target.checked});
-$("#bell").addEventListener("click",()=>toast(T[L].bell));
+$("#bell").addEventListener("click",()=>showView("alerts"));
 $$(".rail button").forEach(b=>b.addEventListener("click",()=>{
  const v=b.dataset.view;
  if(!v){toast(T[L].notInSample);return}
@@ -630,12 +773,14 @@ function sunNow(){
 function setTheme(t){document.documentElement.dataset.theme=t;$$("[data-theme-btn]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.themeBtn===t)))}
 const OV={get(){try{return JSON.parse(localStorage.getItem("nook-theme-ov")||"null")}catch(e){return null}},set(v){try{v?localStorage.setItem("nook-theme-ov",JSON.stringify(v)):localStorage.removeItem("nook-theme-ov")}catch(e){}}};
 function themeAuto(){
+ if(typeof SET!=="undefined"&&SET.themeMode!=="auto"){setTheme(SET.themeMode);return}
  const s=sunNow(),ov=OV.get();
  if(ov&&Date.now()<ov.until){setTheme(ov.theme);return}
  if(ov)OV.set(null);
  setTheme(s.day?"light":"dark");
 }
 function themeManual(t){
+ if(SET.themeMode!=="auto"){SET.themeMode=t;saveSet();setTheme(t);if(VIEW==="settings")stRender();return}
  const s=sunNow(),sunTheme=s.day?"light":"dark";
  setTheme(t);
  if(t===sunTheme){OV.set(null);toast(T[L].followSun);return}
@@ -783,11 +928,12 @@ $("#evSvg").addEventListener("pointermove",evHover);
 $("#evSvg").addEventListener("pointerleave",()=>{$("#evTip").classList.remove("on");$("#evGuide").setAttribute("opacity","0")});
 let VIEW="home";
 function showView(v){
- VIEW=v;const views={home:$("#homeView"),energy:$("#energyView"),devices:$("#devicesView")};
- for(const [k,el] of Object.entries(views))el.hidden=k!==v;
+ VIEW=v;const ids={home:"homeView",energy:"energyView",devices:"devicesView",alerts:"alertsView",reports:"reportsView",cameras:"camerasView",settings:"settingsView"};
+ for(const [k,id] of Object.entries(ids))$("#"+id).hidden=k!==v;
  document.body.classList.toggle("ev-on",v!=="home");
- const to=views[v];to.classList.remove("in");void to.offsetWidth;to.classList.add("in");
- if(v==="energy")evRender();if(v==="devices")dvRender();
+ $$(".rail button").forEach(x=>x.setAttribute("aria-current",String(x.dataset.view===v)));
+ const to=$("#"+ids[v]);to.classList.remove("in");void to.offsetWidth;to.classList.add("in");
+ ({energy:evRender,devices:dvRender,alerts:avRender,reports:rpRender,cameras:cmRender,settings:stRender})[v]?.();
 }
 setInterval(()=>{if(VIEW==="energy"&&!document.hidden)evRender()},5000);
 addEventListener("resize",()=>{if(VIEW==="energy")evRender()});
@@ -854,10 +1000,165 @@ $("#devicesView").addEventListener("click",e=>{
  if(e.target.closest("#qaLock")){ROOMS.forEach(r=>r.devs.lock=false);paint();dvRender();toast(T[L].qaLockDone)}
 });
 setInterval(()=>{if(VIEW==="devices"&&!document.hidden){EXTRA.thermo.seen=1}},60000);
+/* ---------- settings (saved in this browser) ---------- */
+const SET=Object.assign({name:"Anna",themeMode:"auto",rate:36,fee:990,issueDay:5,notif:{security:true,battery:true,updates:true,energy:true,bills:true,weather:true}},(()=>{try{return JSON.parse(localStorage.getItem("nook-settings")||"{}")}catch(e){return {}}})());
+const saveSet=()=>{try{localStorage.setItem("nook-settings",JSON.stringify(SET))}catch(e){}};
+function applySet(){BILL.rate=SET.rate;BILL.fee=SET.fee;BILL.issueDay=SET.issueDay;
+ const nm=(SET.name||"").trim()||"Anna";$("#ava").textContent=nm.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+ $("[data-t=hello]").textContent=T[L].hello(new Date().getHours(),nm);}
+const ICONS={
+ lock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>',
+ bat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M5 10v4"/></svg>',
+ fw:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+ bolt:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+ bill:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+ rain:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9.6 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>'
+};
+/* ---------- alerts ---------- */
+const stash=(k)=>{try{return new Set(JSON.parse(localStorage.getItem(k)||"[]"))}catch(e){return new Set()}};
+const READ=stash("nook-read"),GONE=stash("nook-gone");
+const keep=()=>{try{localStorage.setItem("nook-read",JSON.stringify([...READ]));localStorage.setItem("nook-gone",JSON.stringify([...GONE]))}catch(e){}};
+let AVF="all";
+function alertList(){
+ const d=T[L],n=SET.notif,out=[];
+ if(n.security)ROOMS.forEach((r,i)=>{if(r.devs.lock)out.push({id:"lock"+i,sev:"high",icon:"lock",title:d.alUnlocked(d.rooms[i]),body:d.alUnlockedB,act:["lock",d.alActLock],ri:i,mins:EXTRA[i+"lock"].seen})});
+ if(n.battery)ROOMS.forEach((r,i)=>{const x=EXTRA[i+"vac"];if(x.bat<25)out.push({id:"bat"+i,sev:"mid",icon:"bat",title:d.alBat(d.rooms[i],x.bat),body:d.alBatB,act:["dock",d.alActDock],ri:i,mins:x.seen})});
+ if(n.updates)Object.entries(EXTRA).forEach(([k,x])=>{if(!x.fw)return;const ri=+k[0],t=k.slice(1);out.push({id:"fw"+k,sev:"info",icon:"fw",title:d.alFw(d[{light:"dLight",ac:"dAc",lock:"dLock",vac:"dVac"}[t]],d.rooms[ri]),body:d.alFwB,act:["update",d.alActUpd],key:k,mins:60+ri*17})});
+ if(n.energy){const {w}=powerNow();if(w>3000)out.push({id:"pw",sev:"mid",icon:"bolt",title:d.alPw((w/1000).toLocaleString(d.locale,{maximumFractionDigits:1})),body:d.alPwB,act:["devices",d.alActSee],mins:0})}
+ if(n.bills){const now=new Date(),c=cycleOf(now),days=Math.ceil((c.end-now)/864e5);
+  if(now>=addDays(c.start,2))out.push({id:"billpaid"+dayKey(c.start),sev:"info",icon:"bill",title:d.alPaid(fdate(addDays(c.start,2))),body:d.alPaidB,act:["energy",d.alActBill],mins:Math.round((now-addDays(c.start,2))/6e4)});
+  if(days<=5)out.push({id:"billsoon"+dayKey(c.end),sev:"mid",icon:"bill",title:d.alSoon(days),body:"",act:["energy",d.alActBill],mins:0})}
+ if(n.weather&&WX.state&&!WX.state.err){const k=wxKind(WX.state.code);if(k>=5&&k!==7||k===9)out.push({id:"wx"+new Date().toDateString()+k,sev:"info",icon:"rain",title:d.alRain(d.wx[k]),body:d.alRainB,act:null,mins:0});if(k===7)out.push({id:"snow"+new Date().toDateString(),sev:"info",icon:"rain",title:d.alRain(d.wx[k]),body:d.alSnowB,act:null,mins:0})}
+ return out.filter(a=>!GONE.has(a.id));
+}
+const ago=m=>{const d=T[L];return m<1?d.justNow:m<60?d.minAgo(m):m<1440?d.hAgo(Math.round(m/60)):d.dAgo(Math.round(m/1440))};
+function updateBell(){const un=alertList().filter(a=>!READ.has(a.id)).length;$("#bellDot").classList.toggle("on",un>0);$("#bell").setAttribute("aria-label",T[L].bellL(un))}
+function avRender(){
+ const d=T[L],all=alertList(),un=all.filter(a=>!READ.has(a.id));
+ $("#avFilter").innerHTML=[["all",d.avAll(all.length)],["unread",d.avUnread(un.length)]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${AVF===k}">${t}</button>`).join("");
+ $("#avReadAll").textContent=d.avReadAll;
+ const list=AVF==="unread"?un:all;
+ $("#avList").innerHTML=list.length?list.map(a=>`<article class="card al ${a.sev}${READ.has(a.id)?"":" unread"}" data-id="${a.id}"><span class="ic">${ICONS[a.icon]}</span><div><b>${a.title}</b><span class="muted">${a.body}</span> <span class="when">· ${ago(a.mins)}</span></div><div class="acts">${a.act?`<button type="button" class="pri" data-act="${a.act[0]}">${a.act[1]}</button>`:""}<button type="button" data-act="dismiss">${d.alDismiss}</button></div></article>`).join(""):`<p class="dv-empty">${d.avNone}</p>`;
+ updateBell();
+}
+$("#alertsView").addEventListener("click",e=>{
+ const f=e.target.closest("[data-f]");if(f){AVF=f.dataset.f;avRender();return}
+ if(e.target.closest("#avReadAll")){alertList().forEach(a=>READ.add(a.id));keep();avRender();return}
+ const b=e.target.closest("[data-act]");if(!b)return;const card=b.closest(".al"),id=card.dataset.id,a=alertList().find(x=>x.id===id);if(!a)return;
+ READ.add(id);const act=b.dataset.act,d=T[L];
+ if(act==="dismiss")GONE.add(id);
+ if(act==="lock"){ROOMS[a.ri].devs.lock=false;paint();toast(d.qaLockDone1(d.rooms[a.ri]))}
+ if(act==="dock"){ROOMS[a.ri].devs.vac=false;EXTRA[a.ri+"vac"].bat=100;paint();toast(d.alDocked)}
+ if(act==="update"){EXTRA[a.key].fw=false;toast(d.alUpdated)}
+ keep();
+ if(act==="devices"||act==="energy"){showView(act);updateBell();return}
+ avRender();
+});
+setInterval(updateBell,4000);
+/* ---------- reports ---------- */
+let RPT="week";
+function catParts(){const any=k=>ROOMS.some(r=>r.devs[k]);return [["heat",.44*(thermoOn?1:.35),"#f5a524"],["cool",.08*(any("ac")?1:.2),"#3fb6a8"],["light",.14,"#7b4dff"],["kitchen",.24,"#3355ff"],["standby",.10,"#9d978d"]]}
+function soFarToday(now){const hrs=hourly(now),h=now.getHours();return hrs.slice(0,h).reduce((a,b)=>a+b,0)+hrs[h]*now.getMinutes()/60}
+function rpRender(){
+ const d=T[L],now=new Date();
+ $("#rpTabs").innerHTML=[["week",d.rpWeek],["month",d.rpMonth]].map(([k,t])=>`<button type="button" data-rt="${k}" aria-pressed="${RPT===k}">${t}</button>`).join("");
+ let days=[];
+ if(RPT==="week"){for(let i=6;i>=0;i--)days.push(addDays(now,-i))}
+ else{const c=cycleOf(now);for(let x=new Date(c.start);dayKey(x)<=dayKey(now);x=addDays(x,1))days.push(new Date(x))}
+ const vals=days.map(x=>dayKey(x)===dayKey(now)?soFarToday(now):dayKwh(x));
+ const tot=vals.reduce((a,b)=>a+b,0),full=days.length-1+(soFarToday(now)/dayKwh(now));
+ let prev=0;if(RPT==="week"){for(let i=13;i>=7;i--)prev+=dayKwh(addDays(now,-i))}
+ const k3=RPT==="week"?[d.rpVsPrev,`${Math.round((tot-prev)/prev*100)>0?"+":""}${Math.round((tot-prev)/prev*100)}%`]:[d.rpCost,money(tot*BILL.rate)];
+ $("#rpKpis").innerHTML=[[d.rpTotal,kwh(tot)],[d.rpAvg,kwh(tot/Math.max(full,.5))],k3].map(([l,v])=>`<div><b>${v}</b><span class="muted">${l}</span></div>`).join("");
+ const max=Math.max(...vals,1);
+ $("#rpBars").innerHTML=days.map((x,i)=>`<div class="c${dayKey(x)===dayKey(now)?" cur":""}" title="${fdate(x)} · ${kwh(vals[i])}">${RPT==="week"?`<em>${vals[i].toFixed(1)}</em>`:""}<i style="height:${Math.max(4,vals[i]/max*140)}px"></i><span>${RPT==="week"?x.toLocaleDateString(d.locale,{weekday:"short"}):x.getDate()}</span></div>`).join("");
+ /* donut for billing period */
+ const c=cycleOf(now);let mtd=soFarToday(now);for(let x=new Date(c.start);dayKey(x)<dayKey(now);x=addDays(x,1))mtd+=dayKwh(x);
+ const parts=catParts(),pt=parts.reduce((a,p)=>a+p[1],0);let acc=0;const C=2*Math.PI*46;
+ $("#rpDonut").innerHTML=`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--glass)" stroke-width="16"/>`+parts.map(([k,v,col])=>{const f=v/pt,seg=`<circle cx="60" cy="60" r="46" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${(f*C-2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-acc*C).toFixed(1)}"/>`;acc+=f;return seg}).join("");
+ $("#rpDnTot").textContent=Math.round(mtd);
+ $("#rpLegend").innerHTML=parts.map(([k,v,col])=>`<div><i style="background:${col}"></i>${d.parts[k]}<em>${Math.round(v/pt*100)}%</em></div>`).join("");
+ /* last 6 bills */
+ const bills=[];for(let m=6;m>=1;m--){const st=new Date(c.start);st.setMonth(st.getMonth()-m);const en=new Date(st);en.setMonth(en.getMonth()+1);let k=0;for(let x=new Date(st);x<en;x=addDays(x,1))k+=dayKwh(x);bills.push({st:new Date(en),amt:k*BILL.rate+BILL.fee})}
+ const bmax=Math.max(...bills.map(b=>b.amt))*1.1,bmin=Math.min(...bills.map(b=>b.amt))*.85,X=i=>10+i*56,Y=v=>110-(v-bmin)/(bmax-bmin)*95;
+ const line=bills.map((b,i)=>`${i?"L":"M"}${X(i)} ${Y(b.amt).toFixed(1)}`).join(" ");
+ $("#rpBillSvg").innerHTML=`<path d="${line} L${X(5)} 120 L${X(0)} 120Z" fill="rgba(123,77,255,.14)"/><path d="${line}" fill="none" stroke="#7b4dff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`+bills.map((b,i)=>`<circle cx="${X(i)}" cy="${Y(b.amt).toFixed(1)}" r="4" fill="#7b4dff"><title>${fdate(b.st)} · ${money(b.amt)}</title></circle>`).join("");
+ $("#rpBillLbl").innerHTML=bills.map(b=>`<span>${b.st.toLocaleDateString(d.locale,{month:"short"})}<br><b style="font-weight:500;color:var(--ink-2)">${Math.round(b.amt/1000)}k</b></span>`).join("");
+ /* score + tips */
+ const acOn=ROOMS.filter(r=>r.devs.ac).length,bright=ROOMS.filter(r=>r.devs.light&&r.lit>=90).length,avgT=ROOMS.reduce((a,r)=>a+r.temp,0)/ROOMS.length,winter=[10,11,0,1,2].includes(now.getMonth());
+ let sc=100-(winter?acOn*7:acOn*3)-bright*4-Math.max(0,avgT-21)*6-(thermoOn?0:0);sc=Math.max(20,Math.min(100,Math.round(sc)));
+ $("#rpScoreV").textContent=sc;$("#rpScoreBar").style.width=sc+"%";$("#rpScoreTxt").textContent=sc>=80?d.rpGood:sc>=60?d.rpOk:d.rpLow;
+ const tips=[];
+ if(winter&&acOn)tips.push([d.tAcT,d.tAc(acOn,kwh(acOn*.9*24*.3))]);
+ if(avgT>21)tips.push([d.tHeatT,d.tHeat(Math.round(avgT))]);
+ if(bright)tips.push([d.tLightT,d.tLight(bright)]);
+ tips.push([d.tStandT,d.tStand]);tips.push([d.tPeakT,d.tPeak]);
+ $("#rpTipsL").innerHTML=tips.slice(0,3).map(([t,b])=>`<li><b>${t}</b>${b}</li>`).join("");
+}
+$("#reportsView").addEventListener("click",e=>{const t=e.target.closest("[data-rt]");if(t){RPT=t.dataset.rt;rpRender()}});
+/* ---------- cameras (drawn scenes, not real video) ---------- */
+const CAMS=[
+ {k:"door",scene:`<div class="sc" style="background:linear-gradient(#c9b8a3 0 62%,#8c7b6a 62%)"><div style="position:absolute;left:38%;top:14%;width:22%;height:50%;background:linear-gradient(#6e4630,#4c2e1e);border-radius:4px 4px 0 0"></div><div style="position:absolute;left:56%;top:38%;width:2%;height:4%;border-radius:50%;background:#d7b46a"></div><div style="position:absolute;left:30%;right:30%;top:62%;bottom:0;background:linear-gradient(#a99682,#7d6b5a);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)"></div><div class="who" style="bottom:14%"></div></div>`},
+ {k:"garden",scene:`<div class="sc" style="background:linear-gradient(#bcd7ee 0 45%,#6fa35a 45%)"><div class="leaf" style="left:8%;top:14%;width:22%;height:40%;background:#3f7a32"></div><div class="leaf" style="left:70%;top:8%;width:26%;height:46%;background:#4f8a3c;animation-delay:1s"></div><div style="position:absolute;left:0;right:0;top:40%;height:10%;background:repeating-linear-gradient(90deg,#e9e2d4 0 6px,transparent 6px 22px)"></div><div style="position:absolute;left:44%;top:60%;width:14%;height:8%;border-radius:50%;background:#d24f3b;animation:sway 3s ease-in-out infinite alternate"></div></div>`},
+ {k:"living",scene:`<div class="sc" style="background:linear-gradient(#e8e2d8 0 66%,#9a7458 66%)"><div style="position:absolute;left:58%;top:12%;width:30%;height:36%;background:linear-gradient(#cfe3f4,#a8c7e2);border:4px solid #f5f2ec"></div><div style="position:absolute;left:10%;top:48%;width:42%;height:22%;border-radius:10px;background:#5f6f7a"></div><div style="position:absolute;left:10%;top:40%;width:42%;height:12%;border-radius:10px 10px 0 0;background:#6d7e8a"></div><div style="position:absolute;left:70%;top:52%;width:3%;height:22%;background:#3a3a3a"></div><div style="position:absolute;left:66%;top:46%;width:11%;height:8%;border-radius:50% 50% 10% 10%;background:#f1d6a0;box-shadow:0 0 30px 10px rgba(255,214,140,.5)"></div></div>`},
+ {k:"garage",scene:`<div class="sc" style="background:linear-gradient(#5b5f66 0 55%,#3d4046 55%)"><div style="position:absolute;inset:6% 10% 45%;background:repeating-linear-gradient(#80858d 0 10px,#6c7178 10px 12px)"></div><div style="position:absolute;left:24%;top:56%;width:52%;height:22%;border-radius:30px 30px 10px 10px;background:linear-gradient(#2f62b5,#204a8a)"></div><div style="position:absolute;left:30%;top:74%;width:9%;aspect-ratio:1;border-radius:50%;background:#111;border:4px solid #555"></div><div style="position:absolute;left:61%;top:74%;width:9%;aspect-ratio:1;border-radius:50%;background:#111;border:4px solid #555"></div></div>`}
+];
+const CM={sel:"door",rec:{},talk:false,mute:true};
+function feedHTML(c,big){const d=T[L];return `<div class="feed${big?" big":""}${CM.rec[c.k]?" recording":""}${!big&&CM.sel===c.k?" sel":""}" data-cam="${c.k}" ${big?"":`role="button" tabindex="0" aria-label="${d.cams[c.k]}"`}>${c.scene}<div class="ov"><div class="r"><span class="lv">${d.live}</span><span class="nv">${d.night}</span><span class="rec">REC</span></div><div class="r"><b>${d.cams[c.k]}</b><span class="ts"></span></div></div><div class="shot"></div></div>`}
+function cmTick(){const t=new Date().toLocaleTimeString(T[L].locale,{hour12:false});$$("#camerasView .ts").forEach(e=>e.textContent=t)}
+function cmEvents(){const now=new Date(),r=seeded(dayKey(now)+7),kinds=[["door","evPerson"],["door","evPackage"],["garden","evMotion"],["garage","evCar"],["living","evMotion"],["garden","evAnimal"]],out=[];
+ kinds.forEach(([cam,k])=>{const h=7+Math.floor(r()*14),m=Math.floor(r()*60),t=new Date(now);t.setHours(h,m,0,0);if(t<=now)out.push({cam,k,t})});return out.sort((a,b)=>b.t-a.t)}
+function cmRender(){
+ const d=T[L],c=CAMS.find(x=>x.k===CM.sel);
+ $("#cmBig").outerHTML=feedHTML(c,true).replace('class="feed big','id="cmBig" class="feed big');
+ $("#cmThumbs").innerHTML=CAMS.map(x=>feedHTML(x,false)).join("");
+ $("#cmRec").textContent=CM.rec[CM.sel]?d.cmStop:d.cmRec;$("#cmRec").classList.toggle("on",!!CM.rec[CM.sel]);
+ $("#cmSnap").textContent=d.cmSnap;$("#cmTalk").textContent=CM.talk?d.cmTalking:d.cmTalk;$("#cmTalk").classList.toggle("on",CM.talk);
+ $("#cmMute").textContent=CM.mute?d.cmUnmute:d.cmMuteL;
+ const ev=cmEvents();$("#cmEvents").innerHTML=ev.length?ev.map(e=>`<li><button type="button" data-cam="${e.cam}"><time>${e.t.toLocaleTimeString(d.locale,{hour:"2-digit",minute:"2-digit",hour12:false})}</time><span>${d[e.k]}<small>${d.cams[e.cam]}</small></span></button></li>`).join(""):`<li class="muted">${d.cmNoEv}</li>`;
+ cmTick();
+}
+$("#camerasView").addEventListener("click",e=>{
+ const d=T[L],f=e.target.closest("[data-cam]");
+ if(f&&!f.classList.contains("big")){CM.sel=f.dataset.cam;cmRender();return}
+ if(e.target.closest("#cmRec")){CM.rec[CM.sel]=!CM.rec[CM.sel];cmRender();toast(CM.rec[CM.sel]?d.cmRecOn(d.cams[CM.sel]):d.cmRecOff)}
+ if(e.target.closest("#cmSnap")){const fl=$("#cmBig .shot");fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go");toast(d.cmSnapDone(d.cams[CM.sel]))}
+ if(e.target.closest("#cmTalk")){CM.talk=!CM.talk;cmRender()}
+ if(e.target.closest("#cmMute")){CM.mute=!CM.mute;cmRender()}
+});
+$("#camerasView").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".feed[data-cam]")){e.preventDefault();CM.sel=e.target.dataset.cam;cmRender()}});
+setInterval(()=>{if(VIEW==="cameras")cmTick()},1000);
+/* ---------- settings view ---------- */
+function stRender(){
+ const d=T[L];
+ $("#stName").value=SET.name;
+ $("#stLang").innerHTML=[["en","English"],["hu","Magyar"]].map(([k,t])=>`<button type="button" data-sl="${k}" aria-pressed="${L===k}">${t}</button>`).join("");
+ $("#stTheme").innerHTML=[["auto",d.stAuto],["light",d.light],["dark",d.dark]].map(([k,t])=>`<button type="button" data-st="${k}" aria-pressed="${SET.themeMode===k}">${t}</button>`).join("");
+ $("#stThemeHelp").textContent=SET.themeMode==="auto"?d.stAutoHelp:d.stFixedHelp;
+ $("#stRate").value=SET.rate;$("#stFee").value=SET.fee;$("#stDay").value=SET.issueDay;
+ $("#stNotif").innerHTML=Object.keys(SET.notif).map(k=>`<label><span>${d.stN[k]}</span><input class="sr" type="checkbox" data-n="${k}" ${SET.notif[k]?"checked":""}><span class="tg"></span></label>`).join("");
+ $("#stReset").textContent=d.stReset;
+}
+$("#settingsView").addEventListener("input",e=>{if(e.target.id==="stName"){SET.name=e.target.value.slice(0,20);saveSet();applySet()}});
+$("#settingsView").addEventListener("change",e=>{
+ const t=e.target,d=T[L],num=(v,lo,hi,def)=>{v=parseFloat(v);return isFinite(v)?Math.min(hi,Math.max(lo,v)):def};
+ if(t.id==="stRate")SET.rate=num(t.value,1,500,36);
+ if(t.id==="stFee")SET.fee=num(t.value,0,20000,990);
+ if(t.id==="stDay")SET.issueDay=Math.round(num(t.value,1,28,5));
+ if(t.dataset.n)SET.notif[t.dataset.n]=t.checked;
+ if(["stRate","stFee","stDay"].includes(t.id)){toast(d.stSaved)}
+ saveSet();applySet();updateBell();stRender();
+});
+$("#settingsView").addEventListener("click",e=>{
+ const l=e.target.closest("[data-sl]");if(l){render(l.dataset.sl);stRender();return}
+ const th=e.target.closest("[data-st]");if(th){SET.themeMode=th.dataset.st;OV.set(null);saveSet();themeAuto();stRender();return}
+ if(e.target.closest("#stReset")){try{Object.keys(localStorage).filter(k=>k.startsWith("nook-")).forEach(k=>localStorage.removeItem(k))}catch(_){}location.reload()}
+});
 /* start */
 let l0="en";try{l0=localStorage.getItem("nook-lang")||"en";localStorage.removeItem("nook-theme")}catch(e){}
 themeAuto();
 {const {w}=powerNow();for(let i=0;i<40;i++)PWR.hist.push(w*(1+(Math.random()-.5)*.03))}
+applySet();
 render(T[l0]?l0:"en");
 wxStart();
 addEventListener("resize",drawSpark);
