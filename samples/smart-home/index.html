@@ -200,6 +200,54 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
 .in{animation:in .7s var(--ease) both}
 @keyframes in{from{opacity:0;transform:translateY(16px) scale(.98)}}
 
+
+/* electricity view */
+.board[hidden]{display:none}
+.board.ev{grid-template-columns:repeat(4,1fr)}
+.ev-today{grid-column:1/4}
+.ev-now,.ev-last,.ev-next,.ev-exp,.ev-split{display:flex;flex-direction:column;gap:10px}
+.ev-split{grid-column:1/-1}
+.ev-since{margin-left:auto}
+.ev .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#e5483b}
+.ev .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#e5483b;animation:pulse 1.6s ease-in-out infinite}
+.ev-kpis{display:flex;gap:40px;margin:16px 0 8px;flex-wrap:wrap}
+.ev-kpis div{display:flex;flex-direction:column;gap:2px}
+.ev-kpis b{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}
+.ev-chart{position:relative;height:180px}
+.ev-chart svg{width:100%;height:100%;overflow:visible;cursor:crosshair}
+.ev-chart .grid path{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.ev-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#3355ff;box-shadow:0 0 0 5px rgba(51,85,255,.2);animation:pulse 1.6s ease-in-out infinite;pointer-events:none}
+.ev-tip{position:absolute;top:-6px;padding:6px 10px;border-radius:12px;background:var(--glass-3);border:1px solid var(--edge);font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-50%);transition:opacity .15s}
+.ev-tip.on{opacity:1}
+.ev-x{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:6px}
+.ev-big{font-size:34px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:6px}
+.ev-mini{display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.ev-now .ev-mini:first-of-type,.ev-last .ev-mini:first-of-type{margin-top:auto}
+.ev-mini b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.paid{margin-left:auto;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:500;background:rgba(63,182,168,.18);color:#1f8a7d}
+.paid.due{background:rgba(245,165,36,.2);color:#b86e00}
+[data-theme=dark] .paid{color:#7fe0d4}[data-theme=dark] .paid.due{color:#ffc56a}
+.ev-count{display:flex;align-items:center;gap:16px;margin-top:6px}
+.ring2{position:relative;width:112px;height:112px;flex:none}
+.ring2 svg{transform:rotate(-90deg)}
+.ring2>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring2 b{font-size:32px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.ev-count>div:last-child{display:flex;flex-direction:column;gap:4px}
+.ev-date{font-size:20px;font-weight:500}
+.delta{font-size:13px;font-weight:500}
+.delta.up{color:#d9532b}.delta.down{color:#1f8a7d}
+[data-theme=dark] .delta.down{color:#7fe0d4}
+.ev-bar{height:10px;border-radius:6px;background:var(--glass);border:1px solid var(--edge);overflow:hidden;margin-top:auto}
+.ev-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width 1s var(--ease)}
+.split{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:6px}
+.split .it{display:flex;flex-direction:column;gap:8px}
+.split .it b{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.split .tr{height:8px;border-radius:5px;background:var(--glass);overflow:hidden}
+.split .tr i{display:block;height:100%;border-radius:5px;transition:width 1s var(--ease)}
+body.ev-on .rooms{opacity:0;pointer-events:none;translate:-50% 20px}
+.rooms{transition:opacity .3s,translate .4s var(--ease)}
+@media(max-width:1100px){.board.ev{grid-template-columns:1fr 1fr}.ev-today{grid-column:1/-1}.split{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.board.ev{grid-template-columns:1fr}.ev-count{justify-content:flex-start}.ev-today,.ev-split{grid-column:auto}.ev-kpis{gap:20px}.ev-kpis b{font-size:22px}.ev-chart{height:150px}.split{grid-template-columns:1fr 1fr}}
 @media(max-width:1100px){
   .board{grid-template-columns:1fr 1fr}
   .wx{grid-column:1/3}.lit,.thm{grid-column:auto;grid-row:auto}
@@ -244,8 +292,8 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
 
   <div class="stage">
     <nav class="rail glass in" aria-label="Sections" style="animation-delay:.05s">
-      <button type="button" aria-current="true" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg></button>
-      <button type="button" aria-label="Energy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+      <button type="button" aria-current="true" aria-label="Home" data-view="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg></button>
+      <button type="button" aria-label="Electricity" data-view="energy"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
       <button type="button" aria-label="Devices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></button>
       <button type="button" aria-label="Alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg></button>
       <button type="button" aria-label="Reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M13 1v10h10A10 10 0 0 0 13 1z" opacity=".55"/></svg></button>
@@ -253,7 +301,7 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
       <button type="button" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </nav>
 
-    <main class="board glass in" style="animation-delay:.1s" aria-live="polite">
+    <main class="board glass in" id="homeView" style="animation-delay:.1s" aria-live="polite">
       <!-- weather + clock -->
       <section class="card wx" aria-live="polite">
         <div class="date" id="date">–</div>
@@ -347,6 +395,63 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
         <div class="power"><div><b id="watt">600 W</b><div class="muted" id="since">Running for 2 hours</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div>
       </section>
     </main>
+
+    <main class="board ev glass" id="energyView" hidden aria-label="Electricity">
+      <section class="card ev-today">
+        <div class="hd"><span class="chip"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f5a524"/></svg></span><span data-t="evToday">Electricity today</span><span class="muted ev-since" data-t="evSince">since midnight</span></div>
+        <div class="ev-kpis"><div><b id="evKwh">–</b><span class="muted" data-t="evUsed">used so far</span></div><div><b id="evCost">–</b><span class="muted" data-t="evCostL">cost so far</span></div><div><b id="evPeak">–</b><span class="muted" data-t="evPeakL">busiest hour</span></div></div>
+        <div class="ev-chart">
+          <svg id="evSvg" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Electricity use per hour today">
+            <defs><linearGradient id="evg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3355ff" stop-opacity=".35"/><stop offset="1" stop-color="#3355ff" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><path d="M0 45H600M0 90H600M0 135H600"/></g>
+            <path id="evArea" fill="url(#evg)"/><path id="evLine" fill="none" stroke="#3355ff" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <path id="evRest" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/>
+            <line id="evGuide" y1="0" y2="180" stroke="var(--ink-3)" stroke-width="1" vector-effect="non-scaling-stroke" opacity="0"/>
+          </svg>
+          <i class="ev-dot" id="evDot"></i><div class="ev-tip" id="evTip"></div>
+        </div>
+        <div class="ev-x"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
+      </section>
+
+      <section class="card ev-now">
+        <div class="hd" style="font-size:17px"><span data-t="evNow">Right now</span><span class="live" data-t="liveTag">Live</span></div>
+        <b class="ev-big" id="evNowKw">–</b>
+        <span class="muted" id="evNowSub">–</span>
+        <div class="ev-mini"><span class="muted" data-t="evDayEst">Expected today</span><b id="evDayEst">–</b></div>
+        <div class="ev-mini"><span class="muted" data-t="evYest">Yesterday</span><b id="evYest">–</b></div>
+        <div class="ev-mini"><span class="muted" data-t="evRate">Energy rate</span><b id="evRateV">–</b></div>
+        <div class="ev-mini"><span class="muted" data-t="evFee">Monthly fixed fee</span><b id="evFeeV">–</b></div>
+      </section>
+
+      <section class="card ev-last">
+        <div class="hd" style="font-size:17px"><span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span data-t="evLast">Last bill</span><span class="paid" id="evPaid">Paid</span></div>
+        <b class="ev-big" id="evLastAmt">–</b>
+        <span class="muted" id="evLastPeriod">–</span>
+        <div class="ev-mini"><span class="muted" data-t="evUsedL">Used</span><b id="evLastKwh">–</b></div>
+        <div class="ev-mini"><span class="muted" id="evPaidOnL">Paid on</span><b id="evPaidOn">–</b></div>
+      </section>
+
+      <section class="card ev-next">
+        <div class="hd" style="font-size:17px"><span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-t="evNext">Next bill</span></div>
+        <div class="ev-count">
+          <div class="ring2"><svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="48" fill="none" stroke="rgba(63,182,168,.2)" stroke-width="10"/><circle id="evDaysArc" class="arc" cx="56" cy="56" r="48" fill="none" stroke="#3fb6a8" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div><b id="evDays">–</b><span class="muted" data-t="evDaysL">days left</span></div></div>
+          <div><span class="muted" data-t="evIssued">Issued on</span><b class="ev-date" id="evNextDate">–</b><span class="muted" id="evCycle">–</span></div>
+        </div>
+      </section>
+
+      <section class="card ev-exp">
+        <div class="hd" style="font-size:17px"><span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span data-t="evExp">Expected bill</span></div>
+        <b class="ev-big" id="evExpAmt">–</b>
+        <span class="delta" id="evDelta">–</span>
+        <div class="ev-bar"><i id="evBar"></i></div>
+        <span class="muted" id="evMtd">–</span>
+      </section>
+
+      <section class="card ev-split">
+        <div class="hd" style="font-size:17px"><span data-t="evSplit">Where it went today</span><span class="muted" style="margin-left:auto;font-size:12px" data-t="evEst">estimated</span></div>
+        <div class="split" id="evSplit"></div>
+      </section>
+    </main>
   </div>
   <p class="note" data-t="note">Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.</p>
 </div>
@@ -357,9 +462,9 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
 <script>
 {
 const T={
- en:{hello:"Good morning, Anna",searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
+ en:{hello:h=>`${h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, Anna`,searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",notInSample:"This section is not part of the sample",evToday:"Electricity today",evSince:"since midnight",evUsed:"used so far",evCostL:"cost so far",evPeakL:"busiest hour",evNow:"Right now",evRate:"Energy rate",evDayEst:"Expected today",evYest:"Yesterday",evFee:"Monthly fixed fee",evLast:"Last bill",evUsedL:"Used",evNext:"Next bill",evDaysL:"days left",evIssued:"Issued on",evExp:"Expected bill",evSplit:"Where it went today",evEst:"estimated",paid:"Paid",due:"Due",paidOn:"Paid on",dueOn:"Due on",typical:"typical",cycle:(a,b)=>`Covers ${a} – ${b}`,vsLast:p=>p===0?"Same as last bill":`${p>0?"+":""}${p}% vs last bill`,mtd:(a,b)=>`${a} used of about ${b} this cycle`,parts:{heat:"Heating",cool:"Cooling",light:"Lighting",kitchen:"Kitchen & appliances",standby:"Standby"},ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
   rooms:["Living room","Bedroom","Kitchen","Dining room","Play room"],months:["Jan","Feb","Mar","Apr","May","Jun"],since:h=>`Running for ${h} hour${h===1?"":"s"}`,off:"Thermostat off",on:"on",offW:"off",added:"Adding rooms is not part of this sample",bell:"No new alerts",locale:"en-GB",found:n=>`${n} device${n===1?"":"s"} found`,locating:"Locating…",fallback:"Budapest",humLive:p=>p?`Outdoors in ${p}, live`:"Outdoors, live",humFb:"Outdoors in Budapest, live",followSun:"Following the sun again",holdUntil:(t,rise,at)=>`${t==="dark"?"Dark":"Light"} mode until ${rise?"sunrise":"sunset"} (${at})`,wx:["Clear sky","Mostly clear","Partly cloudy","Overcast","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm"],wxErr:"Weather unavailable"},
- hu:{hello:"Jó reggelt, Anna",searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
+ hu:{hello:h=>`${h<5?"Jó estét":h<9?"Jó reggelt":h<18?"Jó napot":"Jó estét"}, Anna`,searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",notInSample:"Ez a rész nem része a mintának",evToday:"Mai áramfogyasztás",evSince:"éjfél óta",evUsed:"eddig",evCostL:"eddigi költség",evPeakL:"legforgalmasabb óra",evNow:"Most",evRate:"Energiadíj",evDayEst:"Várható ma",evYest:"Tegnap",evFee:"Havi alapdíj",evLast:"Utolsó számla",evUsedL:"Fogyasztás",evNext:"Következő számla",evDaysL:"nap van hátra",evIssued:"Kiállítás",evExp:"Várható számla",evSplit:"Mire ment el ma",evEst:"becslés",paid:"Fizetve",due:"Esedékes",paidOn:"Fizetve",dueOn:"Határidő",typical:"szokásos",cycle:(a,b)=>`Időszak: ${a} – ${b}`,vsLast:p=>p===0?"Ugyanannyi, mint a múltkor":`${p>0?"+":""}${p}% az előzőhöz képest`,mtd:(a,b)=>`${a} a várható kb. ${b}-ból`,parts:{heat:"Fűtés",cool:"Hűtés",light:"Világítás",kitchen:"Konyha és gépek",standby:"Készenlét"},ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
   rooms:["Nappali","Hálószoba","Konyha","Étkező","Játszószoba"],months:["jan","feb","márc","ápr","máj","jún"],since:h=>`${h} órája működik`,off:"A termosztát ki van kapcsolva",on:"be",offW:"ki",added:"Szoba hozzáadása nem része a mintának",bell:"Nincs új értesítés",locale:"hu-HU",found:n=>`${n} eszköz található`,locating:"Helymeghatározás…",fallback:"Budapest",humLive:p=>p?`Kint, ${p} – élő`:"Kint, élő",humFb:"Kint, Budapest – élő",followSun:"Újra a napot követi",holdUntil:(t,rise,at)=>`${t==="dark"?"Sötét":"Világos"} mód ${rise?"napkeltéig":"napnyugtáig"} (${at})`,wx:["Derült","Többnyire derült","Részben felhős","Borult","Köd","Szitálás","Eső","Havazás","Zápor","Zivatar"],wxErr:"Az időjárás nem elérhető"}
 };
 /* each room has its own simulated readings */
@@ -427,10 +532,10 @@ function paint(){
 function render(l){
  L=l;const d=T[l];document.documentElement.lang=l;
  $$("[data-t]").forEach(e=>{if(typeof d[e.dataset.t]==="string")e.textContent=d[e.dataset.t]});
- $("#q").placeholder=d.searchP;
+ $("#q").placeholder=d.searchP;$("[data-t=hello]").textContent=d.hello(new Date().getHours());
  $$(".lng button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
  $("#rooms").innerHTML=d.rooms.map((n,i)=>`<button type="button" data-r="${i}" aria-pressed="${i===R}">${n}</button>`).join("")+`<button type="button" class="add" aria-label="Add room"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
- clock();paint();wxPaint();
+ clock();paint();wxPaint();if(typeof VIEW!=="undefined"&&VIEW==="energy")evRender();
  try{localStorage.setItem("nook-lang",l)}catch(e){}
 }
 /* events */
@@ -450,7 +555,12 @@ $("#tup").addEventListener("click",()=>{const r=ROOMS[R];r.temp=Math.min(30,r.te
 $("#swing").addEventListener("change",e=>{ROOMS[R].swing=e.target.checked});
 $("#autoT").addEventListener("change",e=>{ROOMS[R].autoT=e.target.checked});
 $("#bell").addEventListener("click",()=>toast(T[L].bell));
-$$(".rail button").forEach(b=>b.addEventListener("click",()=>$$(".rail button").forEach(x=>x.setAttribute("aria-current",String(x===b)))));
+$$(".rail button").forEach(b=>b.addEventListener("click",()=>{
+ const v=b.dataset.view;
+ if(!v){toast(T[L].notInSample);return}
+ $$(".rail button").forEach(x=>x.setAttribute("aria-current",String(x===b)));
+ showView(v);
+}));
 $("#q").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let n=0;$$(".board .card").forEach(c=>{const hit=!q||c.textContent.toLowerCase().includes(q);c.style.opacity=hit?"":".25";if(q&&hit)n++});if(q)toast(T[L].found(n))});
 /* theme follows the sun: light after sunrise, dark after sunset.
    A manual choice holds until the next sunrise or sunset, then the sun takes over again. */
@@ -541,6 +651,96 @@ function wxStart(){
  navigator.geolocation.getCurrentPosition(p=>{WX.pos=[p.coords.latitude,p.coords.longitude];wxLoad(...WX.pos,false)},budapest,{timeout:8000,maximumAge:600000});
 }
 setInterval(()=>{if(WX.pos)wxLoad(...WX.pos,false);else wxLoad(47.498,19.040,true)},15*60*1000);
+/* ---------- electricity view (simulated, but stable for the whole day) ---------- */
+const BILL={rate:36,fee:990,issueDay:5};
+const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dayKey=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+const PROFILE=[.30,.26,.24,.23,.24,.32,.62,.95,.88,.55,.48,.52,.60,.50,.46,.50,.70,1.05,1.30,1.25,1.10,.85,.60,.42];
+function hourly(d){const r=seeded(dayKey(d));return PROFILE.map(v=>+(v*(.85+r()*.3)).toFixed(3))}
+function dayKwh(d){return hourly(d).reduce((a,b)=>a+b,0)}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function cycleOf(now){
+ const start=new Date(now.getFullYear(),now.getMonth(),BILL.issueDay);
+ if(now<start)start.setMonth(start.getMonth()-1);
+ const end=new Date(start);end.setMonth(end.getMonth()+1);
+ return {start,end};
+}
+const money=v=>L==="hu"?`${Math.round(v).toLocaleString("hu-HU")} Ft`:`HUF ${Math.round(v).toLocaleString("en-GB")}`;
+const kwh=v=>`${v.toLocaleString(T[L].locale,{minimumFractionDigits:1,maximumFractionDigits:1})} kWh`;
+const fdate=(d,o={day:"numeric",month:"short"})=>d.toLocaleDateString(T[L].locale,o);
+function evRender(){
+ const d=T[L],now=new Date(),h=now.getHours(),frac=now.getMinutes()/60;
+ const hrs=hourly(now),done=hrs.slice(0,h).concat([hrs[h]*frac]);
+ const today=done.reduce((a,b)=>a+b,0);
+ $("#evKwh").textContent=kwh(today);
+ $("#evCost").textContent=money(today*BILL.rate);
+ let pk=0;for(let i=0;i<=h;i++)if(done[i]>done[pk])pk=i;
+ $("#evPeak").textContent=`${String(pk).padStart(2,"0")}:00`;
+ /* chart: solid up to now, dashed typical pattern for the rest of the day */
+ const max=Math.max(...hrs)*1.15,X=i=>i*(600/24),Y=v=>180-(v/max)*170;
+ const pts=done.map((v,i)=>[X(i)+ (i===h?frac*25:0)*0+12.5,Y(i===h?hrs[h]:v)]);
+ pts[pts.length-1]=[X(h)+12.5,Y(hrs[h])];
+ const path=a=>a.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+ const line=path(pts);
+ $("#evLine").setAttribute("d",line);
+ $("#evArea").setAttribute("d",`${line} L${pts[pts.length-1][0].toFixed(1)} 180 L${pts[0][0].toFixed(1)} 180Z`);
+ const rest=[[X(h)+12.5,Y(hrs[h])]].concat(hrs.slice(h+1).map((v,i)=>[X(h+1+i)+12.5,Y(v)]));
+ $("#evRest").setAttribute("d",rest.length>1?path(rest):"");
+ const box=$("#evSvg").getBoundingClientRect(),last=pts[pts.length-1];
+ $("#evDot").style.left=`${last[0]/600*box.width}px`;$("#evDot").style.top=`${last[1]/180*box.height}px`;
+ EV.hrs=hrs;EV.done=done;EV.h=h;EV.X=X;EV.Y=Y;
+ /* right now */
+ const {w,on}=powerNow(),cur=PWR.hist[PWR.hist.length-1]||w;
+ $("#evNowKw").textContent=cur>=1000?`${(cur/1000).toLocaleString(d.locale,{minimumFractionDigits:2,maximumFractionDigits:2})} kW`:`${Math.round(cur)} W`;
+ $("#evNowSub").textContent=d.devOn(on);
+ const full=today+hrs.slice(h+1).reduce((a,b)=>a+b,0)+hrs[h]*(1-frac),yk=dayKwh(addDays(now,-1));
+ $("#evDayEst").textContent=`${kwh(full)} · ${money(full*BILL.rate)}`;
+ $("#evYest").textContent=`${kwh(yk)} · ${money(yk*BILL.rate)}`;
+ $("#evRateV").textContent=`${money(BILL.rate)} / kWh`;$("#evFeeV").textContent=money(BILL.fee);
+ /* billing cycle */
+ const cyc=cycleOf(now),prevStart=new Date(cyc.start);prevStart.setMonth(prevStart.getMonth()-1);
+ let lastK=0;for(let x=new Date(prevStart);x<cyc.start;x=addDays(x,1))lastK+=dayKwh(x);
+ const lastAmt=lastK*BILL.rate+BILL.fee,paidOn=addDays(cyc.start,2),isPaid=now>=paidOn;
+ $("#evLastAmt").textContent=money(lastAmt);
+ $("#evLastPeriod").textContent=`${fdate(prevStart)} – ${fdate(addDays(cyc.start,-1))}`;
+ $("#evLastKwh").textContent=kwh(lastK);
+ $("#evPaid").textContent=isPaid?d.paid:d.due;$("#evPaid").classList.toggle("due",!isPaid);
+ $("#evPaidOnL").textContent=isPaid?d.paidOn:d.dueOn;$("#evPaidOn").textContent=fdate(isPaid?paidOn:addDays(cyc.start,15));
+ const cycleDays=Math.round((cyc.end-cyc.start)/864e5),daysLeft=Math.max(0,Math.ceil((cyc.end-now)/864e5));
+ $("#evDays").textContent=daysLeft;$("#evDaysArc").style.strokeDashoffset=301.6*(daysLeft/cycleDays);
+ $("#evNextDate").textContent=fdate(cyc.end);
+ $("#evCycle").textContent=d.cycle(fdate(cyc.start),fdate(addDays(cyc.end,-1)));
+ let mtd=today;for(let x=new Date(cyc.start);dayKey(x)<dayKey(now);x=addDays(x,1))mtd+=dayKwh(x);
+ const elapsed=Math.max((now-cyc.start)/864e5,.5),proj=mtd/elapsed*cycleDays,expAmt=proj*BILL.rate+BILL.fee;
+ $("#evExpAmt").textContent=money(expAmt);
+ const pct=Math.round((expAmt-lastAmt)/lastAmt*100),dl=$("#evDelta");
+ dl.textContent=d.vsLast(pct);dl.className="delta "+(pct>0?"up":"down");
+ $("#evBar").style.width=`${Math.min(100,mtd/proj*100)}%`;
+ $("#evMtd").textContent=d.mtd(kwh(mtd),kwh(proj));
+ /* split of today's use, nudged by what is switched on */
+ const any=k=>ROOMS.some(r=>r.devs[k]);
+ const parts=[["heat",.44*(thermoOn?1:.35),"#f5a524"],["cool",.08*(any("ac")?1:.2),"#3fb6a8"],["light",.14,"#7b4dff"],["kitchen",.24,"#3355ff"],["standby",.10,"#9d978d"]];
+ const tot=parts.reduce((a,p)=>a+p[1],0);
+ $("#evSplit").innerHTML=parts.map(([k,v,c])=>{const share=v/tot;return `<div class="it"><span class="muted">${d.parts[k]}</span><b>${kwh(today*share)}</b><div class="tr"><i style="width:${(share*100).toFixed(0)}%;background:${c}"></i></div><span class="muted">${Math.round(share*100)}%</span></div>`}).join("");
+}
+const EV={};
+function evHover(e){
+ if(!EV.hrs)return;const box=$("#evSvg").getBoundingClientRect(),x=(e.clientX-box.left)/box.width*600,i=Math.max(0,Math.min(23,Math.floor(x/25)));
+ const past=i<=EV.h,v=past?EV.done[i]:EV.hrs[i],tip=$("#evTip"),cx=EV.X(i)+12.5;
+ $("#evGuide").setAttribute("x1",cx);$("#evGuide").setAttribute("x2",cx);$("#evGuide").setAttribute("opacity",".5");
+ tip.textContent=`${String(i).padStart(2,"0")}:00 · ${kwh(v)}${past?"":" · "+T[L].typical}`;tip.style.left=`${cx/600*box.width}px`;tip.classList.add("on");
+}
+$("#evSvg").addEventListener("pointermove",evHover);
+$("#evSvg").addEventListener("pointerleave",()=>{$("#evTip").classList.remove("on");$("#evGuide").setAttribute("opacity","0")});
+let VIEW="home";
+function showView(v){
+ VIEW=v;const home=$("#homeView"),en=$("#energyView"),to=v==="energy"?en:home;
+ home.hidden=v!=="home";en.hidden=v!=="energy";document.body.classList.toggle("ev-on",v==="energy");
+ to.classList.remove("in");void to.offsetWidth;to.classList.add("in");
+ if(v==="energy")evRender();
+}
+setInterval(()=>{if(VIEW==="energy"&&!document.hidden)evRender()},5000);
+addEventListener("resize",()=>{if(VIEW==="energy")evRender()});
 /* start */
 let l0="en";try{l0=localStorage.getItem("nook-lang")||"en";localStorage.removeItem("nook-theme")}catch(e){}
 themeAuto();
