@@ -118,15 +118,16 @@ svg{display:block}
 .arc{transition:stroke-dashoffset .8s var(--ease),stroke .4s}
 
 /* energy */
-.eng .bars{display:grid;grid-template-columns:28px repeat(6,1fr) auto;align-items:end;gap:6px;margin-top:14px;height:86px}
-.eng .axis{display:flex;flex-direction:column;justify-content:space-between;height:70px;font-size:10px;color:var(--ink-3);align-self:start}
-.bar{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bar span{display:block;width:12px;border-radius:8px;background:rgba(63,182,168,.25);transition:height .8s var(--ease),background-color .3s}
-.bar.on span{background:linear-gradient(var(--sun),#ff8a1f)}
-.bar em{font-style:normal;font-size:10px;color:var(--ink-3)}
-.bar .tip{position:absolute;top:-6px;padding:2px 7px;border-radius:10px;background:var(--glass-3);font-size:10px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
-.bar.on .tip,.bar:hover .tip{opacity:1;transform:none}
-.eng .tot{font-size:28px;font-weight:500;align-self:center;padding-left:8px;font-variant-numeric:tabular-nums}
+.eng .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#e5483b}
+.eng .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#e5483b;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.eng .pw{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin-top:10px}
+.eng .pw b{display:block;font-size:30px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eng .spark{width:100%;height:70px;overflow:visible}
+.eng .spark .grid path{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.eng .dotnow{position:absolute;right:-4px;width:9px;height:9px;border-radius:50%;background:#f08a1c;box-shadow:0 0 0 4px rgba(240,138,28,.22);transition:top .6s var(--ease)}
+.eng .axisx{display:flex;justify-content:flex-end;gap:auto;font-size:10px;color:var(--ink-3);margin-top:4px;padding-left:40%}
+.eng .axisx span:first-child{margin-right:auto}
 
 /* device tiles */
 .dev{min-height:188px;display:flex;flex-direction:column;justify-content:space-between}
@@ -285,8 +286,14 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
 
       <!-- energy -->
       <section class="card eng">
-        <div class="hd"><span class="chip"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f5a524"/></svg></span><span data-t="energy">Total consumption</span></div>
-        <div class="bars" id="bars" role="img" aria-label="Energy use by month"></div>
+        <div class="hd"><span class="chip"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f5a524"/></svg></span><span data-t="energy">Current consumption</span><span class="live" data-t="liveTag">Live</span></div>
+        <div class="pw"><div><b id="kw">–</b><div class="muted" id="kwSub">–</div></div>
+          <svg class="spark" id="spark" viewBox="0 0 220 70" preserveAspectRatio="none" role="img" aria-label="Whole-home power over the last 80 seconds">
+            <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".45"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><path d="M0 17.5H220M0 35H220M0 52.5H220"/></g>
+            <path id="sArea" fill="url(#sg)"/><path id="sLine" fill="none" stroke="#f08a1c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          </svg><i class="dotnow" id="dotnow"></i></div>
+        <div class="axisx"><span data-t="ago">80 s ago</span><span data-t="now">now</span></div>
       </section>
 
       <!-- device tiles -->
@@ -350,9 +357,9 @@ input:focus-visible+.tg{outline:2px solid var(--blue);outline-offset:2px}
 <script>
 {
 const T={
- en:{hello:"Good morning, Anna",searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Total consumption",dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
+ en:{hello:"Good morning, Anna",searchL:"Search devices",searchP:"Search any device",light:"Light",dark:"Dark",humidity:"Humidity",energy:"Current consumption",liveTag:"Live",ago:"80 s ago",now:"now",devOn:n=>`Whole home · ${n} device${n===1?"":"s"} on`,dLight:"Smart light",dAc:"Air conditioner",dLock:"Door lock",dVac:"Robot vacuum",lighting:"Smart lighting",min:"Min",max:"Max",intensity:"Intensity",auto:"Auto",day:"Day",night:"Night",thermo:"Thermostat",swing:"Swing",autoT:"Auto",note:"Sample interface for a fictional brand, made by Ozayr Studio. Devices and readings are simulated.",
   rooms:["Living room","Bedroom","Kitchen","Dining room","Play room"],months:["Jan","Feb","Mar","Apr","May","Jun"],since:h=>`Running for ${h} hour${h===1?"":"s"}`,off:"Thermostat off",on:"on",offW:"off",added:"Adding rooms is not part of this sample",bell:"No new alerts",locale:"en-GB",found:n=>`${n} device${n===1?"":"s"} found`,locating:"Locating…",fallback:"Budapest",humLive:p=>p?`Outdoors in ${p}, live`:"Outdoors, live",humFb:"Outdoors in Budapest, live",followSun:"Following the sun again",holdUntil:(t,rise,at)=>`${t==="dark"?"Dark":"Light"} mode until ${rise?"sunrise":"sunset"} (${at})`,wx:["Clear sky","Mostly clear","Partly cloudy","Overcast","Fog","Drizzle","Rain","Snow","Showers","Thunderstorm"],wxErr:"Weather unavailable"},
- hu:{hello:"Jó reggelt, Anna",searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Teljes fogyasztás",dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
+ hu:{hello:"Jó reggelt, Anna",searchL:"Eszközök keresése",searchP:"Eszköz keresése",light:"Világos",dark:"Sötét",humidity:"Páratartalom",energy:"Aktuális fogyasztás",liveTag:"Élő",ago:"80 mp-e",now:"most",devOn:n=>`Az egész ház · ${n} eszköz bekapcsolva`,dLight:"Okoslámpa",dAc:"Légkondi",dLock:"Ajtózár",dVac:"Robotporszívó",lighting:"Okosvilágítás",min:"Min",max:"Max",intensity:"Fényerő",auto:"Auto",day:"Nappal",night:"Éjjel",thermo:"Termosztát",swing:"Lengetés",autoT:"Auto",note:"Mintafelület egy kitalált márkának, az Ozayr Studio munkája. Az eszközök és az értékek szimuláltak.",
   rooms:["Nappali","Hálószoba","Konyha","Étkező","Játszószoba"],months:["jan","feb","márc","ápr","máj","jún"],since:h=>`${h} órája működik`,off:"A termosztát ki van kapcsolva",on:"be",offW:"ki",added:"Szoba hozzáadása nem része a mintának",bell:"Nincs új értesítés",locale:"hu-HU",found:n=>`${n} eszköz található`,locating:"Helymeghatározás…",fallback:"Budapest",humLive:p=>p?`Kint, ${p} – élő`:"Kint, élő",humFb:"Kint, Budapest – élő",followSun:"Újra a napot követi",holdUntil:(t,rise,at)=>`${t==="dark"?"Sötét":"Világos"} mód ${rise?"napkeltéig":"napnyugtáig"} (${at})`,wx:["Derült","Többnyire derült","Részben felhős","Borult","Köd","Szitálás","Eső","Havazás","Zápor","Zivatar"],wxErr:"Az időjárás nem elérhető"}
 };
 /* each room has its own simulated readings */
@@ -372,9 +379,37 @@ function clock(){
  $("#date").textContent=d.toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"});
  $("#time").textContent=d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",hour12:false});
 }
-function bars(){
- const r=ROOMS[R],max=150,cur=3;
- $("#bars").innerHTML=`<div class="axis"><span>150</span><span>100</span><span>50</span></div>`+r.kwh.map((v,i)=>`<div class="bar${i===cur?" on":""}"><i class="tip">${v} kWh</i><span style="height:${Math.round(v/max*62)}px"></span><em>${T[L].months[i]}</em></div>`).join("")+`<div class="tot">${r.kwh[cur]}</div>`;
+/* whole-home power: everything switched on in every room, plus base load (fridge, router, standby) */
+const PWR={hist:[],base:180};
+function powerNow(){
+ let w=PWR.base,on=0;
+ ROOMS.forEach(r=>{
+  if(r.devs.light){w+=r.w*(r.lit/100)*4;on++}
+  if(r.devs.ac){w+=900;on++}
+  if(r.devs.vac){w+=45;on++}
+  w+=3; /* door lock standby */
+  if(thermoOn){w+=Math.round(420+(r.temp-18)*30)*.5;on++}
+ });
+ return {w,on};
+}
+function sample(){
+ const {w}=powerNow();PWR.hist.push(w*(1+(Math.random()-.5)*.03));
+ if(PWR.hist.length>41)PWR.hist.shift();
+ drawSpark();
+}
+function drawSpark(){
+ const h=PWR.hist;if(h.length<2)return;
+ const lo=Math.min(...h)*.55,hi=Math.max(...h)*1.08,span=Math.max(hi-lo,1),W=220,H=70,n=40;
+ const pts=h.map((v,i)=>[W-(h.length-1-i)*(W/n),H-((v-lo)/span)*H]);
+ let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+ for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx.toFixed(1)} ${y0.toFixed(1)},${cx.toFixed(1)} ${y1.toFixed(1)},${x1.toFixed(1)} ${y1.toFixed(1)}`}
+ $("#sLine").setAttribute("d",d);
+ $("#sArea").setAttribute("d",`${d} L${W} ${H} L${pts[0][0].toFixed(1)} ${H}Z`);
+ const last=pts[pts.length-1][1],box=$("#spark").getBoundingClientRect(),pw=$(".eng .pw").getBoundingClientRect();
+ $("#dotnow").style.top=`${box.top-pw.top+(last/H)*box.height-4.5}px`;
+ const cur=h[h.length-1],{on}=powerNow(),d2=T[L];
+ $("#kw").textContent=cur>=1000?`${(cur/1000).toLocaleString(d2.locale,{minimumFractionDigits:2,maximumFractionDigits:2})} kW`:`${Math.round(cur)} W`;
+ $("#kwSub").textContent=d2.devOn(on);
 }
 const setArc=(el,pct,len)=>{el.style.strokeDashoffset=len*(1-pct)};
 function paint(){
@@ -387,7 +422,7 @@ function paint(){
  $("#watt").textContent=thermoOn?`${Math.round(420+(r.temp-18)*30)} W`:"0 W";
  $("#since").textContent=thermoOn?d.since(r.run):d.off;
  $$(".dev").forEach(c=>{const on=r.devs[c.dataset.dev];c.classList.toggle("on",on);const s=c.querySelector(".sw");s.setAttribute("aria-checked",String(on));s.querySelector(".k").textContent=on?"🔓":"🔒"});
- bars();
+ sample();
 }
 function render(l){
  L=l;const d=T[l];document.documentElement.lang=l;
@@ -450,6 +485,7 @@ function themeManual(t){
  toast(T[L].holdUntil(t,s.nextIsRise,at));
 }
 setInterval(themeAuto,60000);
+setInterval(()=>{if(!document.hidden)sample()},2000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)themeAuto()});
 /* live weather: browser location → Open-Meteo (no key), place name via BigDataCloud */
 const WX={state:null};
@@ -508,8 +544,10 @@ setInterval(()=>{if(WX.pos)wxLoad(...WX.pos,false);else wxLoad(47.498,19.040,tru
 /* start */
 let l0="en";try{l0=localStorage.getItem("nook-lang")||"en";localStorage.removeItem("nook-theme")}catch(e){}
 themeAuto();
+{const {w}=powerNow();for(let i=0;i<40;i++)PWR.hist.push(w*(1+(Math.random()-.5)*.03))}
 render(T[l0]?l0:"en");
 wxStart();
+addEventListener("resize",drawSpark);
 setInterval(clock,10000);
 }
 </script>
