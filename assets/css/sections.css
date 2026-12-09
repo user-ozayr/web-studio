@@ -265,8 +265,11 @@
   /* phone screens: two-screen sections, and shorter copy where a third screen would start */
   #work, #services, #pricing, #faq { --hm: 2; }
   .case__features { display: none; }
-  .step { padding: 14px 0; }
-  .process__head { margin-bottom: 28px; }
+  .step { padding: 10px 0; }
+  #process { --padb: 20px; }
+  .step h3 { font-size: 1.25rem; }
+  .process__head { margin-bottom: 20px; }
+  .process__head .t-body-l { font-size: var(--fs-body); }
   .work__head { margin-bottom: 32px; }
   .samples { gap: 32px; }
   .step .t-body { font-size: var(--fs-body); }
