@@ -22,7 +22,7 @@ export const STRINGS = {
     heroH1: "Websites for small businesses, at a fixed price",
     heroLead: "We plan, design and build it in English, Hungarian or both, and look after it once it’s live. One-page sites from {base}.",
     heroWork: "See our work",
-    heroAlt: "The Mozgás Pont sample site on a laptop and the Halo Bike Repair sample site on a phone",
+    heroAlt: "Nook Home, a smart-home web app we designed and built, in a browser window",
 
     aboutH: "About the studio",
     statement: "Every website starts with a blinking cursor and ends with a full stop. In between, we plan it with you, design it, write the code, test it on real devices and launch it on your domain. Then we stay around to look after it.",
@@ -109,7 +109,7 @@ export const STRINGS = {
     heroH1: "Weboldalak kisvállalkozásoknak, fix áron",
     heroLead: "Megtervezzük és megépítjük magyarul, angolul vagy mindkét nyelven, és indulás után is gondját viseljük. Egyoldalas weboldal már {base}-tól.",
     heroWork: "Nézd meg a munkáinkat",
-    heroAlt: "A Mozgás Pont mintaoldal laptopon és a Halo Bike Repair mintaoldal telefonon",
+    heroAlt: "A Nook Home okosotthon-webalkalmazás, amelyet mi terveztünk és építettünk, böngészőablakban",
 
     aboutH: "A stúdióról",
     statement: "Minden weboldal egy villogó kurzorral kezdődik, és egy ponttal ér véget. A kettő között veled együtt megtervezzük, megírjuk a kódot, valódi eszközökön teszteljük, és élesítjük a saját domaineden. Utána pedig itt maradunk, és gondját viseljük.",

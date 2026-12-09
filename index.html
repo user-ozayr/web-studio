@@ -79,29 +79,33 @@
   <main id="main">
     <!-- 1 screen: the hero -->
     <section class="hero" id="top" aria-labelledby="hero-h">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <h1 class="t-display" id="hero-h"><span data-i18n="heroH1">Websites for small businesses, at a fixed price</span><span class="stop">.</span></h1>
-          <p class="t-body-l hero__lead" data-i18n="heroLead">We plan, design and build it in English, Hungarian or both, and look after it once it’s live. One-page sites from $480.</p>
-          <div class="hero__actions">
-            <a class="btn btn--ink" href="mailto:contact@ozayr.studio?subject=Quote%20request" data-quote>
-              <span data-i18n="cta">Get a quote</span>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn--line" href="#work" data-i18n="heroWork">See our work</a>
+      <div class="wrap hero__inner">
+        <div class="hero__head">
+          <h1 class="t-display hero__h1" id="hero-h"><span data-i18n="heroH1">Websites for small businesses, at a fixed price</span><span class="stop">.</span></h1>
+          <div class="hero__aside">
+            <p class="t-body-l hero__lead" data-i18n="heroLead">We plan, design and build it in English, Hungarian or both, and look after it once it’s live. One-page sites from $480.</p>
+            <div class="hero__actions">
+              <a class="btn btn--ink" href="mailto:contact@ozayr.studio?subject=Quote%20request" data-quote>
+                <span data-i18n="cta">Get a quote</span>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--line" href="#work" data-i18n="heroWork">See our work</a>
+            </div>
           </div>
         </div>
-        <figure class="hero__picture" role="img" aria-label="The Mozgás Pont sample site on a laptop and the Halo Bike Repair sample site on a phone" data-i18n-attr="aria-label:heroAlt">
+        <figure class="hero__stage" role="img" aria-label="Nook Home, a smart-home web app we designed and built, in a browser window" data-i18n-attr="aria-label:heroAlt">
           <div class="browser">
             <div class="browser__bar">
               <span class="browser__address">
                 <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="7" height="5" rx="1" stroke="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" stroke="currentColor"/></svg>
-                ozayr.studio/samples/mozgas-pont
+                ozayr.studio/samples/smart-home
               </span>
             </div>
-            <img src="assets/img/work/mozgas-pont-desktop.webp" width="1600" height="1000" alt="" fetchpriority="high">
+            <div class="browser__screen">
+              <img src="assets/img/work/nook-home-dashboard.webp" width="1600" height="1000" alt="" fetchpriority="high">
+              <img class="browser__night" src="assets/img/work/nook-home-night.webp" width="1600" height="1000" alt="" loading="lazy">
+            </div>
           </div>
-          <div class="phone"><img src="assets/img/work/halo-bike-phone.webp" width="600" height="1298" alt=""></div>
         </figure>
       </div>
     </section>
