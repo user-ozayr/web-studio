@@ -21,7 +21,10 @@ export const STRINGS = {
 
     heroH1: "A digital presence your customers can find and trust",
     heroLead: "We plan, design and build your website in English, Hungarian or both, and look after it once it’s live. One-page sites from {base}.",
-    heroWork: "See our work",
+    heroOrder: "Order a website",
+    heroPricing: "See pricing",
+    orderSubject: "Website order",
+    orderBody: "Hi,\n\nWe’d like to order a website.\nPlan (One page, Small site or Site + CMS):\nLanguages:\nWhen:\n",
     heroAlt: "Nook Home, a smart-home web app we designed and built, in a browser window",
 
     aboutH: "About the studio",
@@ -108,7 +111,10 @@ export const STRINGS = {
 
     heroH1: "Megtalálható, megbízható online jelenlét a vállalkozásodnak",
     heroLead: "Megtervezzük és megépítjük a weboldaladat magyarul, angolul vagy mindkét nyelven, és indulás után is gondját viseljük. Egyoldalas weboldal már {base}-tól.",
-    heroWork: "Nézd meg a munkáinkat",
+    heroOrder: "Rendelj weboldalt",
+    heroPricing: "Nézd meg az árakat",
+    orderSubject: "Weboldal-rendelés",
+    orderBody: "Szia!\n\nWeboldalt szeretnénk rendelni.\nCsomag (Egy oldal, Kis weboldal vagy Weboldal + CMS):\nNyelvek:\nMikorra:\n",
     heroAlt: "A Nook Home okosotthon-webalkalmazás, amelyet mi terveztünk és építettünk, böngészőablakban",
 
     aboutH: "A stúdióról",
