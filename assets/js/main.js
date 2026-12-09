@@ -44,6 +44,8 @@ function setLang(next) {
   });
   const quote = `mailto:${EMAIL}?subject=${encodeURIComponent(t.quoteSubject)}&body=${encodeURIComponent(t.quoteBody)}`;
   document.querySelectorAll("[data-quote]").forEach((a) => { a.href = quote; });
+  const order = `mailto:${EMAIL}?subject=${encodeURIComponent(t.orderSubject)}&body=${encodeURIComponent(t.orderBody)}`;
+  document.querySelectorAll("[data-order]").forEach((a) => { a.href = order; });
   document.title = fill(t.metaTitle, lang);
   document.querySelector('meta[name="description"]')?.setAttribute("content", fill(t.metaDesc, lang));
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
