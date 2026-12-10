@@ -105,3 +105,39 @@ Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Pro
 /* ---------- the footer name ---------- */
 
 proximityWordmark(document.querySelector("[data-wordmark]"));
+
+/* Template preview: a scrollable full-page screenshot in a native <dialog> */
+const view = document.getElementById("tpl-view");
+if (view && typeof view.showModal === "function") {
+  const img = view.querySelector("img");
+  const title = view.querySelector("#tpl-view-title");
+  const choose = view.querySelector("[data-view-choose]");
+  const scroller = view.querySelector(".tpl-view__scroll");
+  let opener = null;
+  let full = "";
+  const sizes = view.querySelectorAll("[data-size]");
+  const setSize = (size) => {
+    sizes.forEach((s) => s.setAttribute("aria-pressed", String(s.dataset.size === size)));
+    view.dataset.size = size;
+    img.src = size === "phone" ? full.replace("-full.", "-phone.") : full;
+    scroller.scrollTop = 0;
+  };
+  sizes.forEach((s) => s.addEventListener("click", () => setSize(s.dataset.size)));
+  document.querySelectorAll("[data-preview]").forEach((b) => b.addEventListener("click", () => {
+    const lang = document.documentElement.lang === "hu" ? "hu" : "en";
+    const t = STRINGS[lang];
+    const name = b.dataset.preview;
+    opener = b;
+    title.textContent = name;
+    img.alt = t.tplFull.replace("{name}", name);
+    full = b.dataset.full;
+    const source = document.querySelector(`[data-template="${name}"]`);
+    choose.href = source ? source.href : `mailto:${EMAIL}`;
+    choose.textContent = t[b.dataset.choose] || name;
+    setSize(window.matchMedia("(max-width: 700px)").matches ? "phone" : "desktop");
+    view.showModal();
+  }));
+  view.querySelector("[data-view-close]").addEventListener("click", () => view.close());
+  view.addEventListener("click", (e) => { if (e.target === view) view.close(); });
+  view.addEventListener("close", () => { opener?.focus(); });
+}

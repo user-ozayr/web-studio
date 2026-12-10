@@ -210,33 +210,57 @@
           </div>
           <div class="tpls">
             <article class="tpl">
-              <div class="sample__shot"><img src="assets/img/work/template-fold.webp" width="960" height="720" alt="Fold template, first screen" data-i18n-attr="alt:foldAlt" loading="lazy"></div>
+              <button class="sample__shot tpl__shot" type="button" data-preview="Fold" data-choose="foldBtn" data-full="assets/img/work/template-fold-full.webp" aria-label="Preview Fold" data-i18n-attr="aria-label:foldPrev"><img src="assets/img/work/template-fold.webp" width="960" height="720" alt="Fold template, first screen" data-i18n-attr="alt:foldAlt" loading="lazy"></button>
               <div class="sample__text">
                 <h3 class="t-h3">Fold</h3>
                 <p class="t-body" data-i18n="foldLine">For hair and beauty salons: price list, team, gallery and booking.</p>
               </div>
-              <a class="btn btn--line" href="mailto:contact@ozayr.studio" data-template="Fold" data-i18n="foldBtn">Choose Fold</a>
+              <div class="tpl__actions">
+                <button class="btn btn--line" type="button" data-preview="Fold" data-full="assets/img/work/template-fold-full.webp" data-choose="foldBtn" data-i18n="tplPreview">Preview</button>
+                <a class="btn btn--ink" href="mailto:contact@ozayr.studio" data-template="Fold" data-i18n="foldBtn">Choose Fold</a>
+              </div>
             </article>
             <article class="tpl">
-              <div class="sample__shot"><img src="assets/img/work/template-rye.webp" width="960" height="720" alt="Rye template, first screen" data-i18n-attr="alt:ryeAlt" loading="lazy"></div>
+              <button class="sample__shot tpl__shot" type="button" data-preview="Rye" data-choose="ryeBtn" data-full="assets/img/work/template-rye-full.webp" aria-label="Preview Rye" data-i18n-attr="aria-label:ryePrev"><img src="assets/img/work/template-rye.webp" width="960" height="720" alt="Rye template, first screen" data-i18n-attr="alt:ryeAlt" loading="lazy"></button>
               <div class="sample__text">
                 <h3 class="t-h3">Rye</h3>
                 <p class="t-body" data-i18n="ryeLine">For cafés and bakeries: menu with prices, today’s bakes, story and opening hours.</p>
               </div>
-              <a class="btn btn--line" href="mailto:contact@ozayr.studio" data-template="Rye" data-i18n="ryeBtn">Choose Rye</a>
+              <div class="tpl__actions">
+                <button class="btn btn--line" type="button" data-preview="Rye" data-full="assets/img/work/template-rye-full.webp" data-choose="ryeBtn" data-i18n="tplPreview">Preview</button>
+                <a class="btn btn--ink" href="mailto:contact@ozayr.studio" data-template="Rye" data-i18n="ryeBtn">Choose Rye</a>
+              </div>
             </article>
             <article class="tpl">
-              <div class="sample__shot"><img src="assets/img/work/template-clearview.webp" width="960" height="720" alt="Clearview template, first screen" data-i18n-attr="alt:clearAlt" loading="lazy"></div>
+              <button class="sample__shot tpl__shot" type="button" data-preview="Clearview" data-choose="clearBtn" data-full="assets/img/work/template-clearview-full.webp" aria-label="Preview Clearview" data-i18n-attr="aria-label:clearPrev"><img src="assets/img/work/template-clearview.webp" width="960" height="720" alt="Clearview template, first screen" data-i18n-attr="alt:clearAlt" loading="lazy"></button>
               <div class="sample__text">
                 <h3 class="t-h3">Clearview</h3>
                 <p class="t-body" data-i18n="clearLine">For dental and medical clinics: treatments with prices, first visit, team and questions.</p>
               </div>
-              <a class="btn btn--line" href="mailto:contact@ozayr.studio" data-template="Clearview" data-i18n="clearBtn">Choose Clearview</a>
+              <div class="tpl__actions">
+                <button class="btn btn--line" type="button" data-preview="Clearview" data-full="assets/img/work/template-clearview-full.webp" data-choose="clearBtn" data-i18n="tplPreview">Preview</button>
+                <a class="btn btn--ink" href="mailto:contact@ozayr.studio" data-template="Clearview" data-i18n="clearBtn">Choose Clearview</a>
+              </div>
             </article>
           </div>
         </div>
       </div>
     </section>
+
+    <dialog class="tpl-view" id="tpl-view" aria-labelledby="tpl-view-title">
+      <div class="tpl-view__bar">
+        <p class="t-h4" id="tpl-view-title"></p>
+        <div class="tpl-view__actions">
+          <div class="lang tpl-view__size" role="group" aria-label="View size" data-i18n-attr="aria-label:tplSize">
+            <button type="button" data-size="desktop" aria-pressed="true" data-i18n="tplDesktop">Desktop</button>
+            <button type="button" data-size="phone" aria-pressed="false" data-i18n="tplPhone">Phone</button>
+          </div>
+          <a class="btn btn--ink" href="mailto:contact@ozayr.studio" data-view-choose>Choose</a>
+          <button class="btn btn--line" type="button" data-view-close data-i18n="tplClose">Close</button>
+        </div>
+      </div>
+      <div class="tpl-view__scroll" tabindex="0"><img alt="" decoding="async"></div>
+    </dialog>
 
     <!-- 1 screen: the process, on ink -->
     <section class="section process ground-ink" id="process" style="--h: 1" aria-labelledby="process-h">
