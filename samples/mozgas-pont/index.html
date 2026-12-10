@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mozgás Pont – sample</title>
 <meta name="claude:search" content="A bilingual English and Hungarian sample landing page for a fictional Budapest physiotherapy studio. Visitors switch language, read about treatments and prices, see how a first visit works and fill in a booking request form. Warm clay and deep blue colours with a large drawn spine-and-sunrise illustration; a portfolio piece for a web studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>
 /* VOICE: calm, warm, reassuring; a clinic that explains before it treats
    IDEA: an anatomy wall chart turned into a friendly poster
@@ -26,6 +25,7 @@ a{color:inherit}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .note{font-size:13px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.consent{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45}.consent input{width:18px!important;height:18px;margin:2px 0 0;flex:none;accent-color:currentColor}.consent a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -135,22 +135,23 @@ dt{opacity:.75}
       <label><span data-t="lK">Treatment</span><select name="k" id="k"></select></label>
       <label><span data-t="lW">When suits you?</span><select name="w" id="w"></select></label>
       <label><span data-t="lC">Your complaint in a few words (optional)</span><textarea name="p"></textarea></label>
+      <label class="consent"><input type="checkbox" name="agree" required> <span><span data-t="cons">I agree that my details, including what I write about my complaint, are used to arrange this appointment, as described in the</span> <a href="/privacy/" data-t="consL">privacy policy</a>.</span></label>
       <button class="btn" type="submit" data-t="cta">Request an appointment</button>
       <div id="ok" role="status"></div>
     </form>
   </div>
 </section>
 
-<footer class="band note" style="padding-block:28px" data-t="foot">Mozgás Pont is a fictional practice. This page is a sample made for a web studio's portfolio.</footer>
+<footer class="band note" style="padding-block:28px"><span data-t="foot">Mozgás Pont is a fictional practice. This page is a sample made for a web studio's portfolio.</span> <a href="/privacy/" style="color:inherit;text-decoration:underline" data-t="privL">Privacy</a> · <button type="button" data-cookie-settings style="font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer" data-t="cookL">Cookie settings</button></footer>
 
 <script>
 {
 const T={
- en:{navT:"Treatments",navF:"First visit",navB:"Book",h1:"Move without pain, one step at a time",lead:"Physiotherapy and manual therapy in Budapest's 13th district. First we find where the pain comes from, then we treat it, and you go home with exercises.",f1:"60-minute first assessment",f2:"Weekdays 7:00–20:00",f3:"No referral needed",cta:"Request an appointment",sample:"Sample website for a fictional practice – portfolio work.",svcH:"Treatments",svcN:"Sample prices.",stH:"What happens on your first visit",bkH:"Request an appointment",bkP:"Tell us when suits you, and we will call back within one working day with an exact time.",adr:"Address",adrV:"Budapest, 13th district (sample)",hrs:"Open",hrsV:"Mon–Fri 7:00–20:00",prk:"Parking",prkV:"On the street, paid zone",formN:"This is a sample form: it sends no data.",lN:"Name",lP:"Phone",lK:"Treatment",lW:"When suits you?",lC:"Your complaint in a few words (optional)",foot:"Mozgás Pont is a fictional practice. This page is a sample made for a web studio's portfolio.",
+ en:{privL:"Privacy",cookL:"Cookie settings",cons:'I agree that my details, including what I write about my complaint, are used to arrange this appointment, as described in the',consL:"privacy policy",missC:'Please tick the box to agree to how your details are used.',navT:"Treatments",navF:"First visit",navB:"Book",h1:"Move without pain, one step at a time",lead:"Physiotherapy and manual therapy in Budapest's 13th district. First we find where the pain comes from, then we treat it, and you go home with exercises.",f1:"60-minute first assessment",f2:"Weekdays 7:00–20:00",f3:"No referral needed",cta:"Request an appointment",sample:"Sample website for a fictional practice – portfolio work.",svcH:"Treatments",svcN:"Sample prices.",stH:"What happens on your first visit",bkH:"Request an appointment",bkP:"Tell us when suits you, and we will call back within one working day with an exact time.",adr:"Address",adrV:"Budapest, 13th district (sample)",hrs:"Open",hrsV:"Mon–Fri 7:00–20:00",prk:"Parking",prkV:"On the street, paid zone",formN:"This is a sample form: it sends no data.",lN:"Name",lP:"Phone",lK:"Treatment",lW:"When suits you?",lC:"Your complaint in a few words (optional)",foot:"Mozgás Pont is a fictional practice. This page is a sample made for a web studio's portfolio.",
   svc:[["First assessment and treatment","A thorough examination, a first treatment and a home exercise plan.","60 min","HUF 16,000"],["Physiotherapy","Targeted exercises for back, neck and knee problems.","45 min","HUF 12,000"],["Manual therapy","Hands-on techniques that free up joints and muscles.","45 min","HUF 14,000"],["Sports injury rehab","A gradual return to training, with measurable goals.","60 min","HUF 15,000"]],
   steps:[["Conversation","When it started, what makes it worse, what helps. Bring earlier medical reports if you have them."],["Assessment","Movement tests to find which muscle or joint causes the problem."],["First treatment","Manual techniques and targeted exercises from the first session."],["Home plan","A written exercise plan with videos, and advice on the next sessions."]],
   when:["Morning (7–10)","Daytime (10–16)","Evening (16–20)"],miss:"Please enter your name and phone number.",done:n=>`Thank you, ${n}! This is a sample page, so nothing was sent. On a real site, your confirmation would appear here.`},
- hu:{navT:"Kezelések",navF:"Első alkalom",navB:"Időpont",h1:"Fájdalom nélkül mozogni – lépésről lépésre",lead:"Gyógytorna és manuálterápia a XIII. kerületben. Először megértjük, honnan jön a fájdalom, utána kezeljük, és otthoni gyakorlatokat is kap.",f1:"60 perces első felmérés",f2:"Hétköznap 7–20 óráig",f3:"Beutaló nem kell",cta:"Időpontot kérek",sample:"Minta weboldal egy kitalált praxis számára – portfólió munka.",svcH:"Kezelések",svcN:"Minta árak.",stH:"Így telik az első alkalom",bkH:"Időpontkérés",bkP:"Küldje el, mikor érne rá, és egy munkanapon belül visszahívjuk a pontos időponttal.",adr:"Cím",adrV:"Budapest, XIII. kerület (minta)",hrs:"Nyitva",hrsV:"H–P 7:00–20:00",prk:"Parkolás",prkV:"Az utcán, fizetős zóna",formN:"Ez egy minta űrlap: nem küld el adatot.",lN:"Név",lP:"Telefon",lK:"Kezelés",lW:"Mikor érne rá?",lC:"Panasz röviden (nem kötelező)",foot:"A Mozgás Pont egy kitalált praxis. Ez az oldal egy webstúdió portfóliójához készült minta.",
+ hu:{privL:"Adatkezelés",cookL:"Sütibeállítások",cons:'Hozzájárulok, hogy adataimat, a panaszomról írtakat is, az időpont egyeztetéséhez használják, az alábbiak szerint:',consL:"adatkezelési tájékoztató",missC:'Kérjük, jelölje be a négyzetet az adatkezeléshez.',navT:"Kezelések",navF:"Első alkalom",navB:"Időpont",h1:"Fájdalom nélkül mozogni – lépésről lépésre",lead:"Gyógytorna és manuálterápia a XIII. kerületben. Először megértjük, honnan jön a fájdalom, utána kezeljük, és otthoni gyakorlatokat is kap.",f1:"60 perces első felmérés",f2:"Hétköznap 7–20 óráig",f3:"Beutaló nem kell",cta:"Időpontot kérek",sample:"Minta weboldal egy kitalált praxis számára – portfólió munka.",svcH:"Kezelések",svcN:"Minta árak.",stH:"Így telik az első alkalom",bkH:"Időpontkérés",bkP:"Küldje el, mikor érne rá, és egy munkanapon belül visszahívjuk a pontos időponttal.",adr:"Cím",adrV:"Budapest, XIII. kerület (minta)",hrs:"Nyitva",hrsV:"H–P 7:00–20:00",prk:"Parkolás",prkV:"Az utcán, fizetős zóna",formN:"Ez egy minta űrlap: nem küld el adatot.",lN:"Név",lP:"Telefon",lK:"Kezelés",lW:"Mikor érne rá?",lC:"Panasz röviden (nem kötelező)",foot:"A Mozgás Pont egy kitalált praxis. Ez az oldal egy webstúdió portfóliójához készült minta.",
   svc:[["Első felmérés és kezelés","Részletes vizsgálat, első kezelés és otthoni gyakorlatsor.","60 perc","16 000 Ft"],["Gyógytorna","Célzott gyakorlatok derék-, nyak- és térdpanaszokra.","45 perc","12 000 Ft"],["Manuálterápia","Kézzel végzett technikák az ízületek és izmok lazítására.","45 perc","14 000 Ft"],["Sportsérülés utáni rehabilitáció","Fokozatos visszatérés az edzéshez, mérhető célokkal.","60 perc","15 000 Ft"]],
   steps:[["Beszélgetés","Mikor kezdődött, mi rontja, mi javítja. Hozza el a korábbi leleteit, ha vannak."],["Felmérés","Mozgásvizsgálat és tesztek, hogy kiderüljön, melyik izom vagy ízület okozza a panaszt."],["Első kezelés","Manuális technikák és célzott gyakorlatok már az első órán."],["Otthoni terv","Írásos gyakorlatsor, videóval, és javaslat a következő alkalmakra."]],
   when:["Reggel (7–10)","Napközben (10–16)","Este (16–20)"],miss:"Kérjük, adja meg a nevét és a telefonszámát.",done:n=>`Köszönjük, ${n}! Ez egy minta oldal, ezért semmit nem küldtünk el – egy valódi oldalon itt érkezne a visszaigazolás.`}
@@ -178,9 +179,10 @@ for(let i=0;i<9;i++){const y=95+i*26,x=200+Math.sin(i*.7)*14,w=34+i*3;
 document.getElementById('spine').innerHTML=h;
 f.addEventListener('submit',e=>{e.preventDefault();
  const n=f.n.value.trim(),t=f.t.value.trim();ok.style.display='block';
- ok.textContent=(!n||!t)?T[L].miss:T[L].done(n);
+ ok.textContent=(!n||!t)?T[L].miss:(!f.agree.checked?T[L].missC:T[L].done(n));
 });
 }
 </script>
+<script src="/assets/js/consent.js?v=20261210c" defer></script>
 </body>
 </html>

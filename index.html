@@ -15,10 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-sans/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/tokens.css?v=20261210b">
-  <link rel="stylesheet" href="assets/css/base.css?v=20261210b">
-  <link rel="stylesheet" href="assets/css/layout.css?v=20261210b">
-  <link rel="stylesheet" href="assets/css/sections.css?v=20261210b">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261210c">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261210c">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261210c">
+  <link rel="stylesheet" href="assets/css/sections.css?v=20261210c">
   <script>
     // the hero's words wait for the entrance instead of flashing; shown anyway after 1.5 s
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -26,7 +26,8 @@
       setTimeout(function () { document.documentElement.classList.remove("m-enter"); }, 1500);
     }
   </script>
-  <script type="module" src="assets/js/main.js?v=20261210b"></script>
+  <script type="module" src="assets/js/main.js?v=20261210c"></script>
+  <script src="assets/js/consent.js?v=20261210c" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -102,7 +103,7 @@
               </span>
             </div>
             <div class="browser__screen">
-              <img src="assets/img/work/nook-home-dashboard.webp" width="1600" height="1000" alt="" fetchpriority="high">
+              <img src="assets/img/work/nook-home-dashboard.webp" width="1600" height="1000" alt="Nook Home smart home dashboard, a sample project by ozayr.studio" data-i18n-attr="alt:heroAlt" fetchpriority="high">
               <img class="browser__night" src="assets/img/work/nook-home-night.webp" width="1600" height="1000" alt="" loading="lazy">
             </div>
           </div>
@@ -285,6 +286,7 @@
           <div class="pricing__head">
             <h2 class="t-h2" id="pricing-h" data-i18n="pricingH">Pricing</h2>
             <p class="t-body" data-i18n="pricingP">Fixed prices, agreed before work starts. Prices in US dollars; the Hungarian page shows them in euros.</p>
+            <p class="t-meta pricing__note" data-i18n="pricingNote">No hidden charges. Third-party costs such as your domain are named in the quote and need your written approval first.</p>
           </div>
           <div class="plans">
             <article class="plan">
@@ -352,7 +354,10 @@
       <div>
         <h2 class="t-close" id="close-h"><span data-i18n="closeH">Tell us about your project</span><span class="stop">.</span></h2>
         <div class="close__row">
+          <div>
           <p class="t-body-l" data-i18n="closeP">Send a few lines about what you need, roughly when, and your budget. We’ll reply with a plan and a fixed price.</p>
+          <p class="t-meta close__privacy"><span data-i18n="closePriv">We use your email only to reply and prepare a quote.</span> <a class="wordlink" href="privacy/" data-i18n="lPrivacy">Privacy policy</a></p>
+          </div>
           <div class="close__actions">
             <a class="close__mail wordlink" href="mailto:contact@ozayr.studio">contact@ozayr.studio</a>
             <a class="btn btn--paper" href="mailto:contact@ozayr.studio?subject=Quote%20request" data-quote>
@@ -374,6 +379,13 @@
           </nav>
           <p class="t-meta" data-i18n="legal">© 2026 ozayr.studio · Budapest, Hungary</p>
         </div>
+        <nav class="foot__legal" aria-label="Legal" data-i18n-attr="aria-label:legalNav">
+          <a class="wordlink" href="privacy/" data-i18n="lPrivacy">Privacy policy</a>
+          <a class="wordlink" href="terms/" data-i18n="lTerms">Terms and conditions</a>
+          <a class="wordlink" href="refunds/" data-i18n="lRefunds">Refunds and cancellation</a>
+          <a class="wordlink" href="cookies/" data-i18n="lCookies">Cookie policy</a>
+          <button type="button" class="wordlink" data-cookie-settings data-i18n="lSettings">Cookie settings</button>
+        </nav>
         <p class="wordmark" role="img" aria-label="ozayr.studio" data-wordmark><span class="l">o</span><span class="l">z</span><span class="l">a</span><span class="l">y</span><span class="l">r</span><span class="l l--stop">.</span><span class="l l--studio">s</span><span class="l l--studio">t</span><span class="l l--studio">u</span><span class="l l--studio">d</span><span class="l l--studio">i</span><span class="l l--studio">o</span></p>
       </div>
     </div>

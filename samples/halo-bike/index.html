@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Halo Bike Repair – sample</title>
 <meta name="claude:search" content="A bilingual English and Hungarian sample landing page for a fictional mobile bike repair service in Budapest. Visitors switch language, compare service prices, check which districts are covered and fill in a booking request. Bold signal yellow and black with a large drawn spinning bicycle wheel; a portfolio piece for a web studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>
 /* VOICE: quick, direct, a bit cheeky; a mechanic who shows up on time
    IDEA: a bike workshop's price board, painted on a yellow van door
@@ -25,6 +24,7 @@ h2{font-size:clamp(28px,3.6vw,42px);font-weight:900}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .note{font-size:13px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.consent{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45}.consent input{width:18px!important;height:18px;margin:2px 0 0;flex:none;accent-color:currentColor}.consent a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -146,23 +146,24 @@ textarea{min-height:100px}
       </div>
       <label><span data-t="lW">Time window</span><select name="w" id="w"></select></label>
       <label><span data-t="lM">What's wrong? (optional)</span><textarea name="m"></textarea></label>
+      <label class="consent"><input type="checkbox" name="agree" required> <span><span data-t="cons">I agree that my name and phone number are used to arrange this repair, as described in the</span> <a href="/privacy/" data-t="consL">privacy policy</a>.</span></label>
       <button class="btn" type="submit" data-t="cta">Book a repair</button>
       <div id="ok" role="status"></div>
     </form>
   </div>
 </section>
 
-<footer class="band note" style="padding-block:28px" data-t="foot">Halo Bike Repair is a fictional business. This page is a sample made for a web studio's portfolio.</footer>
+<footer class="band note" style="padding-block:28px"><span data-t="foot">Halo Bike Repair is a fictional business. This page is a sample made for a web studio's portfolio.</span> <a href="/privacy/" style="color:inherit;text-decoration:underline" data-t="privL">Privacy</a> · <button type="button" data-cookie-settings style="font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer" data-t="cookL">Cookie settings</button></footer>
 
 <script>
 {
 const D=["I","II","V","VI","VII","VIII","IX","XI","XII","XIII"];
 const T={
- en:{navP:"Prices",navA:"Area",navB:"Book",h1:"Your bike, fixed at your door",lead:"A mobile workshop for Budapest. Book a slot, we come to your home or office, and most repairs are done on the spot in under an hour.",c1:"Same-week slots",c2:"Fixed prices",c3:"Parts at cost + labour",cta:"Book a repair",sample:"Sample website for a fictional business – portfolio work.",prH:"Fixed prices",prN:"Sample prices. Call-out included inside the covered districts.",arH:"Where we come",arP:"These districts are covered with no extra fee. Elsewhere in Budapest, ask and we'll quote.",fqH:"Questions",bkH:"Book a repair",bkP:"Pick a service and a time window. We confirm by phone the same day.",formN:"This is a sample form: it sends no data.",lN:"Name",lP:"Phone",lS:"Service",lD:"District",lW:"Time window",lM:"What's wrong? (optional)",foot:"Halo Bike Repair is a fictional business. This page is a sample made for a web studio's portfolio.",other:"Other",
+ en:{privL:"Privacy",cookL:"Cookie settings",cons:'I agree that my name and phone number are used to arrange this repair, as described in the',consL:"privacy policy",missC:'Please tick the box to agree to how your details are used.',navP:"Prices",navA:"Area",navB:"Book",h1:"Your bike, fixed at your door",lead:"A mobile workshop for Budapest. Book a slot, we come to your home or office, and most repairs are done on the spot in under an hour.",c1:"Same-week slots",c2:"Fixed prices",c3:"Parts at cost + labour",cta:"Book a repair",sample:"Sample website for a fictional business – portfolio work.",prH:"Fixed prices",prN:"Sample prices. Call-out included inside the covered districts.",arH:"Where we come",arP:"These districts are covered with no extra fee. Elsewhere in Budapest, ask and we'll quote.",fqH:"Questions",bkH:"Book a repair",bkP:"Pick a service and a time window. We confirm by phone the same day.",formN:"This is a sample form: it sends no data.",lN:"Name",lP:"Phone",lS:"Service",lD:"District",lW:"Time window",lM:"What's wrong? (optional)",foot:"Halo Bike Repair is a fictional business. This page is a sample made for a web studio's portfolio.",other:"Other",
   prc:[["Flat tyre","Inner tube swap, tyre check, pressure set","HUF 6,500"],["Brake tune","Pads checked, cables adjusted, both wheels","HUF 8,000"],["Gear tune","Derailleur and cable adjustment, chain cleaned","HUF 9,000"],["Full service","Everything above plus bearings, bolts and wheel truing","HUF 22,000"],["E-bike check","Battery contacts, display errors, drivetrain wear","HUF 12,000"]],
   faq:[["Do I need to be home?","Yes, or leave the bike with someone. We need a little space by the door or in a courtyard."],["What if a part is missing?","We carry common parts. If yours is rare, we order it and come back at no extra call-out fee."],["How do I pay?","By card or bank transfer after the repair. You get an invoice either way."]],
   when:["Morning (8–12)","Afternoon (12–16)","Evening (16–20)"],miss:"Please enter your name and phone number.",done:n=>`Thanks, ${n}! This is a sample page, so nothing was sent. On a real site, your booking confirmation would appear here.`},
- hu:{navP:"Árak",navA:"Körzet",navB:"Foglalás",h1:"Kerékpárjavítás az ajtaja előtt",lead:"Mobil szerviz Budapesten. Foglaljon időpontot, mi kimegyünk otthonába vagy irodájába, és a legtöbb javítás egy órán belül kész a helyszínen.",c1:"Időpont még a héten",c2:"Fix árak",c3:"Alkatrész beszerzési áron + munkadíj",cta:"Javítást foglalok",sample:"Minta weboldal egy kitalált vállalkozás számára – portfólió munka.",prH:"Fix árak",prN:"Minta árak. A kiszállás a lefedett kerületekben benne van az árban.",arH:"Hova megyünk",arP:"Ezekbe a kerületekbe felár nélkül megyünk. Budapest más részeire kérjen ajánlatot.",fqH:"Kérdések",bkH:"Javítás foglalása",bkP:"Válasszon szolgáltatást és idősávot. Még aznap telefonon visszaigazoljuk.",formN:"Ez egy minta űrlap: nem küld el adatot.",lN:"Név",lP:"Telefon",lS:"Szolgáltatás",lD:"Kerület",lW:"Idősáv",lM:"Mi a gond? (nem kötelező)",foot:"A Halo Bike Repair egy kitalált vállalkozás. Ez az oldal egy webstúdió portfóliójához készült minta.",other:"Egyéb",
+ hu:{privL:"Adatkezelés",cookL:"Sütibeállítások",cons:'Hozzájárulok, hogy nevemet és telefonszámomat a javítás egyeztetéséhez használják, az alábbiak szerint:',consL:"adatkezelési tájékoztató",missC:'Kérjük, jelölje be a négyzetet az adatkezeléshez.',navP:"Árak",navA:"Körzet",navB:"Foglalás",h1:"Kerékpárjavítás az ajtaja előtt",lead:"Mobil szerviz Budapesten. Foglaljon időpontot, mi kimegyünk otthonába vagy irodájába, és a legtöbb javítás egy órán belül kész a helyszínen.",c1:"Időpont még a héten",c2:"Fix árak",c3:"Alkatrész beszerzési áron + munkadíj",cta:"Javítást foglalok",sample:"Minta weboldal egy kitalált vállalkozás számára – portfólió munka.",prH:"Fix árak",prN:"Minta árak. A kiszállás a lefedett kerületekben benne van az árban.",arH:"Hova megyünk",arP:"Ezekbe a kerületekbe felár nélkül megyünk. Budapest más részeire kérjen ajánlatot.",fqH:"Kérdések",bkH:"Javítás foglalása",bkP:"Válasszon szolgáltatást és idősávot. Még aznap telefonon visszaigazoljuk.",formN:"Ez egy minta űrlap: nem küld el adatot.",lN:"Név",lP:"Telefon",lS:"Szolgáltatás",lD:"Kerület",lW:"Idősáv",lM:"Mi a gond? (nem kötelező)",foot:"A Halo Bike Repair egy kitalált vállalkozás. Ez az oldal egy webstúdió portfóliójához készült minta.",other:"Egyéb",
   prc:[["Defekt","Belsőcsere, gumi ellenőrzése, nyomás beállítása","6 500 Ft"],["Fékbeállítás","Fékbetétek ellenőrzése, bowdenek állítása, mindkét kerék","8 000 Ft"],["Váltóbeállítás","Váltó és bowden állítása, lánctisztítás","9 000 Ft"],["Teljes szerviz","Minden fenti, plusz csapágyak, csavarok és kerékcentrírozás","22 000 Ft"],["E-bike átvizsgálás","Akkumulátor-érintkezők, kijelzőhibák, hajtáslánc kopása","12 000 Ft"]],
   faq:[["Otthon kell lennem?","Igen, vagy hagyja a kerékpárt valakinél. Egy kis hely kell az ajtó előtt vagy az udvaron."],["Mi van, ha nincs meg az alkatrész?","A gyakori alkatrészeket magunknál tartjuk. Ha ritkább kell, megrendeljük, és külön kiszállási díj nélkül visszajövünk."],["Hogyan fizetek?","Kártyával vagy átutalással a javítás után. Számlát minden esetben kap."]],
   when:["Délelőtt (8–12)","Délután (12–16)","Este (16–20)"],miss:"Kérjük, adja meg a nevét és a telefonszámát.",done:n=>`Köszönjük, ${n}! Ez egy minta oldal, ezért semmit nem küldtünk el – egy valódi oldalon itt érkezne a foglalás visszaigazolása.`}
@@ -190,9 +191,10 @@ let saved='en';try{saved=localStorage.getItem('halo-lang')||'en'}catch(e){}
 render(T[saved]?saved:'en');
 f.addEventListener('submit',e=>{e.preventDefault();
  const n=f.n.value.trim(),t=f.t.value.trim();ok.style.display='block';
- ok.textContent=(!n||!t)?T[L].miss:T[L].done(n);
+ ok.textContent=(!n||!t)?T[L].miss:(!f.agree.checked?T[L].missC:T[L].done(n));
 });
 }
 </script>
+<script src="/assets/js/consent.js?v=20261210c" defer></script>
 </body>
 </html>

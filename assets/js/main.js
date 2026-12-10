@@ -1,8 +1,8 @@
 // ozayr.studio: language switch, prices, phone menu, hero entrance and the two moments.
 
-import { STRINGS, PRICES, money } from "./i18n.js?v=20261210b";
-import { wordHighlight } from "./effects/word-highlight.js?v=20261210b";
-import { proximityWordmark } from "./effects/proximity-wordmark.js?v=20261210b";
+import { STRINGS, PRICES, money } from "./i18n.js?v=20261210c";
+import { wordHighlight } from "./effects/word-highlight.js?v=20261210c";
+import { proximityWordmark } from "./effects/proximity-wordmark.js?v=20261210c";
 
 const root = document.documentElement;
 const EMAIL = "contact@ozayr.studio";
