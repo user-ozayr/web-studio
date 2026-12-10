@@ -46,6 +46,10 @@ function setLang(next) {
   document.querySelectorAll("[data-quote]").forEach((a) => { a.href = quote; });
   const order = `mailto:${EMAIL}?subject=${encodeURIComponent(t.orderSubject)}&body=${encodeURIComponent(t.orderBody)}`;
   document.querySelectorAll("[data-order]").forEach((a) => { a.href = order; });
+  document.querySelectorAll("[data-template]").forEach((a) => {
+    const name = a.dataset.template;
+    a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(t.tplSubject.replace("{name}", name))}&body=${encodeURIComponent(t.tplBody.replace("{name}", name))}`;
+  });
   document.title = fill(t.metaTitle, lang);
   document.querySelector('meta[name="description"]')?.setAttribute("content", fill(t.metaDesc, lang));
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
